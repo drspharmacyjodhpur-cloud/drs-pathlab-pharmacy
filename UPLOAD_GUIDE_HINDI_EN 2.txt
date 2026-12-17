@@ -1,0 +1,36 @@
+DRS PATH LAB & PHARMACY — PREMIUM WEBSITE UPDATE
+================================================
+
+This ZIP contains the refreshed premium responsive website.
+Homepage design: Path Lab and Pharmacy have equal prominence.
+Includes WhatsApp enquiry, medicine availability/list enquiry,
+prescription verification wording, home collection appointment enquiry,
+health package enquiry, address and contact details.
+
+UPLOAD THE UPDATE
+1. Cloudflare Dashboard > Workers & Pages.
+2. Open the static-assets project named snowy-feather-0461.
+3. Choose the option to upload/deploy static assets again (same project).
+4. Upload the contents of this ZIP (or extract first if required).
+5. Deploy a new version and open the workers.dev URL to test.
+6. Do NOT change drspathlab.com DNS or custom domain yet.
+
+BUSINESS DETAILS
+DRS PATH LAB & PHARMACY
+3/22 Sector 3 KBHB, Jodhpur, Rajasthan, India
+9660073709
+
+SERVICE ACCURACY
+- Diagnostic sample collection is coordinated through an associated
+  laboratory partner. This website does not claim in-house lab machines
+  are installed.
+- Home collection is appointment-based and subject to availability.
+- Medicine availability is confirmed by the pharmacy team.
+- Prescription medicines require applicable prescription verification.
+- Business hours are not published as fixed hours; customers are asked
+  to call and confirm today's hours.
+
+IMPORTANT
+This is a PUBLIC WEBSITE update only. It does not deploy the Pharmacy
+Management System, admin login, D1 APIs, billing, inventory or secure
+prescription file storage.

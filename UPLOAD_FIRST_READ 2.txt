@@ -1,0 +1,1 @@
+पहले यह पढ़ें: यह ZIP वेबसाइट + Pharmacy admin/backend का unified DEVELOPMENT package है। इसे अभी live billing या real patient records के लिए इस्तेमाल न करें। Existing Cloudflare domain/Workers/D1 को न बदलें। पूरा setup और test guide README_HINDI_EN.txt में है।
