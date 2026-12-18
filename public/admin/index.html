@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRS Pharmacy Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172554}
+header{background:#12345a;color:white;padding:22px}
+header h2{margin:0}
+main{max-width:650px;margin:30px auto;padding:16px}
+.card{background:white;padding:24px;border-radius:16px;
+box-shadow:0 4px 18px #0001;margin-bottom:18px}
+h3{margin-top:0}
+input{width:100%;padding:14px;margin:9px 0 15px;
+border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+button{background:#087e8b;color:white;border:0;padding:14px 20px;
+border-radius:8px;font-size:16px;cursor:pointer;width:100%}
+.stat{background:#e8f5f7;padding:18px;border-radius:10px;margin:12px 0}
+.small{color:#64748b;font-size:13px}
+#dashboard{display:none}
+#message{margin-top:14px;color:#b91c1c}
+</style>
+</head>
+<body>
+<header>
+<h2>DRS PATH LAB & PHARMACY</h2>
+<div>Admin Management Panel</div>
+</header>
+
+<main>
+<section class="card" id="login">
+<h3>Admin Login</h3>
+<form id="loginForm">
+<label>Username</label>
+<input id="username" autocomplete="username" required>
+<label>Password</label>
+<input id="password" type="password"
+autocomplete="current-password" required>
+<button type="submit">Login Securely</button>
+</form>
+<div id="message"></div>
+<p class="small">Authorised staff only.</p>
+</section>
+
+<section id="dashboard">
+<div class="card">
+<h3>Welcome to DRS Admin</h3>
+<p id="welcome"></p>
+<button id="refresh">Refresh Dashboard</button>
+</div>
+<div class="card">
+<h3>Today's Business</h3>
+<div class="stat">Today's Sales: <strong id="sales">—</strong></div>
+<div class="stat">Paid Bills: <strong id="bills">—</strong></div>
+<div class="stat">Low Stock Medicines: <strong id="low">—</strong></div>
+<div class="stat">Expiry Alerts: <strong id="expiry">—</strong></div>
+<div class="stat">New Prescriptions: <strong id="rx">—</strong></div>
+<div id="dashMessage" class="small"></div>
+</div>
+<div class="card">
+<button id="logout">Logout</button>
+</div>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function loadDashboard(){
+  $("dashMessage").textContent="Loading...";
+  try{
+    const r=await fetch("/api/dashboard",{credentials:"same-origin"});
+    const d=await r.json();
+    if(!r.ok) throw new Error(d.error||"Dashboard load failed");
+    $("sales").textContent="₹"+Number(d.sales?.total||0).toFixed(2);
+    $("bills").textContent=d.sales?.bills??0;
+    $("low").textContent=d.low??0;
+    $("expiry").textContent=d.exp??0;
+    $("rx").textContent=d.rx??0;
+    $("dashMessage").textContent="Dashboard updated successfully.";
+  }catch(e){
+    $("dashMessage").textContent=e.message;
+  }
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  $("message").textContent="Checking login...";
+  try{
+    const r=await fetch("/api/auth/login",{
+      method:"POST",
+      credentials:"same-origin",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        username:$("username").value.trim(),
+        password:$("password").value
+      })
+    });
+    const d=await r.json();
+    if(!r.ok) throw new Error(d.error||"Login failed");
+    $("login").style.display="none";
+    $("dashboard").style.display="block";
+    $("welcome").textContent="Logged in as "+d.user.username+
+      " ("+d.user.role+")";
+    $("password").value="";
+    await loadDashboard();
+  }catch(e){
+    $("message").textContent=e.message;
+  }
+});
+
+$("refresh").addEventListener("click",loadDashboard);
+
+$("logout").addEventListener("click",async()=>{
+  try{
+    await fetch("/api/auth/logout",{
+      method:"POST",credentials:"same-origin"
+    });
+  }finally{
+    $("dashboard").style.display="none";
+    $("login").style.display="block";
+    $("message").textContent="You have logged out.";
+  }
+});
+</script>
+</body>
+</html>
