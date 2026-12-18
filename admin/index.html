@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRS Pharmacy Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial;color:#17324d}
+header{background:#0b3545;color:white;padding:20px;font-size:22px;font-weight:bold}
+main{padding:18px;max-width:1000px;margin:auto}
+.card{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 2px 10px #0001}
+input,button{padding:13px;border-radius:8px;border:1px solid #ccd5df;width:100%;margin:7px 0;font-size:16px}
+button{background:#087e8b;color:white;border:0;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:#e4f5f5;padding:16px;border-radius:10px}
+.small{font-size:13px;color:#607080}
+</style>
+</head>
+<body>
+<header>DRS PATH LAB & PHARMACY — ADMIN</header>
+<main>
+<div class="card" id="login">
+<h2>Admin Login</h2>
+<input id="username" placeholder="Username" autocomplete="username">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button onclick="login()">Login</button>
+<p id="message" class="small"></p>
+</div>
+
+<div id="panel" hidden>
+<div class="card">
+<h2>Dashboard</h2>
+<div class="grid">
+<div class="stat">Today's Sales<h2 id="sales">—</h2></div>
+<div class="stat">Total Bills<h2 id="bills">—</h2></div>
+<div class="stat">Low Stock<h2 id="low">—</h2></div>
+<div class="stat">Expiry Alert<h2 id="expiry">—</h2></div>
+</div>
+<button onclick="dashboard()">Refresh Dashboard</button>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="card">
+<h2>Add Medicine</h2>
+<input id="mname" placeholder="Medicine Name">
+<input id="batch" placeholder="Batch Number">
+<input id="exp" type="date">
+<input id="price" type="number" placeholder="Selling Price">
+<input id="qty" type="number" placeholder="Quantity">
+<input id="reorder" type="number" placeholder="Reorder Level">
+<button onclick="addMedicine()">Save Medicine</button>
+<p id="medicineMsg" class="small"></p>
+</div>
+
+<div class="card">
+<h2>Medicine Stock</h2>
+<input id="search" placeholder="Search medicine" oninput="medicines()">
+<div id="stock"></div>
+</div>
+
+<div class="card">
+<h2>Recent Invoices</h2>
+<button onclick="invoices()">Load Invoices</button>
+<div id="invoiceList"></div>
+</div>
+</div>
+</main>
+<script>
+async function api(path,options={}){
+ const r=await fetch(path,{credentials:"same-origin",...options,
+ headers:{"Content-Type":"application/json",...(options.headers||{})}});
+ const data=await r.json();
+ if(!r.ok)throw Error(data.error||"Request failed");
+ return data;
+}
+async function login(){
+ const message=document.getElementById("message");
+ try{
+ await api("/api/auth/login",{method:"POST",body:JSON.stringify({
+ username:document.getElementById("username").value,
+ password:document.getElementById("password").value
+ })});
+ document.getElementById("login").hidden=true;
+ document.getElementById("panel").hidden=false;
+ await dashboard();
+ }catch(e){message.textContent=e.message;}
+}
+async function dashboard(){
+ try{
+ const d=await api("/api/dashboard");
+ document.getElementById("sales").textContent="₹"+Number(d.sales.total).toFixed(2);
+ document.getElementById("bills").textContent=d.sales.bills;
+ document.getElementById("low").textContent=d.low;
+ document.getElementById("expiry").textContent=d.exp;
+ }catch(e){alert(e.message);}
+}
+async function addMedicine(){
+ try{
+ await api("/api/medicines",{method:"POST",body:JSON.stringify({
+ name:mname.value,batch_no:batch.value,expiry:exp.value,
+ selling_price:Number(price.value),quantity:Number(qty.value),
+ reorder_level:Number(reorder.value)
+ })});
+ medicineMsg.textContent="Medicine saved successfully";
+ medicines();
+ }catch(e){medicineMsg.textContent=e.message;}
+}
+async function medicines(){
+ try{
+ const d=await api("/api/medicines?q="+encodeURIComponent(search.value));
+ stock.innerHTML=d.items.map(m=>`<p>${safe(m.name)} | Batch: ${safe(m.batch_no)} | Qty: ${m.quantity}</p>`).join("")||"No medicines";
+ }catch(e){stock.textContent=e.message;}
+}
+async function invoices(){
+ try{
+ const d=await api("/api/invoices");
+ invoiceList.innerHTML=d.items.slice(0,30).map(x=>`<p>${safe(x.invoice_no)} | ${safe(x.customer_name)} | ₹${x.grand_total}</p>`).join("");
+ }catch(e){invoiceList.textContent=e.message;}
+}
+async function logout(){
+ try{await api("/api/auth/logout",{method:"POST"});}catch(e){}
+ location.reload();
+}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+</script>
+</body>
+</html>
