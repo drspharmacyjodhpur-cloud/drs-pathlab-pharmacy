@@ -1,1 +1,256 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRS Pharmacy Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fa;color:#183047;font-family:Arial,sans-serif}
+header{background:#073b63;color:white;padding:20px}
+header h2{margin:0;font-size:22px}
+header p{margin:6px 0 0;color:#c9e5f5}
+main{max-width:950px;margin:22px auto;padding:0 14px}
+.card{background:white;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 14px #17334a12}
+h3{margin-top:0;color:#07517b}
+input,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;font-size:15px}
+input{border:1px solid #cbd6df;background:white}
+button{border:0;background:#087e91;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#07517b}
+button.logout{background:#b83232}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#eaf5fa;padding:17px;border-radius:10px}
+.stat strong{display:block;font-size:25px;color:#07517b;margin-top:8px}
+.hidden{display:none}
+.note{font-size:13px;color:#637789;line-height:1.5}
+#message{padding:12px;border-radius:8px;margin:12px 0;display:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:10px;border-bottom:1px solid #e4ebf0;text-align:left}
+.tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<header>
+<h2>DRS PATH LAB & PHARMACY</h2>
+<p>Pharmacy Management • Admin Panel</p>
+</header>
+
+<main>
+<div id="message"></div>
+
+<section id="login" class="card">
+<h3>Admin Login</h3>
+<p class="note">Login with your registered administrator account.</p>
+<input id="username" placeholder="Admin username" autocomplete="username">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button onclick="login()">Login to Dashboard</button>
+<p class="note">If this is your first installation and no admin exists, use the setup section below.</p>
+</section>
+
+<section id="setup" class="card">
+<h3>First-time Admin Setup</h3>
+<p class="note">Use only if the database has no admin account. Your Worker must have the BOOTSTRAP_SECRET secret configured.</p>
+<input id="secret" type="password" placeholder="Bootstrap secret">
+<input id="newuser" placeholder="Create username (4–40 characters)">
+<input id="newpass" type="password" placeholder="Create password (minimum 12 characters)">
+<button class="secondary" onclick="setupAdmin()">Create First Admin</button>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h3>Welcome, <span id="adminname">Admin</span></h3>
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<div class="card">
+<h3>Business Overview</h3>
+<div class="grid">
+<div class="stat">Today's Sales<strong id="sales">₹0</strong></div>
+<div class="stat">Bills Today<strong id="bills">0</strong></div>
+<div class="stat">Low Stock Medicines<strong id="low">0</strong></div>
+<div class="stat">Expiry Alerts (90 days)<strong id="expiry">0</strong></div>
+</div>
+<button class="secondary" onclick="loadDashboard()">Refresh Dashboard</button>
+</div>
+
+<div class="card">
+<h3>Add Medicine / Batch</h3>
+<input id="medname" placeholder="Medicine name">
+<input id="generic" placeholder="Generic name">
+<input id="manufacturer" placeholder="Manufacturer">
+<input id="batch" placeholder="Batch number">
+<label>Expiry date</label>
+<input id="medexpiry" type="date">
+<input id="hsn" placeholder="HSN code">
+<input id="gst" type="number" placeholder="GST rate (%)">
+<input id="purchase" type="number" placeholder="Purchase price">
+<input id="selling" type="number" placeholder="Selling price">
+<input id="quantity" type="number" placeholder="Opening quantity">
+<input id="reorder" type="number" placeholder="Reorder level">
+<input id="barcode" placeholder="Barcode (optional)">
+<button onclick="addMedicine()">Save Medicine</button>
+</div>
+
+<div class="card">
+<h3>Medicine Stock</h3>
+<input id="search" placeholder="Search medicine or batch..." oninput="loadMedicines()">
+<button class="secondary" onclick="loadMedicines()">Refresh Stock</button>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th>Qty</th><th>Price</th></tr></thead>
+<tbody id="medicines"></tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function message(text,ok=false){
+ const box=$("message");
+ box.style.display="block";
+ box.style.background=ok?"#e3f7e9":"#ffeded";
+ box.style.color=ok?"#176333":"#a12626";
+ box.textContent=text;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function api(path,options={}){
+ const response=await fetch(path,{
+  credentials:"same-origin",
+  ...options,
+  headers:{
+   "Content-Type":"application/json",
+   ...(options.headers||{})
+  }
+ });
+ let data={};
+ try{data=await response.json()}catch{}
+ if(!response.ok)throw new Error(data.error||"Request failed ("+response.status+")");
+ return data;
+}
+
+async function login(){
+ try{
+  const data=await api("/api/auth/login",{
+   method:"POST",
+   body:JSON.stringify({
+    username:$("username").value.trim(),
+    password:$("password").value
+   })
+  });
+  $("login").classList.add("hidden");
+  $("setup").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("adminname").textContent=data.user?.username||"Admin";
+  message("Login successful.",true);
+  await loadDashboard();
+  await loadMedicines();
+ }catch(e){message(e.message)}
+}
+
+async function setupAdmin(){
+ try{
+  const data=await api("/api/auth/setup",{
+   method:"POST",
+   body:JSON.stringify({
+    secret:$("secret").value,
+    username:$("newuser").value.trim(),
+    password:$("newpass").value
+   })
+  });
+  message(data.message||"Admin created. Now login.",true);
+  $("secret").value="";
+  $("newuser").value="";
+  $("newpass").value="";
+ }catch(e){message(e.message)}
+}
+
+async function checkSession(){
+ try{
+  const data=await api("/api/me");
+  $("login").classList.add("hidden");
+  $("setup").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("adminname").textContent=data.user?.username||"Admin";
+  await loadDashboard();
+  await loadMedicines();
+ }catch(e){
+  $("login").classList.remove("hidden");
+  $("setup").classList.remove("hidden");
+ }
+}
+
+async function logout(){
+ try{await api("/api/auth/logout",{method:"POST",body:"{}"})}catch(e){}
+ $("dashboard").classList.add("hidden");
+ $("login").classList.remove("hidden");
+ $("setup").classList.remove("hidden");
+ $("password").value="";
+ message("You have been logged out.",true);
+}
+
+async function loadDashboard(){
+ try{
+  const d=await api("/api/dashboard");
+  $("sales").textContent="₹"+Number(d.sales?.total||0).toFixed(2);
+  $("bills").textContent=d.sales?.bills||0;
+  $("low").textContent=d.low||0;
+  $("expiry").textContent=d.exp||0;
+ }catch(e){message(e.message)}
+}
+
+async function loadMedicines(){
+ try{
+  const q=encodeURIComponent($("search").value||"");
+  const d=await api("/api/medicines?q="+q);
+  $("medicines").innerHTML=(d.items||[]).map(m=>`
+   <tr>
+    <td>${escapeHTML(m.name)}</td>
+    <td>${escapeHTML(m.batch_no)}</td>
+    <td>${escapeHTML(m.expiry)}</td>
+    <td>${Number(m.quantity||0)}</td>
+    <td>₹${Number(m.selling_price||0).toFixed(2)}</td>
+   </tr>`).join("")||"<tr><td colspan='5'>No medicines found</td></tr>";
+ }catch(e){message(e.message)}
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+async function addMedicine(){
+ const body={
+  name:$("medname").value.trim(),
+  generic_name:$("generic").value.trim(),
+  manufacturer:$("manufacturer").value.trim(),
+  batch_no:$("batch").value.trim(),
+  expiry:$("medexpiry").value,
+  hsn:$("hsn").value.trim(),
+  gst_rate:$("gst").value,
+  purchase_price:$("purchase").value,
+  selling_price:$("selling").value,
+  quantity:$("quantity").value,
+  reorder_level:$("reorder").value,
+  barcode:$("barcode").value.trim()
+ };
+ try{
+  await api("/api/medicines",{method:"POST",body:JSON.stringify(body)});
+  message("Medicine saved successfully.",true);
+  ["medname","generic","manufacturer","batch","medexpiry","hsn","gst","purchase","selling","quantity","reorder","barcode"].forEach(id=>$(id).value="");
+  await loadMedicines();
+  await loadDashboard();
+ }catch(e){message(e.message)}
+}
+
+checkSession();
+</script>
+</body>
+</html>
+
