@@ -4,109 +4,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DRS Pharmacy | Your Healthcare Store</title>
+<meta name="theme-color" content="#082f3d">
+<title>DRS Pharmacy | Premium Healthcare Store</title>
 <style>
-:root{--navy:#092f40;--teal:#079b87;--mint:#e7f7f2;--ink:#173b48;--muted:#71838b;--white:#fff}
+:root{
+--navy:#082f3d;--deep:#052431;--teal:#079b83;
+--mint:#dff5ed;--gold:#c7a66a;--paper:#f6f8f5;
+--ink:#163b47;--muted:#7c9095;--line:#e4ece8;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#f7faf9;color:var(--ink);font-family:Arial,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
 a{text-decoration:none;color:inherit}
 button{font:inherit;cursor:pointer;border:0}
-.topbar{background:var(--navy);color:#e9fffa;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.5px}
-header{height:78px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid #e7efec;position:sticky;top:0;z-index:10}
+.topline{background:var(--deep);color:#d7eee8;text-align:center;padding:9px;font-size:11px;letter-spacing:1px}
+header{height:78px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:15;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:11px}
-.logo{height:48px;width:48px;border-radius:15px;background:linear-gradient(140deg,#0bb99a,#087c9b);display:grid;place-items:center;color:white;font-size:27px}
-.brand strong{font-size:19px;color:var(--navy);letter-spacing:.3px}
-.brand small{display:block;color:var(--teal);font-size:10px;letter-spacing:3px;margin-top:4px}
-.nav{display:flex;align-items:center;gap:27px;font-size:13px;font-weight:bold}
+.logo{height:48px;width:48px;border-radius:15px;background:linear-gradient(140deg,#16b99a,#08768b);display:grid;place-items:center;color:white;font-size:27px}
+.brand strong{font-size:19px;letter-spacing:.4px;color:var(--navy)}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--teal);margin-top:4px}
+.nav{display:flex;align-items:center;gap:25px;font-size:12px;font-weight:bold}
 .nav a:hover{color:var(--teal)}
-.nav .nav-cta{background:var(--navy);color:white;padding:12px 17px;border-radius:30px}
-.hero{margin:24px auto 0;width:92%;max-width:1320px;min-height:390px;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 85% 20%,#25c6a2 0,transparent 26%),linear-gradient(115deg,#073748,#087f7d);color:white;display:flex;align-items:center;padding:55px 7%;position:relative}
-.hero:after{content:"✚";position:absolute;right:9%;top:50%;transform:translateY(-50%) rotate(-12deg);font-size:210px;color:#ffffff14;font-weight:bold}
-.hero-content{max-width:590px;position:relative;z-index:1}
-.eyebrow{color:#a6f3dc;font-size:12px;letter-spacing:3px;font-weight:bold}
-.hero h1{font-size:48px;line-height:1.12;margin:17px 0}
-.hero p{color:#d6eeea;font-size:16px;line-height:1.8;max-width:510px}
+.nav .contact-btn{background:var(--navy);color:white;border-radius:30px;padding:13px 19px}
+.hero-wrap{max-width:1400px;margin:25px auto;padding:0 22px}
+.hero{min-height:440px;border-radius:28px;background:linear-gradient(110deg,#062b39 0%,#0a5557 70%,#087c70 100%);position:relative;overflow:hidden;display:flex;align-items:center;padding:55px 7%;color:white}
+.hero:before{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff20;border-radius:50%;right:8%;top:25px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+.hero:after{content:"✚";position:absolute;right:16%;top:50%;transform:translateY(-50%);font-size:210px;color:#ffffff15}
+.hero-copy{max-width:590px;position:relative;z-index:2}
+.eyebrow{color:#a7ead8;font-size:11px;font-weight:bold;letter-spacing:3px}
+.hero h1{font-family:Georgia,serif;font-size:53px;line-height:1.08;font-weight:normal;margin:18px 0}
+.hero p{font-size:15px;color:#d3e9e3;line-height:1.9;max-width:490px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
-.primary,.outline{padding:15px 23px;border-radius:30px;font-weight:bold}
-.primary{background:#fff;color:var(--navy)}
-.outline{background:#ffffff16;border:1px solid #ffffff70;color:white}
-.hero-note{font-size:12px;color:#c6e9e1;margin-top:19px}
-.features{max-width:1150px;margin:22px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:13px;padding:0 15px}
-.feature{background:white;border:1px solid #e7efec;border-radius:17px;padding:18px;display:flex;align-items:center;gap:13px}
-.feature-icon{height:43px;width:43px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:21px}
-.feature strong{font-size:13px;display:block}
-.feature small{color:var(--muted);font-size:11px;display:block;margin-top:5px}
-section.content{max-width:1150px;margin:62px auto;padding:0 18px}
-.section-top{text-align:center;margin-bottom:27px}
-.kicker{font-size:11px;color:var(--teal);letter-spacing:3px;font-weight:bold}
-.section-top h2{font-size:32px;color:var(--navy);margin:10px 0}
-.section-top p{color:var(--muted);font-size:14px;line-height:1.7}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.category{background:white;border:1px solid #e5eeeb;border-radius:19px;padding:22px 15px;text-align:center;transition:.2s}
-.category:hover{transform:translateY(-4px);box-shadow:0 12px 30px #123d4810}
-.category-icon{width:59px;height:59px;margin:0 auto 13px;border-radius:18px;background:var(--mint);display:grid;place-items:center;font-size:27px}
-.category strong{font-size:14px;color:var(--navy)}
-.category small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
-.shop-head{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:19px}
-.shop-head h2{font-size:28px;margin:8px 0;color:var(--navy)}
-.search{width:min(100%,350px);padding:14px 17px;border:1px solid #dce9e5;background:white;border-radius:30px;font-size:14px;outline:none}
-.search:focus{border-color:var(--teal)}
-.shop-message{background:#fff8e9;color:#805c1d;padding:13px 16px;border-radius:12px;font-size:12px;line-height:1.6;margin-bottom:18px}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.product{background:white;border:1px solid #e7efec;border-radius:19px;padding:17px;transition:.2s}
-.product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #123d4810}
-.product-art{height:130px;border-radius:14px;background:linear-gradient(145deg,#effaf6,#e3f2f4);display:grid;place-items:center;font-size:46px}
-.product h3{font-size:15px;margin:14px 0 7px;color:var(--navy)}
-.product .sub{font-size:11px;color:var(--muted)}
-.product .price{font-size:19px;font-weight:bold;color:var(--teal);margin:13px 0}
-.stock{font-size:11px;color:#17825f;margin-bottom:12px}
-.add{width:100%;padding:12px;border-radius:11px;background:var(--navy);color:white;font-size:12px;font-weight:bold}
-.add:hover{background:var(--teal)}
-.empty{background:white;border:1px solid #e5eeeb;padding:24px;border-radius:15px;color:var(--muted);font-size:13px}
-.promo{background:linear-gradient(110deg,#e5f7f1,#eff8fa);border-radius:24px;padding:35px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.promo h2{font-size:25px;color:var(--navy);margin:8px 0}
-.promo p{font-size:13px;color:var(--muted);line-height:1.7}
-.promo .primary{background:var(--teal);color:white}
-.prescription{background:white;border:1px solid #e4efeb;border-radius:25px;padding:35px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-.prescription h2{font-size:29px;color:var(--navy);margin:10px 0}
-.prescription p{font-size:13px;color:var(--muted);line-height:1.8}
-.uploadbox{background:#f1faf7;border:2px dashed #7ccdb9;border-radius:19px;padding:24px;text-align:center}
-.uploadbox .fileicon{font-size:42px}
-.uploadbox input{width:100%;margin-top:15px;font-size:12px}
-label{display:block;font-size:12px;font-weight:bold;margin:13px 0 6px}
-.field{width:100%;padding:13px;border:1px solid #dce9e5;border-radius:11px;font-size:14px}
-.whatsapp{width:100%;margin-top:15px;background:var(--teal);color:white;border-radius:12px;padding:14px;font-weight:bold}
-.disclaimer{background:#fff7e8;color:#805c1d;padding:13px;border-radius:12px;font-size:11px;line-height:1.7;margin-top:15px}
-.contact{background:var(--navy);color:white;border-radius:23px;padding:29px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.contact p{font-size:13px;color:#c7dddf;line-height:1.7}
-.contact a{color:#a6f3dc;font-weight:bold}
-footer{background:#062a38;color:#d6e8e6;text-align:center;padding:35px 15px;font-size:12px;line-height:2;margin-top:55px}
+.btn-light,.btn-glass{padding:15px 22px;border-radius:30px;font-size:12px;font-weight:bold}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-glass{border:1px solid #ffffff70;color:white;background:#ffffff10}
+.hero-foot{margin-top:24px;color:#b8ded4;font-size:11px;letter-spacing:.7px}
+.benefits{max-width:1160px;margin:22px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:13px;padding:0 18px}
+.benefit{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;align-items:center;gap:13px}
+.b-icon{width:43px;height:43px;border-radius:14px;background:#e9f6f1;display:grid;place-items:center;font-size:21px}
+.benefit strong{font-size:12px;display:block}
+.benefit small{font-size:10px;color:var(--muted);display:block;margin-top:5px}
+.wrap{max-width:1160px;margin:65px auto;padding:0 20px}
+.section-label{font-size:10px;color:var(--teal);letter-spacing:3px;font-weight:bold}
+.section-title{font-family:Georgia,serif;font-weight:normal;font-size:34px;color:var(--navy);margin:10px 0}
+.section-sub{font-size:13px;line-height:1.8;color:var(--muted)}
+.intro{text-align:center;margin-bottom:28px}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category{background:white;border:1px solid var(--line);border-radius:19px;padding:22px 14px;text-align:center;transition:.25s}
+.category:hover{transform:translateY(-4px);box-shadow:0 14px 30px #092f4010}
+.category-icon{height:56px;width:56px;border-radius:17px;background:#eaf7f2;display:grid;place-items:center;font-size:25px;margin:0 auto 13px}
+.category strong{font-size:13px;color:var(--navy)}
+.category small{display:block;color:var(--muted);font-size:10px;margin-top:6px}
+.shop-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:19px}
+.shop-heading h2{font-family:Georgia,serif;font-weight:normal;font-size:33px;margin:8px 0;color:var(--navy)}
+.search{width:min(100%,340px);padding:14px 18px;border:1px solid #dce8e3;border-radius:30px;background:white;font-size:13px;outline:none}
+.search:focus{border-color:var(--teal);box-shadow:0 0 0 3px #079b8315}
+.notice{padding:14px 17px;background:#eaf5ef;border:1px solid #dcece3;border-radius:12px;color:#53756a;font-size:11px;line-height:1.6;margin-bottom:18px}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.product{background:white;border:1px solid var(--line);border-radius:19px;padding:13px;transition:.25s;min-width:0}
+.product:hover{transform:translateY(-4px);box-shadow:0 13px 30px #092f4010}
+.product-art{height:145px;border-radius:14px;background:linear-gradient(145deg,#eaf7f2,#e8f0f4);display:grid;place-items:center;font-size:46px;position:relative}
+.product-tag{position:absolute;top:10px;left:10px;background:#fff;border-radius:20px;padding:6px 9px;font-size:9px;color:#16816e;font-weight:bold}
+.product h3{font-size:14px;line-height:1.4;margin:14px 2px 6px;color:var(--navy)}
+.generic{font-size:10px;color:var(--muted);margin:0 2px;min-height:14px}
+.product-price{font-size:20px;font-weight:bold;color:var(--teal);margin:13px 2px 7px}
+.stock-label{font-size:10px;color:#16816e;margin:0 2px 12px}
+.add-btn{width:100%;background:var(--navy);color:white;border-radius:11px;padding:12px 7px;font-size:11px;font-weight:bold}
+.add-btn:hover{background:var(--teal)}
+.empty{grid-column:1/-1;background:white;border:1px solid var(--line);border-radius:15px;padding:25px;color:var(--muted);font-size:13px}
+.promo{background:linear-gradient(115deg,#e2f4ed,#eff5f4);border:1px solid #deeee6;border-radius:23px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.promo h2{font-family:Georgia,serif;font-size:27px;font-weight:normal;color:var(--navy);margin:9px 0}
+.promo p{font-size:12px;color:var(--muted);line-height:1.8}
+.promo a{background:var(--navy);color:white;padding:14px 20px;border-radius:30px;font-size:11px;font-weight:bold;white-space:nowrap}
+.rx-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.rx-card h2{font-family:Georgia,serif;font-size:32px;font-weight:normal;color:var(--navy);margin:10px 0}
+.rx-card p{font-size:12px;line-height:1.9;color:var(--muted)}
+.upload{background:#f0f8f4;border:2px dashed #9acdbb;border-radius:17px;padding:22px;text-align:center}
+.upload-icon{font-size:37px}
+.upload input{width:100%;font-size:11px;margin-top:13px}
+label{display:block;font-size:11px;font-weight:bold;margin:13px 0 6px}
+.field{width:100%;border:1px solid #dce8e3;border-radius:10px;padding:13px;font-size:13px;background:#fff}
+.whatsapp{width:100%;background:var(--teal);color:white;border-radius:11px;padding:14px;margin-top:14px;font-weight:bold;font-size:12px}
+.disclaimer{background:#fff7e9;color:#805d2c;padding:12px;border-radius:11px;font-size:10px;line-height:1.7;margin-top:13px}
+.contact-panel{background:var(--navy);color:white;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.contact-panel h2{font-family:Georgia,serif;font-weight:normal;font-size:27px;margin:10px 0}
+.contact-panel p{font-size:12px;color:#c5dcd9;line-height:1.8}
+.contact-links a{display:inline-block;color:#a7ead8;font-weight:bold;font-size:12px;margin:8px}
+footer{margin-top:60px;background:#052431;color:#c4d9d5;text-align:center;padding:34px 15px;font-size:11px;line-height:2}
 footer strong{font-size:16px;color:white}
-footer a{color:#a6f3dc}
-.cart-fab{position:fixed;right:22px;bottom:22px;z-index:20;background:var(--teal);color:white;border-radius:40px;padding:15px 21px;box-shadow:0 8px 25px #073b4c35;font-weight:bold}
-.cart-fab span{background:white;color:var(--teal);border-radius:50%;padding:3px 7px;margin-left:5px}
-.overlay{position:fixed;inset:0;background:#061e2b80;z-index:29;opacity:0;visibility:hidden;transition:.2s}
+footer a{color:#a7ead8}
+.cart-fab{position:fixed;right:18px;bottom:20px;z-index:25;background:linear-gradient(110deg,#079b83,#087c79);color:white;border-radius:35px;padding:14px 20px;box-shadow:0 8px 25px #082f4030;font-size:13px;font-weight:bold}
+.cart-fab span{background:white;color:var(--teal);border-radius:50%;padding:4px 8px;margin-left:7px}
+.overlay{position:fixed;inset:0;background:#031c27a8;z-index:29;opacity:0;visibility:hidden;transition:.25s}
 .overlay.open{opacity:1;visibility:visible}
-.drawer{position:fixed;right:-440px;top:0;height:100%;width:min(420px,92vw);background:white;z-index:30;padding:25px;transition:.3s;overflow:auto;box-shadow:-10px 0 40px #0002}
+.drawer{position:fixed;right:-450px;top:0;width:min(430px,94vw);height:100%;background:#fff;z-index:30;padding:23px;overflow:auto;transition:.3s;box-shadow:-12px 0 40px #0002}
 .drawer.open{right:0}
-.drawer-head{display:flex;justify-content:space-between;align-items:center}
-.drawer h2{font-size:22px;color:var(--navy)}
-.close{background:#edf6f3;color:var(--navy);border-radius:50%;width:38px;height:38px;font-size:20px}
-.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #edf1ef;padding:14px 0;font-size:13px}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
+.drawer h2{font-family:Georgia,serif;font-weight:normal;color:var(--navy)}
+.close{width:36px;height:36px;border-radius:50%;background:#eaf5f0;color:var(--navy);font-size:20px}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:12px}
 .qty{display:flex;align-items:center;gap:8px}
-.qty button{background:#e6f5f1;color:var(--navy);padding:6px 10px;border-radius:8px}
-.cart-total{font-size:20px;font-weight:bold;color:var(--teal);margin:20px 0}
+.qty button{padding:6px 10px;border-radius:8px;background:#e8f5f0;color:var(--navy)}
+.total{font-size:20px;color:var(--teal);font-weight:bold;margin:20px 0}
 .drawer label{margin-top:12px}
 .drawer .field{margin-bottom:3px}
-.checkout{width:100%;background:var(--navy);color:white;padding:15px;border-radius:12px;font-weight:bold;margin-top:17px}
-@media(max-width:800px){.nav{gap:12px}.nav a:not(.nav-cta){display:none}.hero{min-height:340px;padding:40px 8%}.hero h1{font-size:38px}.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}.prescription{grid-template-columns:1fr}.features{grid-template-columns:1fr}.promo{align-items:flex-start;flex-direction:column}}
-@media(max-width:450px){header{padding:0 15px}.hero{width:94%;border-radius:20px}.hero h1{font-size:32px}.products{gap:10px}.product{padding:11px}.product-art{height:100px}.product h3{font-size:13px}.shop-head h2{font-size:24px}.section-top h2{font-size:27px}.prescription{padding:22px}.contact{align-items:flex-start;flex-direction:column}}
+.checkout{width:100%;background:var(--navy);color:white;padding:15px;border-radius:11px;margin-top:17px;font-size:12px;font-weight:bold}
+.small{font-size:10px;color:var(--muted);line-height:1.7}
+@media(max-width:1000px){
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero h1{font-size:43px}
+}
+@media(max-width:700px){
+ header{height:70px;padding:0 15px}
+ .nav{gap:9px}
+ .nav a:not(.contact-btn){display:none}
+ .nav .contact-btn{padding:11px 13px;font-size:11px}
+ .hero-wrap{padding:0 12px;margin-top:13px}
+ .hero{min-height:365px;padding:35px 25px;border-radius:22px}
+ .hero h1{font-size:38px}
+ .hero:before{right:-120px}
+ .hero:after{right:2%;font-size:150px}
+ .benefits{grid-template-columns:1fr;gap:9px}
+ .wrap{margin:48px auto;padding:0 15px}
+ .section-title{font-size:29px}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .category{padding:18px 9px}
+ .shop-heading{align-items:stretch}
+ .shop-heading>div,.search{width:100%}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .product{padding:10px;border-radius:16px}
+ .product-art{height:112px}
+ .product h3{font-size:12px}
+ .product-price{font-size:18px}
+ .promo{padding:24px;align-items:flex-start;flex-direction:column}
+ .rx-card{grid-template-columns:1fr;padding:22px;gap:20px}
+ .contact-panel{align-items:flex-start;flex-direction:column;padding:24px}
+}
+@media(max-width:360px){
+ .brand strong{font-size:16px}
+ .brand small{font-size:8px}
+ .product-art{height:94px}
+ .product h3{font-size:11px}
+ .add-btn{font-size:10px}
+}
 </style>
 </head>
 <body>
 
-<div class="topbar">DRS PHARMACY · Your health, our priority · Call 9660073709</div>
+<div class="topline">DRS PHARMACY &nbsp; · &nbsp; YOUR HEALTH, OUR PRIORITY &nbsp; · &nbsp; 9660073709</div>
 
 <header>
 <a class="brand" href="/">
@@ -116,75 +161,84 @@ footer a{color:#a6f3dc}
 <nav class="nav">
 <a href="/">Home</a>
 <a href="/booking/">Path Lab</a>
-<a href="#categories">Shop</a>
+<a href="#categories">Explore</a>
 <a href="#prescription">Prescription</a>
-<a class="nav-cta" href="#contact">Contact Us</a>
+<a class="contact-btn" href="#contact">Contact Us</a>
 </nav>
 </header>
 
+<div class="hero-wrap">
 <section class="hero">
-<div class="hero-content">
-<div class="eyebrow">WELCOME TO DRS PHARMACY</div>
-<h1>Healthcare made<br>simple & accessible.</h1>
-<p>Your trusted neighbourhood pharmacy. Explore medicines, send your order request and connect with our team for availability.</p>
+<div class="hero-copy">
+<div class="eyebrow">WELCOME TO DRS · PHARMACY</div>
+<h1>Care that feels<br>closer to you.</h1>
+<p>Your trusted pharmacy experience, thoughtfully designed around your healthcare needs. Explore available medicines and connect with our team.</p>
 <div class="hero-actions">
-<a class="primary" href="#categories">Explore Store →</a>
-<a class="outline" href="https://wa.me/919660073709">WhatsApp Us</a>
+<a class="btn-light" href="#shop">Explore Store &nbsp; →</a>
+<a class="btn-glass" href="https://wa.me/919660073709">WhatsApp Us</a>
 </div>
-<div class="hero-note">Trusted service · Personal assistance · Jodhpur</div>
+<div class="hero-foot">PERSONAL ASSISTANCE &nbsp; · &nbsp; JODHPUR &nbsp; · &nbsp; DRS PHARMACY</div>
+</div>
+</section>
+</div>
+
+<div class="benefits">
+<div class="benefit"><div class="b-icon">💊</div><div><strong>Medicine Assistance</strong><small>Check current availability</small></div></div>
+<div class="benefit"><div class="b-icon">📋</div><div><strong>Prescription Support</strong><small>Share a valid prescription</small></div></div>
+<div class="benefit"><div class="b-icon">🤝</div><div><strong>Personal Care</strong><small>Connect with our team</small></div></div>
+</div>
+
+<section class="wrap" id="categories">
+<div class="intro">
+<div class="section-label">THE DRS EXPERIENCE</div>
+<h2 class="section-title">How can we help you today?</h2>
+<p class="section-sub">A more thoughtful way to connect with your pharmacy.</p>
+</div>
+<div class="category-grid">
+<a class="category" href="#shop"><div class="category-icon">💊</div><strong>Shop Medicines</strong><small>Explore available stock</small></a>
+<a class="category" href="#prescription"><div class="category-icon">📄</div><strong>Prescription Care</strong><small>Share your prescription</small></a>
+<a class="category" href="#contact"><div class="category-icon">🩺</div><strong>Health Assistance</strong><small>Talk to our team</small></a>
+<a class="category" href="https://wa.me/919660073709"><div class="category-icon">💬</div><strong>Talk to DRS</strong><small>Connect on WhatsApp</small></a>
 </div>
 </section>
 
-<div class="features">
-<div class="feature"><div class="feature-icon">💊</div><div><strong>Medicine Assistance</strong><small>Ask about medicine availability</small></div></div>
-<div class="feature"><div class="feature-icon">📋</div><div><strong>Prescription Support</strong><small>Share a valid prescription</small></div></div>
-<div class="feature"><div class="feature-icon">🤝</div><div><strong>Personal Care</strong><small>Talk directly with our team</small></div></div>
+<section class="wrap" id="shop">
+<div class="shop-heading">
+<div>
+<div class="section-label">DRS ONLINE STORE</div>
+<h2>Thoughtfully selected essentials.</h2>
 </div>
-
-<section class="content" id="categories">
-<div class="section-top">
-<div class="kicker">EXPLORE DRS PHARMACY</div>
-<h2>What are you looking for?</h2>
-<p>Find the right healthcare essentials with assistance from our pharmacy team.</p>
+<input class="search" id="search" placeholder="⌕  Search medicines..." oninput="renderMedicines()">
 </div>
-<div class="categories">
-<a class="category" href="#shop"><div class="category-icon">💊</div><strong>Medicines</strong><small>Browse available products</small></a>
-<a class="category" href="#prescription"><div class="category-icon">📄</div><strong>Prescription</strong><small>Share your prescription</small></a>
-<a class="category" href="#contact"><div class="category-icon">🩺</div><strong>Health Support</strong><small>Get pharmacy assistance</small></a>
-<a class="category" href="https://wa.me/919660073709"><div class="category-icon">💬</div><strong>Talk to Us</strong><small>Connect on WhatsApp</small></a>
+<div class="notice" id="catalogueNotice">Connecting to DRS Pharmacy stock...</div>
+<div class="product-grid" id="medicineGrid">
+<div class="empty">Loading available medicines...</div>
 </div>
 </section>
 
-<section class="content" id="shop">
-<div class="shop-head">
-<div><div class="kicker">DRS ONLINE STORE</div><h2>Explore Medicines</h2></div>
-<input class="search" id="search" placeholder="⌕  Search medicine..." oninput="renderMedicines()">
-</div>
-<div class="shop-message" id="catalogueNotice">Our live medicine catalogue is being connected. Contact DRS Pharmacy for current availability.</div>
-<div class="products" id="medicineGrid">
-<div class="empty">Your medicine catalogue will appear here after the stock connection is activated.</div>
-</div>
-</section>
-
-<section class="content">
+<section class="wrap">
 <div class="promo">
-<div><div class="kicker">NEED MEDICINE HELP?</div><h2>Can't find what you need?</h2><p>Send your medicine enquiry to our team. We'll help you check availability.</p></div>
-<a class="primary" href="https://wa.me/919660073709">Ask on WhatsApp →</a>
+<div>
+<div class="section-label">PERSONAL PHARMACY ASSISTANCE</div>
+<h2>Looking for something specific?</h2>
+<p>Can't find a medicine in the store? Send an enquiry to our pharmacy team.</p>
+</div>
+<a href="https://wa.me/919660073709">ASK DRS ON WHATSAPP →</a>
 </div>
 </section>
 
-<section class="content" id="prescription">
-<div class="prescription">
+<section class="wrap" id="prescription">
+<div class="rx-card">
 <div>
-<div class="kicker">PRESCRIPTION ASSISTANCE</div>
-<h2>Have a prescription?</h2>
-<p>Select your prescription file and share your details. WhatsApp will open so you can attach the file directly in the chat.</p>
-<p>Accepted formats: JPG, PNG and PDF. Maximum size: 5 MB.</p>
+<div class="section-label">PRESCRIPTION ASSISTANCE</div>
+<h2>Your prescription.<br>Our personal attention.</h2>
+<p>Select your prescription photo or PDF and enter your details. WhatsApp will open so you can attach the file directly in the chat.</p>
+<p>Accepted formats: JPG, PNG and PDF · Maximum 5 MB.</p>
 </div>
 <div>
-<div class="uploadbox">
-<div class="fileicon">📄</div>
-<strong>Choose prescription file</strong>
+<div class="upload">
+<div class="upload-icon">📄</div>
+<strong>Choose your prescription</strong>
 <input type="file" id="prescriptionFile" accept=".jpg,.jpeg,.png,.pdf">
 <p class="small" id="fileName">No file selected</p>
 </div>
@@ -192,16 +246,23 @@ footer a{color:#a6f3dc}
 <input class="field" id="patientName" placeholder="Enter patient name">
 <label>Mobile Number *</label>
 <input class="field" id="patientMobile" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number">
-<button class="whatsapp" onclick="sendPrescription()">Continue on WhatsApp →</button>
-<div class="disclaimer">Important: This form does not upload or store files on the website. Please attach your selected prescription manually after WhatsApp opens. Prescription medicines are supplied only after valid prescription verification.</div>
+<button class="whatsapp" onclick="sendPrescription()">CONTINUE ON WHATSAPP →</button>
+<div class="disclaimer">This page does not upload or store prescription files. After WhatsApp opens, attach your selected file manually. Prescription medicines are supplied only after valid prescription verification.</div>
 </div>
 </div>
 </section>
 
-<section class="content" id="contact">
-<div class="contact">
-<div><div class="kicker">WE ARE HERE TO HELP</div><h2>Connect with DRS Pharmacy</h2><p>3/22 Sector 3 KBHB, Jodhpur, Rajasthan<br>Phone: 9660073709</p></div>
-<div><a href="tel:9660073709">Call Now →</a><br><br><a href="https://wa.me/919660073709">WhatsApp DRS →</a></div>
+<section class="wrap" id="contact">
+<div class="contact-panel">
+<div>
+<div class="section-label">WE ARE HERE FOR YOU</div>
+<h2>Let's take care of your needs.</h2>
+<p>DRS PATH LAB & PHARMACY<br>3/22 Sector 3 KBHB, Jodhpur, Rajasthan<br>Phone: 9660073709</p>
+</div>
+<div class="contact-links">
+<a href="tel:9660073709">CALL DRS →</a><br>
+<a href="https://wa.me/919660073709">WHATSAPP DRS →</a>
+</div>
 </div>
 </section>
 
@@ -210,25 +271,29 @@ footer a{color:#a6f3dc}
 3/22 Sector 3 KBHB, Jodhpur, Rajasthan<br>
 Phone: <a href="tel:9660073709">9660073709</a><br>
 <a href="https://drspathlab.com">drspathlab.com</a><br>
-<small>Medicine availability and supply are subject to confirmation and applicable prescription requirements.</small>
+Medicine availability and supply are subject to confirmation and applicable prescription requirements.
 </footer>
 
-<button class="cart-fab" onclick="openCart()">🛒 My Cart <span id="cartCount">0</span></button>
+<button class="cart-fab" onclick="openCart()">🛒 &nbsp; MY CART <span id="cartCount">0</span></button>
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
+
 <aside class="drawer" id="drawer">
-<div class="drawer-head"><h2>Your Shopping Cart</h2><button class="close" onclick="closeCart()">×</button></div>
-<div id="cartItems"><p class="small">Your cart is empty. Add medicines to get started.</p></div>
-<div class="cart-total">Total: ₹<span id="cartTotal">0.00</span></div>
+<div class="drawer-head">
+<h2>Your Shopping Bag</h2>
+<button class="close" onclick="closeCart()">×</button>
+</div>
+<div id="cartItems"><p class="small">Your cart is empty. Explore medicines to get started.</p></div>
+<div class="total">Total: ₹<span id="cartTotal">0.00</span></div>
 <form id="orderForm">
-<h3>Order Details</h3>
+<h3>Delivery Details</h3>
 <label>Customer Name *</label>
 <input class="field" id="customerName" required placeholder="Your name">
 <label>Mobile Number *</label>
 <input class="field" id="customerPhone" required maxlength="10" inputmode="numeric" placeholder="10-digit mobile">
 <label>Delivery Address</label>
 <textarea class="field" id="customerAddress" rows="2" placeholder="Your address"></textarea>
-<button class="checkout" type="submit">Send Order Request</button>
-<p class="small">No online payment. Availability and order confirmation will be checked by DRS Pharmacy.</p>
+<button class="checkout" type="submit">SEND ORDER REQUEST →</button>
+<p class="small">No online payment is collected. Medicine availability and order confirmation will be checked by DRS Pharmacy.</p>
 </form>
 </aside>
 
@@ -242,98 +307,179 @@ async function loadMedicines(){
   if(!r.ok)throw new Error("API unavailable");
   const d=await r.json();
   medicines=Array.isArray(d)?d:(d.medicines||[]);
-  document.getElementById("catalogueNotice").textContent=medicines.length?"Available medicines from DRS Pharmacy stock.":"No medicines are currently listed.";
+  document.getElementById("catalogueNotice").textContent=
+   medicines.length?"Live availability from DRS Pharmacy stock.":"No medicines are currently listed.";
   renderMedicines();
  }catch(e){
-  document.getElementById("catalogueNotice").textContent="Live catalogue connection is pending. Please contact DRS Pharmacy for current availability.";
+  document.getElementById("catalogueNotice").textContent=
+   "Live stock connection is temporarily unavailable. Contact DRS Pharmacy for assistance.";
  }
 }
+
 function renderMedicines(){
  const q=document.getElementById("search").value.toLowerCase().trim();
- const list=medicines.filter(m=>(m.name||"").toLowerCase().includes(q)&&Number(m.quantity)>0&&(!m.expiry||new Date(m.expiry+"T23:59:59")>=new Date()));
- const grid=document.getElementById("medicineGrid");grid.innerHTML="";
- if(!list.length){grid.innerHTML='<div class="empty">No matching medicines found. Please contact our team for assistance.</div>';return;}
+ const list=medicines.filter(m=>
+  (m.name||"").toLowerCase().includes(q)&&
+  Number(m.quantity)>0&&
+  (!m.expiry||new Date(m.expiry+"T23:59:59")>=new Date())
+ );
+ const grid=document.getElementById("medicineGrid");
+ grid.innerHTML="";
+ if(!list.length){
+  grid.innerHTML='<div class="empty">No matching medicines found. Please contact our pharmacy team for assistance.</div>';
+  return;
+ }
  list.forEach(m=>{
-  const card=document.createElement("article");card.className="product";
-  const art=document.createElement("div");art.className="product-art";art.textContent="💊";
-  const name=document.createElement("h3");name.textContent=m.name||"Medicine";
-  const sub=document.createElement("div");sub.className="sub";sub.textContent=m.generic_name||"DRS Pharmacy";
-  const price=document.createElement("div");price.className="price";price.textContent="₹"+Number(m.selling_price||0).toFixed(2);
-  const stock=document.createElement("div");stock.className="stock";stock.textContent="Available";
-  const add=document.createElement("button");add.className="add";add.textContent="ADD TO CART +";add.onclick=()=>addToCart(m.id);
-  card.append(art,name,sub,price,stock,add);grid.append(card);
+  const card=document.createElement("article");
+  card.className="product";
+  const art=document.createElement("div");
+  art.className="product-art";
+  art.innerHTML='<span class="product-tag">DRS AVAILABLE</span><span>💊</span>';
+  const name=document.createElement("h3");
+  name.textContent=m.name||"Medicine";
+  const sub=document.createElement("div");
+  sub.className="generic";
+  sub.textContent=m.generic_name||"DRS Pharmacy";
+  const price=document.createElement("div");
+  price.className="product-price";
+  price.textContent="₹"+Number(m.selling_price||0).toFixed(2);
+  const stock=document.createElement("div");
+  stock.className="stock-label";
+  stock.textContent="● Available";
+  const add=document.createElement("button");
+  add.className="add-btn";
+  add.textContent="ADD TO BAG +";
+  add.onclick=()=>addToCart(m.id);
+  card.append(art,name,sub,price,stock,add);
+  grid.append(card);
  });
 }
+
 function addToCart(id){
- const m=medicines.find(x=>String(x.id)===String(id));if(!m)return;
+ const m=medicines.find(x=>String(x.id)===String(id));
+ if(!m)return;
  cart[id]=(cart[id]||0)+1;
- if(cart[id]>Number(m.quantity)){cart[id]=Number(m.quantity);alert("Available stock limit reached.");}
- renderCart();openCart();
+ if(cart[id]>Number(m.quantity)){
+  cart[id]=Number(m.quantity);
+  alert("Available stock limit reached.");
+ }
+ renderCart();
+ openCart();
 }
+
 function changeQty(id,delta){
- const m=medicines.find(x=>String(x.id)===String(id));if(!m)return;
+ const m=medicines.find(x=>String(x.id)===String(id));
+ if(!m)return;
  cart[id]=(cart[id]||0)+delta;
  if(cart[id]<=0)delete cart[id];
- else if(cart[id]>Number(m.quantity)){cart[id]=Number(m.quantity);alert("Available stock limit reached.");}
+ else if(cart[id]>Number(m.quantity)){
+  cart[id]=Number(m.quantity);
+  alert("Available stock limit reached.");
+ }
  renderCart();
 }
+
 function renderCart(){
- const box=document.getElementById("cartItems");box.innerHTML="";
+ const box=document.getElementById("cartItems");
+ box.innerHTML="";
  let total=0,count=0;
  Object.keys(cart).forEach(id=>{
-  const m=medicines.find(x=>String(x.id)===String(id));if(!m)return;
-  const qty=cart[id],price=Number(m.selling_price||0);total+=qty*price;count+=qty;
-  const row=document.createElement("div");row.className="cart-row";
-  const info=document.createElement("div");info.textContent=m.name+" · ₹"+price.toFixed(2);
-  const controls=document.createElement("div");controls.className="qty";
-  const minus=document.createElement("button");minus.textContent="−";minus.onclick=()=>changeQty(id,-1);
+  const m=medicines.find(x=>String(x.id)===String(id));
+  if(!m)return;
+  const qty=cart[id],price=Number(m.selling_price||0);
+  total+=qty*price;count+=qty;
+  const row=document.createElement("div");
+  row.className="cart-row";
+  const info=document.createElement("div");
+  info.textContent=m.name+" · ₹"+price.toFixed(2);
+  const controls=document.createElement("div");
+  controls.className="qty";
+  const minus=document.createElement("button");
+  minus.textContent="−";minus.onclick=()=>changeQty(id,-1);
   const n=document.createElement("strong");n.textContent=qty;
-  const plus=document.createElement("button");plus.textContent="+";plus.onclick=()=>changeQty(id,1);
-  controls.append(minus,n,plus);row.append(info,controls);box.append(row);
+  const plus=document.createElement("button");
+  plus.textContent="+";plus.onclick=()=>changeQty(id,1);
+  controls.append(minus,n,plus);
+  row.append(info,controls);
+  box.append(row);
  });
- if(!count)box.innerHTML='<p class="small">Your cart is empty. Add medicines to get started.</p>';
+ if(!count)box.innerHTML='<p class="small">Your cart is empty. Explore medicines to get started.</p>';
  document.getElementById("cartCount").textContent=count;
  document.getElementById("cartTotal").textContent=total.toFixed(2);
 }
-function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").classList.add("open")}
-function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").classList.remove("open")}
+
+function openCart(){
+ document.getElementById("drawer").classList.add("open");
+ document.getElementById("overlay").classList.add("open");
+}
+function closeCart(){
+ document.getElementById("drawer").classList.remove("open");
+ document.getElementById("overlay").classList.remove("open");
+}
+
 document.getElementById("orderForm").addEventListener("submit",async e=>{
  e.preventDefault();
  if(!Object.keys(cart).length){alert("Please add medicines first.");return;}
  const name=document.getElementById("customerName").value.trim();
  const phone=document.getElementById("customerPhone").value.trim();
  if(!/^[0-9]{10}$/.test(phone)){alert("Enter a valid 10-digit mobile number.");return;}
- const payload={customer_name:name,phone,address:document.getElementById("customerAddress").value.trim(),items:Object.keys(cart).map(id=>({medicine_id:id,quantity:cart[id]}))};
+ const payload={
+  customer_name:name,
+  phone,
+  address:document.getElementById("customerAddress").value.trim(),
+  items:Object.keys(cart).map(id=>({medicine_id:id,quantity:cart[id]}))
+ };
  try{
-  const r=await fetch("/api/public/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-  const d=await r.json();if(!r.ok)throw new Error(d.error||"Order API unavailable");
-  alert("Order request submitted. DRS Pharmacy will contact you.");cart={};renderCart();e.target.reset();closeCart();
+  const r=await fetch("/api/public/orders",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(payload)
+  });
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||"Order API unavailable");
+  alert("Order request submitted. DRS Pharmacy will contact you.");
+  cart={};renderCart();e.target.reset();closeCart();
  }catch(err){
-  const lines=Object.keys(cart).map(id=>{const m=medicines.find(x=>String(x.id)===String(id));return m?m.name+" x "+cart[id]:"";}).join("\n");
-  const msg="Hello DRS Pharmacy, I want to request these medicines:\n"+lines+"\nName: "+name+"\nMobile: "+phone+"\nAddress: "+payload.address;
-  alert("Online order connection is not active yet. Your WhatsApp message will open instead.");
+  const lines=Object.keys(cart).map(id=>{
+   const m=medicines.find(x=>String(x.id)===String(id));
+   return m?m.name+" x "+cart[id]:"";
+  }).join("\n");
+  const msg="Hello DRS Pharmacy, I want to request these medicines:\n"+
+   lines+"\nName: "+name+"\nMobile: "+phone+
+   "\nAddress: "+payload.address;
+  alert("Online order service is not active yet. WhatsApp will open instead.");
   window.open("https://wa.me/919660073709?text="+encodeURIComponent(msg),"_blank");
  }
 });
+
 const fileInput=document.getElementById("prescriptionFile");
 fileInput.addEventListener("change",()=>{
  const f=fileInput.files[0];
  if(!f){document.getElementById("fileName").textContent="No file selected";return;}
  if(!["image/jpeg","image/png","application/pdf"].includes(f.type)||f.size>5*1024*1024){
-  alert("Select JPG, PNG or PDF up to 5 MB.");fileInput.value="";document.getElementById("fileName").textContent="No file selected";return;
+  alert("Select JPG, PNG or PDF up to 5 MB.");
+  fileInput.value="";
+  document.getElementById("fileName").textContent="No file selected";
+  return;
  }
  document.getElementById("fileName").textContent="Selected: "+f.name+" · Attach manually in WhatsApp";
 });
+
 function sendPrescription(){
  const patient=document.getElementById("patientName").value.trim();
  const mobile=document.getElementById("patientMobile").value.trim();
  if(!patient||!/^[0-9]{10}$/.test(mobile)||!fileInput.files[0]){
-  alert("Enter patient name, valid mobile number and select a file.");return;
+  alert("Enter patient name, valid mobile number and select a file.");
+  return;
  }
- const msg="Hello DRS Pharmacy,\nPatient: "+patient+"\nMobile: "+mobile+"\nI will attach my prescription in this chat.";
+ const msg="Hello DRS Pharmacy,\nPatient: "+patient+
+  "\nMobile: "+mobile+
+  "\nI will attach my prescription file in this chat.";
  window.location.href="https://wa.me/919660073709?text="+encodeURIComponent(msg);
 }
-loadMedicines();renderCart();
+
+loadMedicines();
+renderCart();
 </script>
 </body>
 </html>
