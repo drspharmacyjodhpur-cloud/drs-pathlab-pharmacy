@@ -180,7 +180,33 @@ footer a:hover{color:#53d4b6}
  background:#18a96c;color:white;padding:15px 19px;border-radius:40px;
  font-weight:800;font-size:13px;box-shadow:0 8px 25px #0002
 }
+/* DRS PREMIUM INTRO SLIDER */
+.intro-slider{
+ display:flex;
+ overflow:hidden;
+ scroll-behavior:smooth;
+}
 
+.intro-slide{
+ flex:0 0 100%;
+ min-width:100%;
+ scroll-snap-align:start;
+}
+
+@media(max-width:800px){
+ .intro-slider{
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+ }
+ .intro-slider::-webkit-scrollbar{
+  display:none;
+ }
+ .intro-slide{
+  min-height:520px;
+ }
+}
 /* MOBILE */
 @media(max-width:800px){
  .navbar{height:70px}
@@ -237,42 +263,143 @@ footer a:hover{color:#53d4b6}
 
 <main>
 
-<section class="hero" id="home">
- <div class="container hero-grid">
-  <div>
-   <span class="eyebrow">YOUR HEALTH, OUR PRIORITY</span>
-   <h1>Healthcare with <span>care & trust.</span></h1>
-   <p class="hero-copy">
-    Welcome to DRS Path Lab & Pharmacy, Jodhpur.
-    We are here to make healthcare access simpler through
-    pharmacy support, diagnostic test enquiries and convenient assistance.
-   </p>
 
-   <div class="hero-actions">
-    <a class="btn btn-green" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20healthcare%20service%20information.">WhatsApp Enquiry</a>
-    <a class="btn btn-outline" href="#services">Explore Services</a>
-   </div>
+<!-- DRS PREMIUM INTRO SLIDER -->
+<section id="home" style="background:#f0faf8;padding:35px 0 45px;overflow:hidden;">
+  <style>
+    .drs-slider-wrap{max-width:1160px;width:90%;margin:auto;position:relative}
+    .drs-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:26px}
+    .drs-slider::-webkit-scrollbar{display:none}
+    .drs-slide{flex:0 0 100%;min-width:100%;scroll-snap-align:start;min-height:490px;background:white;border-radius:26px;padding:48px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;box-sizing:border-box}
+    .drs-slide h2{font:800 clamp(30px,4vw,48px) Manrope,sans-serif;color:#073b4c;line-height:1.15;margin:12px 0 20px}
+    .drs-slide p{font:400 16px/1.8 'DM Sans',sans-serif;color:#687e87}
+    .drs-kicker{color:#13a58c;font-weight:800;letter-spacing:2px;font-size:12px}
+    .drs-visual{min-height:330px;border-radius:22px;background:linear-gradient(140deg,#d5f5eb,#e6f5ff);display:grid;place-items:center;overflow:hidden}
+    .drs-visual img{width:100%;height:330px;object-fit:cover;border-radius:22px}
+    .drs-brandmark{width:110px;height:110px;border-radius:28px;background:linear-gradient(145deg,#13a58c,#087e9b);display:grid;place-items:center;color:white;font-size:55px;font-weight:800;box-shadow:0 15px 35px #073b4c22}
+    .drs-points{display:grid;gap:13px;margin-top:22px}
+    .drs-point{background:#f1f9f7;border-radius:13px;padding:15px 18px;color:#073b4c;font-weight:700}
+    .drs-point span{color:#13a58c;margin-right:9px}
+    .drs-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:22px}
+    .drs-arrow{border:0;background:#073b4c;color:white;width:42px;height:42px;border-radius:50%;font-size:23px;cursor:pointer}
+    .drs-dots{display:flex;gap:9px}
+    .drs-dot{width:9px;height:9px;border:0;border-radius:20px;background:#b8d8d1;padding:0;cursor:pointer}
+    .drs-dot.active{width:27px;background:#13a58c}
+    @media(max-width:800px){
+      .drs-slider-wrap{width:92%}
+      .drs-slide{grid-template-columns:1fr;gap:20px;padding:27px 22px;min-height:0}
+      .drs-slide h2{font-size:32px}
+      .drs-slide p{font-size:14px}
+      .drs-visual{min-height:210px}
+      .drs-visual img{height:210px}
+      .drs-controls{margin-top:17px}
+    }
+  </style>
 
-   <p class="hero-note">DRS PATH LAB & PHARMACY · JODHPUR, RAJASTHAN</p>
-  </div>
+  <div class="drs-slider-wrap">
+    <div class="drs-slider" id="drsIntroSlider">
 
-  <div class="hero-art">
-   <div class="health-card">
-    <span class="cross">✚</span>
-    <h3>Your health matters to us.</h3>
-    <p>Pharmacy support · Diagnostic enquiries · Healthcare assistance</p>
-    <div class="pulse">
-     <svg viewBox="0 0 320 100" preserveAspectRatio="none">
-      <path d="M0 55 H65 L85 55 L105 12 L130 87 L155 38 L175 55 H220 L240 55 L255 25 L270 55 H320"
-       fill="none" stroke="#13a58c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-     </svg>
+      <!-- SLIDE 1: DRS INTRO -->
+      <article class="drs-slide">
+        <div>
+          <span class="drs-kicker">WELCOME TO DRS</span>
+          <h2>Healthcare with care & trust.</h2>
+          <p>DRS Path Lab & Pharmacy, Jodhpur. Pharmacy support, diagnostic test enquiries and convenient healthcare assistance — with care and responsibility.</p>
+          <p style="margin-top:20px;font-weight:800;color:#13a58c;">DRS PATH LAB & PHARMACY · JODHPUR</p>
+          <a href="/discover/" style="display:inline-block;margin-top:22px;background:#13a58c;color:white;padding:14px 23px;border-radius:10px;font-weight:800;">Discover DRS →</a>
+        </div>
+        <div class="drs-visual">
+          <div style="text-align:center;padding:25px;">
+            <div class="drs-brandmark">✚</div>
+            <h3 style="font:800 24px Manrope;color:#073b4c;margin-top:20px;">DRS PATH LAB</h3>
+            <p style="font-size:13px;letter-spacing:3px;font-weight:800;color:#13a58c;">AND PHARMACY</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 2: ABOUT DRS -->
+      <article class="drs-slide">
+        <div>
+          <span class="drs-kicker">ABOUT DRS</span>
+          <h2>Your healthcare needs deserve attention.</h2>
+          <p>DRS Path Lab & Pharmacy is based in Jodhpur, Rajasthan. Our aim is to make access to pharmacy support and diagnostic service information more convenient through clear communication and responsible assistance.</p>
+          <div class="drs-points">
+            <div class="drs-point"><span>✓</span> Clear service information</div>
+            <div class="drs-point"><span>✓</span> Pharmacy enquiry assistance</div>
+            <div class="drs-point"><span>✓</span> Diagnostic test coordination</div>
+          </div>
+        </div>
+        <div class="drs-visual">
+          <div style="text-align:center;padding:25px;">
+            <div style="font-size:100px;color:#13a58c;">✚</div>
+            <h3 style="font:800 25px Manrope;color:#073b4c;">Care with responsibility</h3>
+            <p>Serving Jodhpur, Rajasthan</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 3: WHY CHOOSE DRS -->
+      <article class="drs-slide">
+        <div>
+          <span class="drs-kicker">WHY CHOOSE DRS</span>
+          <h2>Simple access. Responsible care.</h2>
+          <p>We believe healthcare support should be clear, approachable and responsible.</p>
+          <div class="drs-points">
+            <div class="drs-point"><span>01 ·</span> Clear Communication</div>
+            <div class="drs-point"><span>02 ·</span> Convenient Enquiries</div>
+            <div class="drs-point"><span>03 ·</span> Local Assistance</div>
+          </div>
+          <a href="https://wa.me/919660073709" style="display:inline-block;margin-top:22px;background:#073b4c;color:white;padding:14px 23px;border-radius:10px;font-weight:800;">Connect with DRS →</a>
+        </div>
+        <div class="drs-visual">
+          <div style="text-align:center;padding:25px;">
+            <div style="font-size:95px;color:#13a58c;">♥</div>
+            <h3 style="font:800 25px Manrope;color:#073b4c;">Your trust matters</h3>
+            <p>Clear information · Local support · Responsible care</p>
+          </div>
+        </div>
+      </article>
+
     </div>
-    <p>Connecting you with healthcare support in Jodhpur.</p>
-   </div>
-   <div class="float-tag">✦ DRS HEALTHCARE · JODHPUR</div>
+
+    <div class="drs-controls">
+      <button class="drs-arrow" type="button" onclick="drsMove(-1)" aria-label="Previous slide">‹</button>
+      <div class="drs-dots">
+        <button class="drs-dot active" onclick="drsGo(0)" aria-label="Slide 1"></button>
+        <button class="drs-dot" onclick="drsGo(1)" aria-label="Slide 2"></button>
+        <button class="drs-dot" onclick="drsGo(2)" aria-label="Slide 3"></button>
+      </div>
+      <button class="drs-arrow" type="button" onclick="drsMove(1)" aria-label="Next slide">›</button>
+    </div>
   </div>
- </div>
+
+  <script>
+    (function(){
+      const slider=document.getElementById('drsIntroSlider');
+      if(!slider)return;
+      const dots=document.querySelectorAll('.drs-dot');
+      function current(){
+        return Math.round(slider.scrollLeft/slider.clientWidth);
+      }
+      function update(){
+        const index=current();
+        dots.forEach((dot,i)=>dot.classList.toggle('active',i===index));
+      }
+      window.drsGo=function(index){
+        slider.scrollTo({left:index*slider.clientWidth,behavior:'smooth'});
+      };
+      window.drsMove=function(direction){
+        let next=current()+direction;
+        if(next<0)next=2;
+        if(next>2)next=0;
+        window.drsGo(next);
+      };
+      slider.addEventListener('scroll',update);
+      window.addEventListener('resize',update);
+    })();
+  </script>
 </section>
+<!-- END DRS PREMIUM INTRO SLIDER -->
 
 <section class="trust">
  <div class="container trust-grid">
