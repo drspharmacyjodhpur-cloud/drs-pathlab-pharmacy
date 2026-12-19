@@ -129,6 +129,89 @@ section.content-section{padding:85px 0}
 .service-card p{font-size:13px;line-height:1.85;color:var(--muted);min-height:95px}
 .service-card a{display:inline-block;margin-top:19px;color:var(--teal);font-size:12px;font-weight:800}
 
+/* DRS ULTRA PREMIUM SERVICE CARDS */
+.service-card.premium-card{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  padding:34px 30px;
+  min-height:340px;
+  border:1px solid #dcefeb;
+  border-radius:24px;
+  background:linear-gradient(145deg,#ffffff 0%,#f0faf7 100%);
+  box-shadow:0 12px 35px rgba(7,59,76,.07);
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.premium-card:hover{
+  transform:translateY(-10px);
+  border-color:#13a58c;
+  box-shadow:0 24px 55px rgba(7,59,76,.15);
+}
+.premium-glow{
+  position:absolute;
+  width:190px;
+  height:190px;
+  right:-75px;
+  top:-80px;
+  border-radius:50%;
+  background:radial-gradient(circle,#b9f0df 0%,rgba(185,240,223,0) 70%);
+  z-index:-1;
+}
+.premium-icon{
+  width:70px;
+  height:70px;
+  border-radius:21px;
+  background:linear-gradient(145deg,#13a58c,#087e9b);
+  color:white;
+  font-size:32px;
+  box-shadow:0 12px 25px rgba(19,165,140,.22);
+}
+.premium-label{
+  display:block;
+  margin:24px 0 10px;
+  color:#13a58c;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.premium-card h3{
+  font-size:23px;
+  margin-bottom:13px;
+}
+.premium-card p{
+  min-height:75px;
+  font-size:14px;
+}
+.premium-link{
+  display:flex!important;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:23px!important;
+  padding:14px 17px;
+  border-radius:11px;
+  background:#073b4c;
+  color:white!important;
+  font-size:12px!important;
+  letter-spacing:.5px;
+}
+.premium-link span{
+  font-size:22px;
+  transition:transform .25s ease;
+}
+.premium-link:hover{
+  background:#13a58c;
+}
+.premium-link:hover span{
+  transform:translateX(5px);
+}
+@media(max-width:800px){
+  .service-card.premium-card{
+    min-height:0;
+    padding:29px 24px;
+  }
+  .premium-card p{min-height:0}
+}
+
 /* ABOUT */
 .about{background:#f1f9f7}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
@@ -419,26 +502,36 @@ footer a:hover{color:#53d4b6}
 
   <div class="service-grid">
 
-  <article class="service-card">
-    <div class="service-icon">✚</div>
-    <h3>DRS Path Lab</h3>
-    <p>Explore diagnostic test information, indicative prices and online booking assistance.</p>
-    <a href="/test/">ENTER PATH LAB →</a>
-  </article>
+  
+<!-- DRS PREMIUM SERVICE CARDS -->
+<article class="service-card premium-card">
+  <div class="premium-glow"></div>
+  <div class="service-icon premium-icon">✚</div>
+  <span class="premium-label">DIAGNOSTICS</span>
+  <h3>DRS Path Lab</h3>
+  <p>Explore diagnostic test information, indicative prices and online booking assistance.</p>
+  <a href="/test/" class="premium-link">EXPLORE PATH LAB <span>→</span></a>
+</article>
 
-  <article class="service-card">
-    <div class="service-icon">⚕</div>
-    <h3>DRS Pharmacy</h3>
-    <p>Explore medicines, check product availability, place enquiries and access prescription assistance.</p>
-    <a href="/pharmacy/">ENTER PHARMACY →</a>
-  </article>
+<article class="service-card premium-card">
+  <div class="premium-glow"></div>
+  <div class="service-icon premium-icon">⚕</div>
+  <span class="premium-label">PHARMACY CARE</span>
+  <h3>DRS Pharmacy</h3>
+  <p>Explore medicines, check product availability, place enquiries and access prescription assistance.</p>
+  <a href="/pharmacy/" class="premium-link">EXPLORE PHARMACY <span>→</span></a>
+</article>
 
-  <article class="service-card">
-    <div class="service-icon">♥</div>
-    <h3>DRS Health & Wellness</h3>
-    <p>Explore family wellness, diagnostic awareness and healthy living information.</p>
-    <a href="/discover/">EXPLORE HEALTH →</a>
-  </article>
+<article class="service-card premium-card">
+  <div class="premium-glow"></div>
+  <div class="service-icon premium-icon">♥</div>
+  <span class="premium-label">HEALTH & WELLNESS</span>
+  <h3>DRS Health & Wellness</h3>
+  <p>Explore family wellness, diagnostic awareness and healthy living information.</p>
+  <a href="/discover/" class="premium-link">DISCOVER WELLNESS <span>→</span></a>
+</article>
+<!-- END DRS PREMIUM SERVICE CARDS -->
+
 
 </div>
  </div>
