@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRS Pharmacy Admin</title>
+<style>
+:root{--navy:#073b63;--teal:#087e91;--bg:#f2f6fa;--ink:#183047;--line:#dbe5ec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 16px}header h1{font-size:20px;margin:0}header p{margin:6px 0 0;color:#c9e5f5}
+main{max-width:1180px;margin:18px auto;padding:0 12px}.card{background:#fff;border-radius:13px;padding:17px;margin:0 0 14px;box-shadow:0 3px 14px #17334a12}
+h2{font-size:19px;margin:0 0 14px;color:#07517b}h3{font-size:16px;margin:0 0 12px;color:#07517b}
+input,select,textarea,button{font:inherit;border-radius:8px;padding:11px;width:100%;border:1px solid #cbd6df;margin:5px 0}
+textarea{min-height:70px}button{border:0;background:var(--teal);color:white;font-weight:bold;cursor:pointer}button.secondary{background:var(--navy)}button.danger{background:#b83232}button.light{background:#eaf3f8;color:#07517b}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:#eaf5fa;padding:14px;border-radius:10px}.stat span{display:block;color:#557084}.stat strong{display:block;font-size:23px;color:#07517b;margin-top:7px}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.nav button{width:auto;padding:10px 13px;background:#dceaf2;color:#16445f}.nav button.active{background:var(--navy);color:#fff}
+.hidden{display:none!important}.muted{color:#647b8c;font-size:13px;line-height:1.45}#message{display:none;padding:12px;border-radius:8px;margin-bottom:12px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;min-width:550px}th,td{text-align:left;padding:9px;border-bottom:1px solid #e4ebf0}th{background:#f2f7fa}
+.row-actions{display:flex;gap:6px}.row-actions button{width:auto;padding:7px 9px}.section{display:none}.section.active{display:block}
+label{font-size:13px;color:#506879;display:block;margin-top:5px}.inline{display:flex;gap:8px;align-items:center}.inline>*{flex:1}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.card{padding:13px}.nav button{flex:1}}
+</style>
+</head>
+<body>
+<header><h1>DRS PATH LAB & PHARMACY</h1><p>Pharmacy Management • Admin Panel</p></header>
+<main>
+<div id="message"></div>
+<section id="auth" class="card">
+ <div class="grid">
+  <div><h2>Admin Login</h2><input id="username" autocomplete="username" placeholder="Admin username"><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button onclick="login()">Login to Dashboard</button></div>
+  <div><h2>First-time Setup</h2><p class="muted">Only if no administrator exists. Configure BOOTSTRAP_SECRET in Worker secrets first. Remove that secret after setup.</p><input id="secret" type="password" placeholder="Bootstrap secret"><input id="newuser" placeholder="New username (4–40 chars)"><input id="newpass" type="password" placeholder="New password (minimum 12 characters)"><button class="secondary" onclick="setupAdmin()">Create First Admin</button></div>
+ </div>
+</section>
+<section id="app" class="hidden">
+ <div class="card inline"><div><strong>Welcome, <span id="adminname">Admin</span></strong><div class="muted">DRS Pharmacy Management</div></div><button class="danger" onclick="logout()" style="max-width:130px">Logout</button></div>
+ <nav class="nav">
+  <button class="active" data-tab="home" onclick="showTab('home',this)">Dashboard</button>
+  <button data-tab="stock" onclick="showTab('stock',this)">Medicine / Stock</button>
+  <button data-tab="suppliers" onclick="showTab('suppliers',this)">Suppliers</button>
+  <button data-tab="purchase" onclick="showTab('purchase',this)">Purchase Entry</button>
+  <button data-tab="billing" onclick="showTab('billing',this)">GST Billing</button>
+  <button data-tab="prescriptions" onclick="showTab('prescriptions',this)">Prescriptions</button>
+  <button data-tab="reports" onclick="showTab('reports',this)">Reports</button>
+  <button data-tab="settings" onclick="showTab('settings',this)">Settings / Audit</button>
+ </nav>
+ <section id="tab-home" class="section active">
+  <div class="card"><h2>Business Overview</h2><div class="stats">
+   <div class="stat"><span>Today's Sales</span><strong id="sales">₹0.00</strong></div><div class="stat"><span>Bills Today</span><strong id="bills">0</strong></div><div class="stat"><span>Low Stock</span><strong id="low">0</strong></div><div class="stat"><span>Expiry Alerts (90 days)</span><strong id="expiry">0</strong></div>
+  </div><button class="secondary" onclick="refreshAll()">Refresh Dashboard</button></div>
+ </section>
+ <section id="tab-stock" class="section">
+  <div class="card"><h2>Add Medicine / Batch</h2><p class="muted">In the current database, each batch is stored as a separate medicine record. Enter the same medicine name again for a different batch.</p>
+   <div class="grid">
+    <input id="medname" placeholder="Medicine name *"><input id="generic" placeholder="Generic name">
+    <input id="manufacturer" placeholder="Manufacturer"><input id="batch" placeholder="Batch number *">
+    <div><label>Expiry date *</label><input id="medexpiry" type="date"></div><input id="hsn" placeholder="HSN code">
+    <input id="gst" type="number" min="0" step="0.01" placeholder="GST rate %"><input id="purchasePrice" type="number" min="0" step="0.01" placeholder="Purchase price">
+    <input id="sellingPrice" type="number" min="0" step="0.01" placeholder="Selling price"><input id="quantity" type="number" min="0" step="0.01" placeholder="Opening quantity">
+    <input id="reorder" type="number" min="0" step="0.01" placeholder="Reorder level"><input id="barcode" placeholder="Barcode (optional)">
+   </div><button onclick="addMedicine()">Save Medicine / Batch</button>
+  </div>
+  <div class="card"><h2>Medicine Stock</h2><div class="inline"><input id="search" placeholder="Search medicine or batch..." oninput="loadMedicines()"><button class="secondary" onclick="loadMedicines()" style="max-width:130px">Refresh</button></div><div class="tablewrap"><table><thead><tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th>Qty</th><th>Purchase</th><th>Sale</th><th>GST</th></tr></thead><tbody id="medicines"></tbody></table></div></div>
+ </section>
+ <section id="tab-suppliers" class="section">
+  <div class="card"><h2>Add Supplier</h2><div class="grid"><input id="supname" placeholder="Supplier name *"><input id="supphone" placeholder="Phone"><input id="supgstin" placeholder="GSTIN"><input id="supaddress" placeholder="Address"></div><button onclick="addSupplier()">Save Supplier</button></div>
+  <div class="card"><h2>Supplier List</h2><div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>GSTIN</th><th>Address</th></tr></thead><tbody id="suppliers"></tbody></table></div></div>
+ </section>
+ <section id="tab-purchase" class="section">
+  <div class="card"><h2>Purchase Entry</h2><p class="muted">Choose an existing medicine batch. Purchase quantity is added by the database trigger; do not manually add the same stock again.</p>
+   <div class="grid"><select id="purchaseSupplier"><option value="">Select supplier (optional)</option></select><input id="purchaseInvoice" placeholder="Supplier invoice number"><input id="purchaseDate" type="date"><input id="purchaseNotes" placeholder="Notes"></div>
+   <div class="grid"><select id="purchaseMedicine"></select><input id="purchaseQty" type="number" min="0.01" step="0.01" placeholder="Quantity"></div>
+   <div class="grid"><input id="purchaseRate" type="number" min="0" step="0.01" placeholder="Purchase rate per unit"><input id="purchaseGST" type="number" min="0" step="0.01" placeholder="GST %"></div>
+   <button onclick="savePurchase()">Save Purchase</button>
+  </div>
+ </section>
+ <section id="tab-billing" class="section">
+  <div class="card"><h2>Create GST Invoice</h2><div class="grid"><input id="customerName" placeholder="Customer name *"><input id="customerPhone" placeholder="Customer phone"><input id="placeSupply" value="Rajasthan" placeholder="Place of supply"><select id="supplyType"><option value="intra">Intra-state (CGST + SGST)</option><option value="inter">Inter-state (IGST)</option></select><select id="paymentMode"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank Transfer</option></select><input id="discount" type="number" min="0" step="0.01" value="0" placeholder="Discount ₹"></div>
+   <h3>Add Invoice Item</h3><div class="grid"><select id="billMedicine"></select><input id="billQty" type="number" min="0.01" step="0.01" placeholder="Quantity"></div><button class="light" onclick="addBillItem()">Add Item to Bill</button>
+   <div class="tablewrap"><table><thead><tr><th>Medicine / Batch</th><th>Qty</th><th>Rate</th><th>GST</th><th></th></tr></thead><tbody id="billItems"></tbody></table></div>
+   <p><strong>Items subtotal: <span id="billSubtotal">₹0.00</span></strong></p><button onclick="createInvoice()">Save Invoice</button><div id="invoiceResult" class="muted"></div>
+  </div>
+  <div class="card"><h2>Recent Invoices</h2><button class="secondary" onclick="loadInvoices()">Refresh Invoices</button><div class="tablewrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody id="invoices"></tbody></table></div></div>
+ </section>
+ <section id="tab-prescriptions" class="section"><div class="card"><h2>Prescription Requests</h2><p class="muted">This screen lists metadata only. File upload remains disabled until private R2 storage is configured.</p><button class="secondary" onclick="loadPrescriptions()">Refresh</button><div class="tablewrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>File</th><th>Status</th><th>Update</th></tr></thead><tbody id="prescriptions"></tbody></table></div></div></section>
+ <section id="tab-reports" class="section"><div class="card"><h2>Sales Reports</h2><div class="grid"><div><label>From</label><input id="reportFrom" type="date"></div><div><label>To</label><input id="reportTo" type="date"></div></div><button onclick="loadReports()">Load Report</button><div class="tablewrap"><table><thead><tr><th>Date</th><th>Bills</th><th>Subtotal</th><th>Tax</th><th>Total</th></tr></thead><tbody id="reports"></tbody></table></div></div></section>
+ <section id="tab-settings" class="section"><div class="card"><h2>Business Settings</h2><p class="muted">Settings are stored as key/value pairs. Use lowercase keys with letters and underscores.</p><div class="grid"><input id="settingKey" placeholder="Setting key (e.g. pharmacy_name)"><input id="settingValue" placeholder="Setting value"></div><button onclick="saveSetting()">Save Setting</button><div id="settingsList" class="muted"></div></div><div class="card"><h2>Audit Log</h2><button class="secondary" onclick="loadAudit()">Refresh Audit Log</button><div class="tablewrap"><table><thead><tr><th>Action</th><th>Entity</th><th>Details</th><th>Date</th></tr></thead><tbody id="audit"></tbody></table></div></div></section>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let medicines=[],suppliers=[],billLines=[];
+function msg(t,ok=false){const b=$("message");b.style.display="block";b.style.background=ok?"#e3f7e9":"#ffeded";b.style.color=ok?"#176333":"#a12626";b.textContent=t;window.scrollTo({top:0,behavior:"smooth"});}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function api(path,opt={}){const r=await fetch(path,{credentials:"same-origin",...opt,headers:{"Content-Type":"application/json",...(opt.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"Request failed ("+r.status+")");return d;}
+function showTab(tab,btn){document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));$("tab-"+tab).classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");}
+async function login(){try{const d=await api("/api/auth/login",{method:"POST",body:JSON.stringify({username:$("username").value.trim(),password:$("password").value})});await enterApp(d.user?.username||"Admin");msg("Login successful.",true);}catch(e){msg(e.message);}}
+async function setupAdmin(){try{const d=await api("/api/auth/setup",{method:"POST",body:JSON.stringify({secret:$("secret").value,username:$("newuser").value.trim(),password:$("newpass").value})});msg(d.message||"Admin created. Now login.",true);$("secret").value="";$("newpass").value="";}catch(e){msg(e.message);}}
+async function enterApp(name){$("auth").classList.add("hidden");$("app").classList.remove("hidden");$("adminname").textContent=name;await refreshAll();}
+async function checkSession(){try{const d=await api("/api/me");await enterApp(d.user?.username||"Admin");}catch{$("auth").classList.remove("hidden");$("app").classList.add("hidden");}}
+async function logout(){try{await api("/api/auth/logout",{method:"POST",body:"{}"});}catch{}$("app").classList.add("hidden");$("auth").classList.remove("hidden");$("password").value="";msg("Logged out.",true);}
+async function refreshAll(){await Promise.allSettled([loadDashboard(),loadMedicines(),loadSuppliers(),loadInvoices(),loadPrescriptions(),loadReports(),loadSettings(),loadAudit()]);}
+async function loadDashboard(){try{const d=await api("/api/dashboard");$("sales").textContent="₹"+Number(d.sales?.total||0).toFixed(2);$("bills").textContent=d.sales?.bills||0;$("low").textContent=d.low||0;$("expiry").textContent=d.exp||0;}catch(e){msg(e.message);}}
+async function loadMedicines(){try{const q=encodeURIComponent($("search")?.value||"");const d=await api("/api/medicines?q="+q);medicines=d.items||[];$("medicines").innerHTML=medicines.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.batch_no)}</td><td>${esc(m.expiry)}</td><td>${Number(m.quantity||0)}</td><td>₹${Number(m.purchase_price||0).toFixed(2)}</td><td>₹${Number(m.selling_price||0).toFixed(2)}</td><td>${Number(m.gst_rate||0)}%</td></tr>`).join("")||"<tr><td colspan='7'>No medicines found</td></tr>";fillMedicineSelects();}catch(e){msg(e.message);}}
+function fillMedicineSelects(){const opts=medicines.map(m=>`<option value="${esc(m.id)}">${esc(m.name)} | Batch ${esc(m.batch_no)} | Exp ${esc(m.expiry)} | Qty ${Number(m.quantity||0)}</option>`).join("");["purchaseMedicine","billMedicine"].forEach(id=>{const el=$(id),old=el.value;el.innerHTML=opts||"<option value=''>No medicine batches</option>";if(old)el.value=old;});}
+async function addMedicine(){const b={name:$("medname").value.trim(),generic_name:$("generic").value.trim(),manufacturer:$("manufacturer").value.trim(),batch_no:$("batch").value.trim(),expiry:$("medexpiry").value,hsn:$("hsn").value.trim(),gst_rate:$("gst").value,purchase_price:$("purchasePrice").value,selling_price:$("sellingPrice").value,quantity:$("quantity").value,reorder_level:$("reorder").value,barcode:$("barcode").value.trim()};try{await api("/api/medicines",{method:"POST",body:JSON.stringify(b)});msg("Medicine / batch saved.",true);["medname","generic","manufacturer","batch","medexpiry","hsn","gst","purchasePrice","sellingPrice","quantity","reorder","barcode"].forEach(x=>$(x).value="");await loadMedicines();await loadDashboard();}catch(e){msg(e.message);}}
+async function loadSuppliers(){try{const d=await api("/api/suppliers");suppliers=d.items||[];$("suppliers").innerHTML=suppliers.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.phone)}</td><td>${esc(s.gstin)}</td><td>${esc(s.address)}</td></tr>`).join("")||"<tr><td colspan='4'>No suppliers</td></tr>";$("purchaseSupplier").innerHTML="<option value=''>Select supplier (optional)</option>"+suppliers.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");}catch(e){msg(e.message);}}
+async function addSupplier(){try{await api("/api/suppliers",{method:"POST",body:JSON.stringify({name:$("supname").value.trim(),phone:$("supphone").value.trim(),gstin:$("supgstin").value.trim(),address:$("supaddress").value.trim()})});["supname","supphone","supgstin","supaddress"].forEach(x=>$(x).value="");msg("Supplier saved.",true);await loadSuppliers();}catch(e){msg(e.message);}}
+async function savePurchase(){const id=$("purchaseMedicine").value,qty=Number($("purchaseQty").value),rate=Number($("purchaseRate").value),gst=Number($("purchaseGST").value||0);if(!id||qty<=0||rate<0){msg("Select a batch and enter valid quantity and purchase rate.");return;}try{const d=await api("/api/purchases",{method:"POST",body:JSON.stringify({supplier_id:$("purchaseSupplier").value||null,invoice_no:$("purchaseInvoice").value,purchase_date:$("purchaseDate").value||new Date().toISOString().slice(0,10),notes:$("purchaseNotes").value,items:[{medicine_id:id,quantity:qty,purchase_price:rate,gst_rate:gst}]})});msg("Purchase saved. Stock trigger updated the selected batch. Total ₹"+Number(d.total||0).toFixed(2),true);$("purchaseQty").value="";$("purchaseRate").value="";$("purchaseGST").value="";await loadMedicines();await loadDashboard();}catch(e){msg(e.message);}}
+function addBillItem(){const mid=$("billMedicine").value,m=medicines.find(x=>x.id===mid),q=Number($("billQty").value);if(!m||q<=0){msg("Select medicine batch and enter a valid quantity.");return;}if(q>Number(m.quantity||0)){msg("Quantity is more than available stock.");return;}const existing=billLines.find(x=>x.medicine_id===mid);if(existing){if(existing.quantity+q>Number(m.quantity||0)){msg("Total quantity exceeds available stock.");return;}existing.quantity+=q;}else billLines.push({medicine_id:mid,name:m.name,batch_no:m.batch_no,quantity:q,rate:Number(m.selling_price),gst_rate:Number(m.gst_rate)});$("billQty").value="";renderBill();}
+function renderBill(){$("billItems").innerHTML=billLines.map((x,i)=>`<tr><td>${esc(x.name)}<br><small>${esc(x.batch_no)}</small></td><td>${x.quantity}</td><td>₹${x.rate.toFixed(2)}</td><td>${x.gst_rate}%</td><td><button class="danger" onclick="removeBillItem(${i})">Remove</button></td></tr>`).join("")||"<tr><td colspan='5'>No items added</td></tr>";const total=billLines.reduce((s,x)=>s+x.quantity*x.rate,0);$("billSubtotal").textContent="₹"+total.toFixed(2);}
+function removeBillItem(i){billLines.splice(i,1);renderBill();}
+async function createInvoice(){if(!$("customerName").value.trim()||!billLines.length){msg("Customer name and at least one item are required.");return;}try{const d=await api("/api/invoices",{method:"POST",body:JSON.stringify({customer_name:$("customerName").value.trim(),customer_phone:$("customerPhone").value.trim(),place_of_supply:$("placeSupply").value.trim()||"Rajasthan",supply_type:$("supplyType").value,payment_mode:$("paymentMode").value,discount:$("discount").value,items:billLines.map(x=>({medicine_id:x.medicine_id,quantity:x.quantity}))})});$("invoiceResult").textContent=`Saved ${d.invoice_no} • Total ₹${Number(d.grand_total).toFixed(2)}. Use Recent Invoices for details.`;msg("Invoice saved: "+d.invoice_no,true);billLines=[];renderBill();$("customerName").value="";$("customerPhone").value="";$("discount").value="0";await loadInvoices();await loadMedicines();await loadDashboard();}catch(e){msg(e.message);}}
+async function loadInvoices(){try{const d=await api("/api/invoices");$("invoices").innerHTML=(d.items||[]).map(x=>`<tr><td>${esc(x.invoice_no)}</td><td>${esc(x.customer_name)}</td><td>${esc(x.created_at)}</td><td>₹${Number(x.grand_total||0).toFixed(2)}</td><td>${esc(x.status)}</td></tr>`).join("")||"<tr><td colspan='5'>No invoices</td></tr>";}catch(e){msg(e.message);}}
+async function loadPrescriptions(){try{const d=await api("/api/prescriptions");$("prescriptions").innerHTML=(d.items||[]).map(x=>`<tr><td>${esc(x.customer_name)}</td><td>${esc(x.phone)}</td><td>${esc(x.original_name)}</td><td>${esc(x.status)}</td><td><select id="rx-${esc(x.id)}"><option>new</option><option>reviewing</option><option>contacted</option><option>completed</option><option>rejected</option></select><button onclick="updateRx('${esc(x.id)}')">Update</button></td></tr>`).join("")||"<tr><td colspan='5'>No prescription requests</td></tr>";(d.items||[]).forEach(x=>{const el=$("rx-"+x.id);if(el)el.value=x.status;});}catch(e){msg(e.message);}}
+async function updateRx(id){try{await api("/api/prescriptions/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({status:$("rx-"+id).value})});msg("Prescription status updated.",true);await loadPrescriptions();}catch(e){msg(e.message);}}
+async function loadReports(){try{const from=$("reportFrom").value||"2000-01-01",to=$("reportTo").value||"2999-12-31";const d=await api("/api/reports?from="+encodeURIComponent(from)+"&to="+encodeURIComponent(to));$("reports").innerHTML=(d.items||[]).map(x=>`<tr><td>${esc(x.day)}</td><td>${x.bills}</td><td>₹${Number(x.subtotal||0).toFixed(2)}</td><td>₹${Number(x.tax||0).toFixed(2)}</td><td>₹${Number(x.total||0).toFixed(2)}</td></tr>`).join("")||"<tr><td colspan='5'>No report data</td></tr>";}catch(e){msg(e.message);}}
+async function loadSettings(){try{const d=await api("/api/settings");$("settingsList").textContent=Object.entries(d.settings||{}).map(([k,v])=>k+": "+v).join(" • ")||"No settings saved yet.";}catch(e){msg(e.message);}}
+async function saveSetting(){try{const k=$("settingKey").value.trim(),v=$("settingValue").value;if(!/^[a-z_]{2,40}$/.test(k)){msg("Use a lowercase key with letters and underscores.");return;}await api("/api/settings",{method:"PUT",body:JSON.stringify({[k]:v})});$("settingKey").value="";$("settingValue").value="";msg("Setting saved.",true);await loadSettings();}catch(e){msg(e.message);}}
+async function loadAudit(){try{const d=await api("/api/audit");$("audit").innerHTML=(d.items||[]).map(x=>`<tr><td>${esc(x.action)}</td><td>${esc(x.entity)}</td><td>${esc(x.details)}</td><td>${esc(x.created_at)}</td></tr>`).join("")||"<tr><td colspan='4'>No audit entries</td></tr>";}catch(e){msg(e.message);}}
+$("purchaseDate").value=new Date().toISOString().slice(0,10);$("reportTo").value=new Date().toISOString().slice(0,10);$("reportFrom").value=new Date(Date.now()-30*86400000).toISOString().slice(0,10);
+checkSession();
+</script>
+</body></html>
