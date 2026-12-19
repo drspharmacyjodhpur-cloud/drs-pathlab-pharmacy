@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRS Pharmacy | Jodhpur</title>
+<meta name="description" content="DRS Pharmacy Jodhpur - Medicine enquiries and prescription assistance.">
+
+<style>
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+body{
+ font-family:Arial,sans-serif;
+ background:#f1faf8;
+ color:#073b4c;
+}
+header{
+ background:#fff;
+ padding:16px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #dcebe8;
+}
+.logo-area{
+ display:flex;
+ align-items:center;
+ gap:13px;
+}
+.logo{
+ width:58px;
+ height:58px;
+ border-radius:17px;
+ background:linear-gradient(135deg,#13aa91,#087d9b);
+ color:white;
+ display:grid;
+ place-items:center;
+ font-size:32px;
+ font-weight:bold;
+}
+.brand{
+ font-size:22px;
+ font-weight:800;
+}
+.brand small{
+ display:block;
+ color:#13a58e;
+ font-size:11px;
+ letter-spacing:3px;
+ margin-top:5px;
+}
+.home{
+ color:#087d78;
+ text-decoration:none;
+ font-weight:bold;
+}
+.hero{
+ background:linear-gradient(135deg,#e5f8f3,#e7f5fa);
+ padding:65px 22px;
+ text-align:center;
+}
+.eyebrow{
+ color:#12a58e;
+ font-size:13px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+.hero h1{
+ font-size:42px;
+ margin:17px 0;
+}
+.hero p{
+ max-width:650px;
+ margin:auto;
+ color:#6b818a;
+ font-size:18px;
+ line-height:1.7;
+}
+.container{
+ max-width:1050px;
+ margin:45px auto;
+ padding:0 18px;
+}
+.heading{
+ text-align:center;
+ margin-bottom:30px;
+}
+.heading h2{
+ font-size:30px;
+ margin-bottom:12px;
+}
+.heading p{
+ color:#71858c;
+ line-height:1.6;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:22px;
+}
+.card{
+ background:#fff;
+ border:1px solid #dcebe8;
+ border-radius:22px;
+ padding:30px;
+ box-shadow:0 10px 30px #073b4c0a;
+}
+.card-icon{
+ width:65px;
+ height:65px;
+ display:grid;
+ place-items:center;
+ border-radius:18px;
+ background:#e7f7f3;
+ color:#10a58d;
+ font-size:30px;
+ margin-bottom:22px;
+}
+.card h3{
+ font-size:24px;
+ margin-bottom:14px;
+}
+.card p{
+ color:#71858c;
+ line-height:1.7;
+ margin-bottom:22px;
+}
+.btn{
+ display:inline-block;
+ text-decoration:none;
+ background:#10a58d;
+ color:white;
+ padding:14px 20px;
+ border-radius:10px;
+ font-weight:bold;
+ text-align:center;
+}
+.btn-dark{
+ background:#073b4c;
+}
+.enquiry{
+ background:#fff;
+ padding:30px;
+ border-radius:22px;
+ border:1px solid #dcebe8;
+ margin-top:25px;
+}
+label{
+ display:block;
+ font-weight:bold;
+ margin:17px 0 8px;
+}
+input,textarea{
+ width:100%;
+ padding:14px;
+ border:1px solid #cbded9;
+ border-radius:10px;
+ font-size:16px;
+ background:#fff;
+ color:#073b4c;
+}
+textarea{
+ min-height:100px;
+ resize:vertical;
+}
+.full{
+ width:100%;
+ border:0;
+ cursor:pointer;
+ font-size:16px;
+ margin-top:18px;
+}
+.note{
+ background:#fff7e8;
+ color:#795b20;
+ padding:16px;
+ border-radius:12px;
+ margin-top:20px;
+ line-height:1.6;
+ font-size:14px;
+}
+.contact{
+ background:#073b4c;
+ color:#fff;
+ text-align:center;
+ padding:48px 20px;
+}
+.contact p{
+ color:#c7d9dc;
+ line-height:2;
+ margin:15px 0;
+}
+.contact a{
+ color:white;
+}
+footer{
+ background:#062d38;
+ color:#bcd0d4;
+ text-align:center;
+ padding:22px;
+ line-height:1.8;
+}
+footer a{
+ color:white;
+}
+@media(max-width:650px){
+ .hero{padding:48px 20px}
+ .hero h1{font-size:32px}
+ .hero p{font-size:16px}
+ .grid{grid-template-columns:1fr}
+ .card{padding:24px}
+ .heading h2{font-size:26px}
+ .brand{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo-area">
+  <div class="logo">✚</div>
+  <div class="brand">
+   DRS PATH LAB
+   <small>AND PHARMACY</small>
+  </div>
+ </div>
+ <a class="home" href="/">HOME ←</a>
+</header>
+
+<section class="hero">
+ <span class="eyebrow">DRS PATH LAB & PHARMACY</span>
+ <h1>Welcome to DRS Pharmacy</h1>
+ <p>
+  Your trusted point for medicine enquiries,
+  prescription assistance and pharmacy support
+  in Jodhpur, Rajasthan.
+ </p>
+</section>
+
+<main class="container">
+
+ <div class="heading">
+  <h2>How Can We Help You?</h2>
+  <p>Select a service to get started with DRS Pharmacy.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="card">
+   <div class="card-icon">⚕</div>
+   <h3>Medicine Enquiry</h3>
+   <p>
+    Ask about medicine availability, product details
+    and pharmacy support. Our team will confirm
+    availability and applicable details.
+   </p>
+   <a class="btn" href="#medicine">ENQUIRE ABOUT MEDICINES →</a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">📄</div>
+   <h3>Upload Prescription</h3>
+   <p>
+    Have a doctor's prescription?
+    Open our prescription page to select
+    a prescription photo or PDF.
+   </p>
+   <a class="btn" href="/prescription/">UPLOAD PRESCRIPTION →</a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">📦</div>
+   <h3>Order Assistance</h3>
+   <p>
+    Contact our pharmacy team for assistance
+    with medicine enquiries and order-related
+    information.
+   </p>
+   <a class="btn btn-dark"
+    href="https://wa.me/919660073709?text=Hello%20DRS%20Pharmacy%2C%20I%20need%20order%20assistance.">
+    ORDER ASSISTANCE →
+   </a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">📞</div>
+   <h3>Talk to Our Team</h3>
+   <p>
+    Need help? Call or WhatsApp DRS Pharmacy
+    for medicine availability and service information.
+   </p>
+   <a class="btn btn-dark" href="tel:+919660073709">
+    CALL DRS →
+   </a>
+  </div>
+
+ </div>
+
+ <section class="enquiry" id="medicine">
+  <div class="heading">
+   <h2>Medicine Enquiry</h2>
+   <p>Enter medicine details and send an enquiry to our team.</p>
+  </div>
+
+  <form id="medicineForm">
+
+   <label for="customer">Your Name</label>
+   <input id="customer" type="text"
+    placeholder="Enter your name" required>
+
+   <label for="phone">Mobile Number</label>
+   <input id="phone" type="tel"
+    inputmode="numeric" maxlength="10"
+    placeholder="10-digit mobile number" required>
+
+   <label for="medicine">Medicine Name</label>
+   <input id="medicine" type="text"
+    placeholder="Enter medicine name" required>
+
+   <label for="details">Additional Details</label>
+   <textarea id="details"
+    placeholder="Enter quantity or other details"></textarea>
+
+   <button class="btn full" type="submit">
+    SEND MEDICINE ENQUIRY ON WHATSAPP
+   </button>
+
+  </form>
+
+  <div class="note">
+   <strong>Important:</strong>
+   Medicine availability is subject to confirmation.
+   Prescription medicines require valid prescription
+   verification before supply.
+  </div>
+ </section>
+
+</main>
+
+<section class="contact">
+ <h2>Contact DRS Pharmacy</h2>
+ <p>
+  3/22 Sector 3 KBHB, Jodhpur, Rajasthan<br>
+  Phone: 9660073709
+ </p>
+ <a class="btn" href="https://wa.me/919660073709">
+  CHAT ON WHATSAPP
+ </a>
+</section>
+
+<footer>
+ <strong>DRS PATH LAB & PHARMACY</strong><br>
+ 3/22 Sector 3 KBHB, Jodhpur, Rajasthan<br>
+ <a href="/">drspathlab.com</a>
+</footer>
+
+<script>
+document.getElementById("medicineForm")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const name=document.getElementById("customer").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const medicine=document.getElementById("medicine").value.trim();
+ const details=document.getElementById("details").value.trim();
+
+ if(!/^[0-9]{10}$/.test(phone)){
+  alert("Please enter a valid 10-digit mobile number.");
+  return;
+ }
+
+ const message=
+ "Hello DRS Pharmacy.%0A"+
+ "Name: "+encodeURIComponent(name)+"%0A"+
+ "Mobile: "+encodeURIComponent(phone)+"%0A"+
+ "Medicine: "+encodeURIComponent(medicine)+"%0A"+
+ "Details: "+encodeURIComponent(details);
+
+ window.location.href="https://wa.me/919660073709?text="+message;
+});
+</script>
+
+</body>
+</html>
