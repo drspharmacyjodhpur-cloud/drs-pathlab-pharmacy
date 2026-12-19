@@ -1,3 +1,4 @@
+
 const json = (data, status=200) => new Response(JSON.stringify(data), {status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","access-control-allow-origin":"same-origin"}});
 const now = () => new Date().toISOString();
 const id = () => crypto.randomUUID();
@@ -9,9 +10,22 @@ async function sha(s){
   return hex(await crypto.subtle.digest("SHA-256",enc.encode(s)));
 }
 
+// Cloudflare Workers compatible PBKDF2
 async function derive(password,salt){
-  const key=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);
-  return b64(await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:210000,hash:"SHA-256"},key,256));
+  const key=await crypto.subtle.importKey(
+    "raw",
+    enc.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+  );
+
+  return b64(await crypto.subtle.deriveBits({
+    name:"PBKDF2",
+    salt:enc.encode(salt),
+    iterations:100000,
+    hash:"SHA-256"
+  },key,256));
 }
 
 function cookie(token){
@@ -21,13 +35,16 @@ function cookie(token){
 async function currentUser(req,env){
   const token=(req.headers.get("Cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("drs_session="))?.slice(12);
   if(!token)return null;
-  const s=await env.DB.prepare("SELECT users.id,users.username,users.role FROM sessions JOIN users ON users.id=sessions.user_id WHERE token_hash=? AND expires_at>?").bind(await sha(token),now()).first();
+
+  const s=await env.DB.prepare("SELECT users.id,users.username,users.role FROM sessions JOIN users ON users.id=sessions.user_id WHERE token_hash=? AND expires_at>?")
+    .bind(await sha(token),now()).first();
+
   return s||null;
 }
 
 async function audit(env,u,action,entity=null,entityId=null,details=null){
   await env.DB.prepare("INSERT INTO audit_log(id,user_id,action,entity,entity_id,details,created_at) VALUES(?,?,?,?,?,?,?)")
-  .bind(id(),u?.id||null,action,entity,entityId,details?JSON.stringify(details):null,now()).run();
+    .bind(id(),u?.id||null,action,entity,entityId,details?JSON.stringify(details):null,now()).run();
 }
 
 async function body(req){
@@ -53,10 +70,14 @@ async function handle(req,env){
   if(p==="/api/prescription-status"&&method==="GET"){
     const phone=url.searchParams.get("phone")||"";
     if(!/^[0-9+\-\s]{8,16}$/.test(phone))return json({error:"Valid phone required"},400);
-    const rows=await env.DB.prepare("SELECT id,status,created_at,updated_at FROM prescriptions WHERE phone=? ORDER BY created_at DESC LIMIT 20").bind(phone).all();
+
+    const rows=await env.DB.prepare("SELECT id,status,created_at,updated_at FROM prescriptions WHERE phone=? ORDER BY created_at DESC LIMIT 20")
+      .bind(phone).all();
+
     return json({items:rows.results});
   }
 
+  // FIRST ADMIN SETUP
   if(p==="/api/auth/setup"&&method==="POST"){
     if(!env.BOOTSTRAP_SECRET)return json({error:"Set BOOTSTRAP_SECRET in Worker secrets first."},503);
 
@@ -65,7 +86,9 @@ async function handle(req,env){
     const username=String(b.username||"").trim();
     const password=String(b.password||"");
 
-    if(await sha(secret)!==await sha(env.BOOTSTRAP_SECRET))return json({error:"Setup secret incorrect"},403);
+    if(await sha(secret)!==await sha(env.BOOTSTRAP_SECRET)){
+      return json({error:"Setup secret incorrect"},403);
+    }
 
     const count=await env.DB.prepare("SELECT COUNT(*) n FROM users").first();
     if(count.n>0)return json({error:"Admin already initialized"},409);
@@ -83,9 +106,12 @@ async function handle(req,env){
     return json({ok:true,message:"Admin created. Remove BOOTSTRAP_SECRET from Worker after setup."},201);
   }
 
+  // ADMIN LOGIN
   if(p==="/api/auth/login"&&method==="POST"){
     const b=await body(req);
-    const u=await env.DB.prepare("SELECT * FROM users WHERE username=?").bind(String(b.username||"")).first();
+
+    const u=await env.DB.prepare("SELECT * FROM users WHERE username=?")
+      .bind(String(b.username||"")).first();
 
     if(!u||await derive(String(b.password||""),u.salt)!==u.password_hash){
       return json({error:"Invalid login"},401);
@@ -102,9 +128,13 @@ async function handle(req,env){
     });
   }
 
+  // LOGOUT
   if(p==="/api/auth/logout"&&method==="POST"){
     const token=(req.headers.get("Cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("drs_session="))?.slice(12);
-    if(token)await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await sha(token)).run();
+
+    if(token){
+      await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await sha(token)).run();
+    }
 
     return new Response(JSON.stringify({ok:true}),{
       headers:{"content-type":"application/json","set-cookie":"drs_session=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0"}
@@ -116,6 +146,7 @@ async function handle(req,env){
 
   if(p==="/api/me")return json({user:u});
 
+  // DASHBOARD
   if(p==="/api/dashboard"&&method==="GET"){
     const [sales,rx,low,exp]=await Promise.all([
       env.DB.prepare("SELECT COALESCE(SUM(grand_total),0) total,COUNT(*) bills FROM invoices WHERE date(created_at)=date('now','localtime') AND status='paid'").first(),
@@ -123,18 +154,26 @@ async function handle(req,env){
       env.DB.prepare("SELECT COUNT(*) n FROM medicines WHERE quantity<=reorder_level").first(),
       env.DB.prepare("SELECT COUNT(*) n FROM medicines WHERE expiry<=date('now','+90 day')").first()
     ]);
+
     return json({sales,rx:rx.n,low:low.n,exp:exp.n});
   }
 
+  // MEDICINES
   if(p==="/api/medicines"&&method==="GET"){
     const q="%"+(url.searchParams.get("q")||"")+"%";
-    const r=await env.DB.prepare("SELECT * FROM medicines WHERE name LIKE ? OR batch_no LIKE ? ORDER BY name,batch_no LIMIT 500").bind(q,q).all();
+
+    const r=await env.DB.prepare("SELECT * FROM medicines WHERE name LIKE ? OR batch_no LIKE ? ORDER BY name,batch_no LIMIT 500")
+      .bind(q,q).all();
+
     return json({items:r.results});
   }
 
   if(p==="/api/medicines"&&method==="POST"){
     const b=await body(req);
-    if(!b.name||!b.batch_no||!b.expiry)return json({error:"Medicine name, batch and expiry required"},400);
+
+    if(!b.name||!b.batch_no||!b.expiry){
+      return json({error:"Medicine name, batch and expiry required"},400);
+    }
 
     const mid=id();
 
@@ -142,11 +181,13 @@ async function handle(req,env){
       .bind(mid,String(b.name),b.generic_name||"",b.manufacturer||"",String(b.batch_no),String(b.expiry),b.hsn||"",num(b.gst_rate),num(b.purchase_price),num(b.selling_price),num(b.quantity),num(b.reorder_level),b.barcode||"",now(),now()).run();
 
     await audit(env,u,"medicine.create","medicine",mid,{name:b.name});
+
     return json({ok:true,id:mid},201);
   }
 
   if(p.startsWith("/api/medicines/")&&method==="PATCH"){
     const mid=p.split("/").pop(),b=await body(req);
+
     const fields=["name","generic_name","manufacturer","batch_no","expiry","hsn","gst_rate","purchase_price","selling_price","quantity","reorder_level","barcode"];
     const sets=[],vals=[];
 
@@ -163,10 +204,13 @@ async function handle(req,env){
     vals.push(now(),mid);
 
     await env.DB.prepare(`UPDATE medicines SET ${sets.join(",")} WHERE id=?`).bind(...vals).run();
+
     await audit(env,u,"medicine.update","medicine",mid,b);
+
     return json({ok:true});
   }
 
+  // SUPPLIERS
   if(p==="/api/suppliers"&&method==="GET"){
     const r=await env.DB.prepare("SELECT * FROM suppliers ORDER BY name").all();
     return json({items:r.results});
@@ -174,6 +218,7 @@ async function handle(req,env){
 
   if(p==="/api/suppliers"&&method==="POST"){
     const b=await body(req);
+
     if(!b.name)return json({error:"Supplier name required"},400);
 
     const sid=id();
@@ -182,17 +227,25 @@ async function handle(req,env){
       .bind(sid,b.name,b.phone||"",b.gstin||"",b.address||"",now()).run();
 
     await audit(env,u,"supplier.create","supplier",sid);
+
     return json({ok:true,id:sid},201);
   }
 
+  // PURCHASES
   if(p==="/api/purchases"&&method==="POST"){
     const b=await body(req);
-    if(!Array.isArray(b.items)||!b.items.length)return json({error:"Purchase items required"},400);
+
+    if(!Array.isArray(b.items)||!b.items.length){
+      return json({error:"Purchase items required"},400);
+    }
 
     for(const x of b.items){
       const med=await env.DB.prepare("SELECT id FROM medicines WHERE id=?").bind(x.medicine_id).first();
+
       if(!med)return json({error:"Unknown medicine in purchase"},400);
-      if(num(x.quantity)<=0||num(x.purchase_price)<0)return json({error:"Invalid purchase quantity or price"},400);
+      if(num(x.quantity)<=0||num(x.purchase_price)<0){
+        return json({error:"Invalid purchase quantity or price"},400);
+      }
     }
 
     const pid=id();
@@ -205,15 +258,18 @@ async function handle(req,env){
 
     for(const x of b.items){
       const qty=num(x.quantity),price=num(x.purchase_price),gst=num(x.gst_rate);
+
       stmts.push(env.DB.prepare("INSERT INTO purchase_items(id,purchase_id,medicine_id,quantity,purchase_price,gst_rate,line_total) VALUES(?,?,?,?,?,?,?)")
         .bind(id(),pid,x.medicine_id,qty,price,gst,qty*price*(1+gst/100)));
     }
 
     await env.DB.batch(stmts);
     await audit(env,u,"purchase.create","purchase",pid,{total});
+
     return json({ok:true,id:pid,total},201);
   }
 
+  // INVOICES
   if(p==="/api/invoices"&&method==="POST"){
     const b=await body(req);
 
@@ -228,11 +284,17 @@ async function handle(req,env){
       const m=await env.DB.prepare("SELECT * FROM medicines WHERE id=?").bind(x.medicine_id).first();
       const q=num(x.quantity);
 
-      if(!m||q<=0||m.quantity<q)return json({error:`Insufficient stock or medicine missing: ${m?.name||"item"}`},409);
-      if(m.expiry<now().slice(0,10))return json({error:`Expired batch cannot be billed: ${m.name}`},409);
+      if(!m||q<=0||m.quantity<q){
+        return json({error:`Insufficient stock or medicine missing: ${m?.name||"item"}`},409);
+      }
+
+      if(m.expiry<now().slice(0,10)){
+        return json({error:`Expired batch cannot be billed: ${m.name}`},409);
+      }
 
       const taxable=q*num(m.selling_price);
       const tax=taxable*num(m.gst_rate)/100;
+
       subtotal+=taxable;
 
       if(b.supply_type==="inter")igst+=tax;
@@ -304,9 +366,11 @@ async function handle(req,env){
     if(!inv)return json({error:"Not found"},404);
 
     const items=await env.DB.prepare("SELECT * FROM invoice_items WHERE invoice_id=?").bind(iid).all();
+
     return json({invoice:inv,items:items.results});
   }
 
+  // PRESCRIPTIONS
   if(p==="/api/prescriptions"&&method==="GET"){
     const r=await env.DB.prepare("SELECT id,customer_name,phone,original_name,status,admin_note,created_at FROM prescriptions ORDER BY created_at DESC LIMIT 300").all();
     return json({items:r.results});
@@ -323,9 +387,11 @@ async function handle(req,env){
       .bind(b.status,b.admin_note||"",now(),pid).run();
 
     await audit(env,u,"prescription.update","prescription",pid,b);
+
     return json({ok:true});
   }
 
+  // REPORTS
   if(p==="/api/reports"&&method==="GET"){
     const from=url.searchParams.get("from")||"2000-01-01";
     const to=url.searchParams.get("to")||"2999-12-31";
@@ -336,6 +402,7 @@ async function handle(req,env){
     return json({items:r.results});
   }
 
+  // SETTINGS
   if(p==="/api/settings"&&method==="GET"){
     const r=await env.DB.prepare("SELECT key,value FROM settings").all();
     return json({settings:Object.fromEntries(r.results.map(x=>[x.key,x.value]))});
@@ -352,9 +419,11 @@ async function handle(req,env){
     }
 
     await audit(env,u,"settings.update","settings",null,b);
+
     return json({ok:true});
   }
 
+  // AUDIT LOG
   if(p==="/api/audit"&&method==="GET"){
     const r=await env.DB.prepare("SELECT action,entity,entity_id,details,created_at FROM audit_log ORDER BY created_at DESC LIMIT 200").all();
     return json({items:r.results});
