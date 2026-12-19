@@ -1,169 +1,763 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DRS Path Lab and Pharmacy - Indicative diagnostic test prices in Jodhpur.">
-  <title>Test Prices | DRS Path Lab & Pharmacy</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f8fb;
-      color: #183047;
-    }
-    header {
-      background: #073b59;
-      color: white;
-      padding: 25px 18px;
-      text-align: center;
-    }
-    header h1 { margin: 0 0 8px; font-size: 25px; }
-    header p { margin: 5px 0; }
-    nav {
-      background: white;
-      padding: 14px;
-      text-align: center;
-      border-bottom: 1px solid #dce7ed;
-    }
-    nav a {
-      color: #087f8c;
-      text-decoration: none;
-      font-weight: bold;
-      margin: 0 10px;
-    }
-    main {
-      max-width: 850px;
-      margin: 28px auto;
-      padding: 0 15px;
-    }
-    .intro, .price-card {
-      background: white;
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 3px 14px rgba(0,0,0,.05);
-    }
-    h2 { color: #07516b; margin-top: 0; }
-    .price-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 15px 2px;
-      border-bottom: 1px solid #e5edf1;
-    }
-    .price-row:last-child { border-bottom: 0; }
-    .price { color: #087f8c; font-weight: bold; white-space: nowrap; }
-    .note {
-      background: #fff7e6;
-      border-left: 4px solid #e9a23b;
-      padding: 14px;
-      border-radius: 6px;
-      line-height: 1.6;
-      font-size: 14px;
-    }
-    .btn {
-      display: inline-block;
-      background: #07858c;
-      color: white;
-      padding: 13px 20px;
-      margin: 7px 5px 0 0;
-      border-radius: 7px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    footer {
-      background: #073b59;
-      color: white;
-      text-align: center;
-      padding: 22px 15px;
-      line-height: 1.8;
-    }
-    @media(max-width:480px) {
-      .price-row { font-size: 14px; }
-      nav a { margin: 0 5px; font-size: 14px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082f3d">
+<meta name="description" content="DRS Path Lab & Pharmacy Jodhpur - Diagnostic services, test enquiries and booking assistance.">
+<title>DRS Path Lab | Diagnostic Care Jodhpur</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#082f3d;
+  --deep:#052431;
+  --teal:#079b83;
+  --mint:#dff5ed;
+  --gold:#c7a66a;
+  --paper:#f6f8f5;
+  --ink:#163b47;
+  --muted:#7c9095;
+  --line:#e4ece8;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'DM Sans',Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+}
+a{text-decoration:none;color:inherit}
+.topline{
+  background:var(--deep);
+  color:#d7eee8;
+  padding:9px 5%;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:11px;
+  letter-spacing:1px;
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#ffffffed;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:13px 22px;
+  min-height:78px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.logo{
+  height:47px;
+  width:47px;
+  border-radius:15px;
+  background:linear-gradient(140deg,#16b99a,#08768b);
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:27px;
+  font-weight:bold;
+}
+.brand strong{
+  font-family:Manrope,sans-serif;
+  font-size:18px;
+  color:var(--navy);
+}
+.brand small{
+  display:block;
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--teal);
+  margin-top:4px;
+}
+.navlinks{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  flex-wrap:wrap;
+  font-size:12px;
+  font-weight:800;
+}
+.navlinks a:hover{color:var(--teal)}
+.navlinks .nav-btn{
+  background:var(--navy);
+  color:white;
+  padding:12px 19px;
+  border-radius:30px;
+}
+.hero-wrap{
+  max-width:1400px;
+  margin:24px auto 0;
+  padding:0 20px;
+}
+.hero{
+  min-height:480px;
+  padding:65px 7%;
+  border-radius:28px;
+  color:white;
+  background:
+    radial-gradient(circle at 82% 20%,#25c8a433,transparent 30%),
+    linear-gradient(115deg,#062b39,#0a5557 70%,#087c70);
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  width:390px;
+  height:390px;
+  right:8%;
+  top:35px;
+  border:1px solid #ffffff25;
+  border-radius:50%;
+  box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06;
+}
+.hero:after{
+  content:"✚";
+  position:absolute;
+  right:15%;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:205px;
+  color:#ffffff13;
+}
+.hero-copy{
+  max-width:630px;
+  position:relative;
+  z-index:2;
+}
+.eyebrow{
+  color:#a7ead8;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+.hero h1{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(39px,5vw,62px);
+  line-height:1.1;
+  letter-spacing:-2px;
+  margin:20px 0;
+}
+.hero h1 span{color:#70e4ce}
+.hero p{
+  color:#d3e9e3;
+  font-size:15px;
+  line-height:1.9;
+  max-width:540px;
+}
+.actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:27px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 21px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-white{background:white;color:var(--navy)}
+.btn-glass{
+  color:white;
+  border:1px solid #ffffff70;
+  background:#ffffff10;
+}
+.hero-foot{
+  margin-top:25px;
+  color:#b8ded4;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.offer-wrap{
+  max-width:1160px;
+  margin:20px auto;
+  padding:0 20px;
+}
+.offer{
+  padding:23px 28px;
+  border-radius:18px;
+  color:white;
+  background:linear-gradient(105deg,#082f3d,#0b625b);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  overflow:hidden;
+}
+.offer-label{
+  color:#a7ead8;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+.offer h2{
+  font-family:Manrope,sans-serif;
+  font-size:21px;
+  margin:8px 0;
+}
+.offer p{
+  color:#d1e8e1;
+  font-size:12px;
+  line-height:1.6;
+  margin:0;
+}
+.offer-link{
+  background:white;
+  color:var(--navy);
+  border-radius:30px;
+  padding:13px 19px;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.benefits{
+  max-width:1160px;
+  margin:22px auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.benefit{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+.b-icon{
+  width:45px;
+  height:45px;
+  flex-shrink:0;
+  border-radius:14px;
+  background:#e9f6f1;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+}
+.benefit strong{
+  display:block;
+  color:var(--navy);
+  font-size:12px;
+}
+.benefit small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+.wrap{
+  max-width:1160px;
+  margin:68px auto;
+  padding:0 20px;
+}
+.intro{
+  text-align:center;
+  margin-bottom:30px;
+}
+.section-label{
+  color:var(--teal);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+.section-title{
+  color:var(--navy);
+  font-family:Manrope,sans-serif;
+  font-size:clamp(28px,4vw,37px);
+  letter-spacing:-1px;
+  margin:12px 0;
+}
+.section-sub{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  max-width:620px;
+  margin:auto;
+}
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.category{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:19px;
+  padding:24px 17px;
+  text-align:center;
+  transition:.25s;
+}
+.category:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 30px #092f4010;
+}
+.category-icon{
+  height:57px;
+  width:57px;
+  border-radius:17px;
+  background:#eaf7f2;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  margin:0 auto 14px;
+}
+.category strong{
+  color:var(--navy);
+  font-size:13px;
+}
+.category small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.6;
+  margin-top:8px;
+}
+.catalogue{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:32px;
+  box-shadow:0 8px 30px #082c4508;
+}
+.catalogue-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.catalogue-head h2{
+  color:var(--navy);
+  font-family:Manrope,sans-serif;
+  font-size:25px;
+  margin:0;
+}
+.catalogue-head span{
+  color:var(--teal);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.price-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:18px 5px;
+  border-bottom:1px solid var(--line);
+}
+.price-row:last-child{border:0}
+.test-name{
+  font-size:14px;
+  font-weight:600;
+  line-height:1.5;
+}
+.price{
+  color:var(--teal);
+  font-size:14px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.note{
+  margin-top:22px;
+  background:#fff8ed;
+  border:1px solid #f4e8d2;
+  border-left:4px solid var(--gold);
+  padding:18px;
+  border-radius:10px;
+  color:#765a2c;
+  font-size:12px;
+  line-height:1.8;
+}
+.booking{
+  padding:42px;
+  border-radius:23px;
+  background:
+    radial-gradient(circle at 90% 15%,#ffffff14,transparent 30%),
+    linear-gradient(120deg,#082f3d,#0b625e);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  flex-wrap:wrap;
+}
+.booking h2{
+  font-family:Manrope,sans-serif;
+  font-size:27px;
+  margin:0 0 12px;
+}
+.booking p{
+  color:#d1e6df;
+  font-size:13px;
+  line-height:1.7;
+  max-width:540px;
+  margin:0;
+}
+.booking-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.booking .btn{background:white;color:var(--navy)}
+.booking .wa-btn{background:#159b65;color:white}
+footer{
+  margin-top:75px;
+  background:var(--deep);
+  color:white;
+  padding:42px 20px 25px;
+}
+.footer-inner{
+  max-width:1160px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.3fr 1fr 1fr;
+  gap:35px;
+}
+.footer-brand{
+  font-family:Manrope,sans-serif;
+  font-size:19px;
+  font-weight:800;
+}
+.footer-brand span{color:#5ad8bd}
+footer h3{
+  color:#72dfc9;
+  font-size:13px;
+  margin:0 0 14px;
+}
+footer p,footer a{
+  color:#b9ced2;
+  font-size:12px;
+  line-height:1.9;
+}
+footer a:hover{color:white}
+.footer-bottom{
+  max-width:1160px;
+  margin:25px auto 0;
+  border-top:1px solid #ffffff20;
+  padding-top:18px;
+  text-align:center;
+  color:#9bb5bd;
+  font-size:10px;
+}
+.float-wa{
+  position:fixed;
+  right:18px;
+  bottom:20px;
+  z-index:30;
+  background:#159b65;
+  color:white;
+  padding:14px 18px;
+  border-radius:40px;
+  box-shadow:0 8px 25px #0003;
+  font-size:12px;
+  font-weight:bold;
+}
+@media(max-width:850px){
+  .category-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .topline{font-size:9px}
+  .nav{padding:12px 15px}
+  .brand strong{font-size:15px}
+  .logo{width:42px;height:42px}
+  .navlinks{gap:11px;font-size:10px}
+  .navlinks .nav-btn{padding:10px 12px}
+  .hero-wrap{padding:0 12px;margin-top:12px}
+  .hero{
+    min-height:470px;
+    padding:48px 25px;
+    border-radius:21px;
+  }
+  .hero h1{font-size:39px;letter-spacing:-1.5px}
+  .hero p{font-size:13px}
+  .offer-wrap{padding:0 12px}
+  .offer{
+    padding:21px;
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .offer h2{font-size:19px}
+  .offer-link{white-space:normal}
+  .benefits{
+    grid-template-columns:1fr;
+    padding:0 14px;
+  }
+  .wrap{margin:52px auto;padding:0 14px}
+  .category-grid{gap:11px}
+  .category{padding:19px 11px}
+  .catalogue{padding:21px 17px}
+  .catalogue-head h2{font-size:21px}
+  .test-name{font-size:12px}
+  .price{font-size:12px}
+  .price-row{padding:16px 2px}
+  .booking{padding:28px 22px}
+  .booking h2{font-size:23px}
+  .footer-inner{grid-template-columns:1fr;gap:22px}
+  .float-wa{right:12px;bottom:14px}
+}
+</style>
 </head>
+
 <body>
 
+<div class="topline">
+  <span>DRS PATH LAB & PHARMACY · JODHPUR</span>
+  <span>CALL: 9660073709</span>
+</div>
+
 <header>
-  <h1>DRS PATH LAB & PHARMACY</h1>
-  <p>Healthcare & Diagnostic Services</p>
-  <p>Jodhpur, Rajasthan</p>
+  <div class="nav">
+    <a href="/" class="brand">
+      <div class="logo">✚</div>
+      <div>
+        <strong>DRS PATH LAB</strong>
+        <small>AND PHARMACY</small>
+      </div>
+    </a>
+
+    <nav class="navlinks">
+      <a href="/">Home</a>
+      <a href="/pharmacy/">Pharmacy</a>
+      <a href="/prescription/">Prescription</a>
+      <a href="/discover/">Discover</a>
+      <a href="/booking/" class="nav-btn">Book Test</a>
+    </nav>
+  </div>
 </header>
 
-<nav>
-  <a href="/">Home</a>
-  <a href="/pharmacy/">Pharmacy</a>
-  <a href="/prescription/">Prescription</a>
-</nav>
+<section class="hero-wrap">
+  <div class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">PATIENT FIRST · CARE ALWAYS</span>
+      <h1>Better Health.<br><span>Clearer Choices.</span></h1>
+      <p>
+        Explore diagnostic test information and health package enquiries
+        with DRS Path Lab & Pharmacy, Jodhpur. Our team is here to help
+        you understand availability and booking options.
+      </p>
+      <div class="actions">
+        <a href="#services" class="btn btn-white">Explore Services →</a>
+        <a href="/booking/" class="btn btn-glass">Request a Booking</a>
+      </div>
+      <div class="hero-foot">PERSONAL ASSISTANCE · CLEAR INFORMATION · JODHPUR</div>
+    </div>
+  </div>
+</section>
+
+<section class="offer-wrap">
+  <div class="offer">
+    <div>
+      <span class="offer-label">SPECIAL HEALTH OFFER · DRS PATH LAB</span>
+      <h2>Your Health Deserves Attention.</h2>
+      <p>Enquire about available health check-up packages and diagnostic test offers.</p>
+    </div>
+    <a href="/booking/" class="offer-link">Explore Packages →</a>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="benefit">
+    <div class="b-icon">♡</div>
+    <div>
+      <strong>Diagnostic Information</strong>
+      <small>Explore test categories</small>
+    </div>
+  </div>
+  <div class="benefit">
+    <div class="b-icon">✆</div>
+    <div>
+      <strong>Personal Assistance</strong>
+      <small>Speak directly with DRS</small>
+    </div>
+  </div>
+  <div class="benefit">
+    <div class="b-icon">⌖</div>
+    <div>
+      <strong>Jodhpur Support</strong>
+      <small>Local booking enquiries</small>
+    </div>
+  </div>
+</section>
 
 <main>
-  <section class="intro">
-    <h2>Diagnostic Test Price List</h2>
-    <p>View our indicative prices for commonly requested laboratory tests.</p>
-    <p>Contact DRS to confirm current availability, final price and sample collection.</p>
-  </section>
 
-  <section class="price-card">
-    <h2>Common Blood Tests</h2>
+<section class="wrap" id="services">
+  <div class="intro">
+    <span class="section-label">OUR SERVICES</span>
+    <h2 class="section-title">Diagnostic Services</h2>
+    <p class="section-sub">
+      Explore diagnostic categories and enquire about the services
+      available through DRS.
+    </p>
+  </div>
+
+  <div class="category-grid">
+    <a href="#tests" class="category">
+      <div class="category-icon">♡</div>
+      <strong>Health Packages</strong>
+      <small>Health check-up package enquiries</small>
+    </a>
+    <a href="#tests" class="category">
+      <div class="category-icon">▤</div>
+      <strong>Test Profiles</strong>
+      <small>Grouped diagnostic test information</small>
+    </a>
+    <a href="#tests" class="category">
+      <div class="category-icon">✚</div>
+      <strong>Individual Tests</strong>
+      <small>Common laboratory test information</small>
+    </a>
+    <a href="#tests" class="category">
+      <div class="category-icon">⌂</div>
+      <strong>Outlab Tests</strong>
+      <small>Enquiries subject to processing availability</small>
+    </a>
+  </div>
+</section>
+
+<section class="wrap" id="tests">
+  <div class="intro">
+    <span class="section-label">TEST INFORMATION</span>
+    <h2 class="section-title">Popular Diagnostic Tests</h2>
+    <p class="section-sub">
+      Indicative prices for commonly requested tests.
+      Contact DRS for current availability and final pricing.
+    </p>
+  </div>
+
+  <div class="catalogue">
+    <div class="catalogue-head">
+      <h2>Common Blood Tests</h2>
+      <span>INDICATIVE PRICE LIST</span>
+    </div>
 
     <div class="price-row">
-      <span>Complete Blood Count (CBC)</span>
+      <span class="test-name">Complete Blood Count (CBC)</span>
       <span class="price">₹220–250</span>
     </div>
     <div class="price-row">
-      <span>Liver Function Test (LFT)</span>
+      <span class="test-name">Liver Function Test (LFT)</span>
       <span class="price">₹450–550</span>
     </div>
     <div class="price-row">
-      <span>Kidney Function Test (KFT)</span>
+      <span class="test-name">Kidney Function Test (KFT)</span>
       <span class="price">₹450–550</span>
     </div>
     <div class="price-row">
-      <span>Lipid Profile</span>
+      <span class="test-name">Lipid Profile</span>
       <span class="price">₹400–500</span>
     </div>
     <div class="price-row">
-      <span>HbA1c</span>
+      <span class="test-name">HbA1c</span>
       <span class="price">₹300–350</span>
     </div>
     <div class="price-row">
-      <span>TSH</span>
+      <span class="test-name">TSH</span>
       <span class="price">₹180–250</span>
     </div>
     <div class="price-row">
-      <span>Vitamin D</span>
+      <span class="test-name">Vitamin D</span>
       <span class="price">₹700–950</span>
     </div>
     <div class="price-row">
-      <span>Vitamin B12</span>
+      <span class="test-name">Vitamin B12</span>
       <span class="price">₹500–750</span>
     </div>
-  </section>
 
-  <section class="intro">
     <div class="note">
-      <strong>Important:</strong> Prices are indicative and subject to confirmation.
-      Tests are arranged subject to availability and confirmation of the processing
-      laboratory. DRS will confirm the final price, collection details and reporting
-      time before accepting a booking. Submitting a request does not confirm an appointment.
+      <strong>Important:</strong>
+      Prices are indicative and subject to confirmation. Tests are arranged
+      subject to availability and confirmation of the processing laboratory.
+      DRS will confirm the final price, collection details and reporting time
+      before accepting a booking. Submitting a request does not confirm an appointment.
     </div>
+  </div>
+</section>
 
-    <h2 style="margin-top:22px;">Book a Test</h2>
-    <p>Contact us to check test availability and arrange your booking.</p>
-    <a class="btn" href="/booking/">Online Booking</a>
-    <a class="btn" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20want%20to%20enquire%20about%20a%20diagnostic%20test.">WhatsApp Booking</a>
-  </section>
+<section class="wrap">
+  <div class="booking">
+    <div>
+      <span class="eyebrow">WE ARE HERE TO HELP</span>
+      <h2>Need Help Booking a Test?</h2>
+      <p>
+        Contact DRS to enquire about test availability, final pricing
+        and collection options. Our team will guide you through the next steps.
+      </p>
+    </div>
+    <div class="booking-actions">
+      <a href="/booking/" class="btn">Online Booking →</a>
+      <a href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20want%20to%20enquire%20about%20a%20diagnostic%20test."
+         class="btn wa-btn" target="_blank" rel="noopener">WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  <strong>DRS PATH LAB & PHARMACY</strong><br>
-  3/22 Sector 3 KBHB Jodhpur<br>
-  Phone: 9660073709
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">DRS PATH LAB <span>& PHARMACY</span></div>
+      <p>Patient-first healthcare information and diagnostic booking assistance in Jodhpur.</p>
+    </div>
+    <div>
+      <h3>QUICK LINKS</h3>
+      <p><a href="/">Home</a></p>
+      <p><a href="/booking/">Book a Test</a></p>
+      <p><a href="/pharmacy/">Pharmacy</a></p>
+      <p><a href="/discover/">Discover</a></p>
+    </div>
+    <div>
+      <h3>CONTACT DRS</h3>
+      <p>3/22 Sector 3 KBHB<br>Jodhpur, Rajasthan</p>
+      <p><a href="tel:9660073709">9660073709</a></p>
+      <p><a href="https://wa.me/919660073709">WhatsApp DRS</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 DRS PATH LAB & PHARMACY. All Rights Reserved.
+  </div>
 </footer>
+
+<a class="float-wa"
+ href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20help%20with%20a%20diagnostic%20test."
+ target="_blank" rel="noopener">WhatsApp DRS</a>
 
 </body>
 </html>
