@@ -62,7 +62,20 @@ async function handle(req,env){
   if(p==="/api/health"){
     return json({ok:true,service:"DRS Pharmacy API",time:now(),mode:"test"});
   }
+  // PUBLIC MEDICINE CATALOGUE
+  if(p==="/api/public/medicines"&&method==="GET"){
+    const r=await env.DB.prepare(`
+      SELECT id,name,generic_name,manufacturer,batch_no,
+             expiry,selling_price,quantity
+      FROM medicines
+      WHERE quantity>0
+        AND expiry>=date('now')
+      ORDER BY name
+      LIMIT 300
+    `).all();
 
+    return json({medicines:r.results});
+  }
   if(p==="/api/prescriptions"&&method==="POST"){
     return json({error:"Prescription file upload is disabled until private encrypted file storage is configured and tested."},503);
   }
