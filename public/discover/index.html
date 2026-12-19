@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRS Health & Wellness | Discover Better Health</title>
+<meta name="description" content="Discover family wellness, diagnostic awareness, preventive health education and pharmacy services with DRS Path Lab & Pharmacy, Jodhpur.">
+<style>
+:root{
+  --navy:#071b2b;
+  --navy2:#0c2c40;
+  --teal:#10b9a5;
+  --mint:#d9f7ef;
+  --white:#fff;
+  --muted:#a9bdc8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f5f8fa;color:#102b3a}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:0}
+header{
+  background:var(--navy);color:white;padding:18px 7%;
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff18
+}
+.logo{font-size:21px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--teal)}
+nav{display:flex;gap:25px;font-size:13px;color:#d4e2e8}
+nav a:hover{color:var(--teal)}
+.hero{
+  min-height:590px;padding:90px 8%;
+  display:flex;align-items:center;color:white;
+  background:
+  radial-gradient(circle at 80% 35%,#167f7b88,transparent 35%),
+  linear-gradient(120deg,#071b2b 10%,#103b50 65%,#0b655f);
+  position:relative;overflow:hidden
+}
+.hero:after{
+ content:"DRS";position:absolute;right:5%;bottom:-65px;
+ font-size:280px;font-weight:900;color:#ffffff08;pointer-events:none
+}
+.hero-content{max-width:680px;position:relative;z-index:1}
+.eyebrow{color:#65e1d0;font-size:12px;letter-spacing:3px;font-weight:bold;margin-bottom:24px}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.06;margin-bottom:22px;letter-spacing:-2px}
+.hero p{font-size:17px;line-height:1.8;color:#d0e0e6;max-width:570px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{
+ display:inline-block;padding:15px 23px;border-radius:5px;
+ font-size:12px;font-weight:800;letter-spacing:1px
+}
+.primary{background:var(--teal);color:#06252d}
+.secondary{border:1px solid #ffffff70;color:white}
+section{padding:75px 8%}
+.section-top{max-width:680px;margin-bottom:35px}
+.kicker{color:#079e8d;font-size:11px;letter-spacing:2px;font-weight:bold;margin-bottom:12px}
+h2{font-size:clamp(28px,4vw,42px);color:#102b3a;line-height:1.15;margin-bottom:14px}
+.section-top p{color:#657984;line-height:1.7}
+.campaigns{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.campaign{
+ min-height:290px;padding:28px;border-radius:13px;color:white;
+ display:flex;flex-direction:column;justify-content:space-between;
+ background:linear-gradient(145deg,#12364b,#087f79);
+ transition:.25s
+}
+.campaign:nth-child(2){background:linear-gradient(145deg,#293f61,#547fa0)}
+.campaign:nth-child(3){background:linear-gradient(145deg,#153c39,#138d79)}
+.campaign:hover{transform:translateY(-5px)}
+.campaign .number{font-size:12px;letter-spacing:2px;color:#b8eee4}
+.campaign h3{font-size:25px;margin:30px 0 12px}
+.campaign p{color:#d9e8e9;line-height:1.6;font-size:14px}
+.campaign a{font-size:12px;font-weight:bold;letter-spacing:1px;margin-top:22px;color:#8df0df}
+.feature{
+ background:var(--navy);color:white;display:grid;
+ grid-template-columns:1fr 1fr;gap:45px;align-items:center
+}
+.feature h2{color:white}
+.feature p{color:#c2d3dc;line-height:1.8}
+.feature-panel{
+ min-height:300px;border-radius:16px;padding:35px;
+ background:radial-gradient(circle at 80% 20%,#1db9a455,transparent 40%),linear-gradient(140deg,#123a50,#0b665e);
+ display:flex;flex-direction:column;justify-content:center
+}
+.feature-panel .big{font-size:65px;font-weight:800;color:#77e4d2}
+.feature-panel p{font-size:14px}
+.test-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.test{
+ background:white;border:1px solid #e3ecef;border-radius:10px;
+ padding:22px;min-height:125px
+}
+.test strong{display:block;font-size:16px;margin-bottom:9px;color:#173a4a}
+.test span{font-size:12px;color:#72858e;line-height:1.5}
+.notice{
+ margin-top:25px;background:#e7f7f4;padding:18px 20px;
+ border-left:4px solid var(--teal);border-radius:5px;
+ color:#315a60;font-size:13px;line-height:1.7
+}
+.wellness{background:#edf4f5}
+.well-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.well-card{background:white;border-radius:12px;padding:25px}
+.well-card .icon{font-size:28px;margin-bottom:17px}
+.well-card h3{font-size:18px;margin-bottom:10px;color:#14394a}
+.well-card p{font-size:13px;line-height:1.7;color:#6b7e87}
+.gov{
+ background:linear-gradient(120deg,#0b2639,#105b5a);color:white
+}
+.gov h2{color:white}
+.gov p{color:#c5d9dc;line-height:1.8}
+.gov-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:25px}
+.gov-item{padding:17px;border:1px solid #ffffff30;border-radius:8px;color:#e5f4f2;font-size:14px}
+.gov-item strong{display:block;margin-bottom:5px;color:#72e2d0}
+.offer{
+ text-align:center;background:linear-gradient(120deg,#dff8f2,#edf6fa)
+}
+.offer h2{max-width:650px;margin:0 auto 15px}
+.offer p{max-width:650px;margin:0 auto;color:#617781;line-height:1.7}
+footer{background:#061724;color:#b9cbd2;padding:45px 8%;font-size:13px;line-height:2}
+footer strong{color:white}
+.footer-bottom{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;color:#8199a4}
+@media(max-width:800px){
+ header{padding:16px 5%}
+ nav{gap:12px;font-size:11px}
+ .hero{padding:75px 7%;min-height:520px}
+ section{padding:55px 6%}
+ .campaigns,.well-grid{grid-template-columns:1fr}
+ .feature{grid-template-columns:1fr}
+ .test-grid{grid-template-columns:repeat(2,1fr)}
+ .gov-list{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+ nav a:nth-child(2),nav a:nth-child(3){display:none}
+ .test-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="/">DRS <span>HEALTH</span></a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/pharmacy/">Pharmacy</a>
+    <a href="#diagnostics">Diagnostics</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">DRS HEALTH & WELLNESS EXPERIENCE</div>
+  <h1>A healthier family.<br>A brighter future.</h1>
+  <p>Health is more than a test or a medicine. It is awareness, prevention and the everyday choices that help families live better.</p>
+  <div class="actions">
+   <a class="btn primary" href="#explore">EXPLORE YOUR HEALTH</a>
+   <a class="btn secondary" href="/pharmacy/">VISIT DRS PHARMACY</a>
+  </div>
+ </div>
+</section>
+
+<section id="explore">
+ <div class="section-top">
+  <div class="kicker">EXPLORE DRS</div>
+  <h2>Care for every chapter of life.</h2>
+  <p>Explore health awareness and services for individuals, families and communities.</p>
+ </div>
+ <div class="campaigns">
+  <article class="campaign">
+   <div class="number">01 / FAMILY WELLNESS</div>
+   <div>
+    <h3>Healthy families start with awareness.</h3>
+    <p>Everyday wellness, preventive care and age-appropriate health guidance.</p>
+    <a href="#family">DISCOVER FAMILY CARE →</a>
+   </div>
+  </article>
+  <article class="campaign">
+   <div class="number">02 / DIAGNOSTIC AWARENESS</div>
+   <div>
+    <h3>Understand your health better.</h3>
+    <p>Learn about common laboratory tests and when a clinician may recommend them.</p>
+    <a href="#diagnostics">EXPLORE DIAGNOSTICS →</a>
+   </div>
+  </article>
+  <article class="campaign">
+   <div class="number">03 / COMMUNITY HEALTH</div>
+   <div>
+    <h3>Awareness makes communities stronger.</h3>
+    <p>Learn about public health programmes and important health initiatives.</p>
+    <a href="#awareness">HEALTH AWARENESS →</a>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="feature" id="family">
+ <div>
+  <div class="kicker">THE FAMILY HEALTH JOURNEY</div>
+  <h2>One family. Different needs. One goal: better health.</h2>
+  <p>Children, adults, women and senior citizens may have different health needs. Regular health conversations, healthy habits and timely medical advice can make a meaningful difference.</p>
+  <div class="actions">
+   <a class="btn primary" href="#guidance">EXPLORE HEALTH GUIDANCE</a>
+  </div>
+ </div>
+ <div class="feature-panel">
+  <div class="big">01—04</div>
+  <h3>Every age deserves attention.</h3>
+  <p>Child health · Women's health · Adult wellness · Senior care</p>
+ </div>
+</section>
+
+<section id="diagnostics">
+ <div class="section-top">
+  <div class="kicker">DRS DIAGNOSTIC AWARENESS</div>
+  <h2>Know the tests. Understand the purpose.</h2>
+  <p>Explore commonly used laboratory tests. The right test depends on symptoms, medical history, age and clinical assessment.</p>
+ </div>
+ <div class="test-grid">
+  <div class="test"><strong>CBC</strong><span>Blood cell assessment; may be advised for several clinical concerns.</span></div>
+  <div class="test"><strong>Blood Glucose</strong><span>Helps assess blood sugar levels.</span></div>
+  <div class="test"><strong>HbA1c</strong><span>Reflects average blood glucose over approximately 2–3 months.</span></div>
+  <div class="test"><strong>Thyroid Profile</strong><span>Assesses thyroid function when clinically indicated.</span></div>
+  <div class="test"><strong>Liver Function</strong><span>Helps assess liver-related markers.</span></div>
+  <div class="test"><strong>Kidney Function</strong><span>Includes markers used to assess kidney function.</span></div>
+  <div class="test"><strong>Lipid Profile</strong><span>Measures blood fats relevant to cardiovascular risk assessment.</span></div>
+  <div class="test"><strong>Urine Routine</strong><span>Provides information about several urinary findings.</span></div>
+ </div>
+ <div class="notice">
+  <strong>Important:</strong> This is general health education, not a personal test prescription. Not everyone needs all these tests. Please consult a qualified clinician for test selection and interpretation. Test availability, pricing and collection arrangements at DRS must be confirmed before booking.
+ </div>
+</section>
+
+<section class="wellness" id="guidance">
+ <div class="section-top">
+  <div class="kicker">HEALTHY LIVING, EVERY DAY</div>
+  <h2>Small habits. Meaningful steps.</h2>
+  <p>Simple health awareness for every member of the family.</p>
+ </div>
+ <div class="well-grid">
+  <article class="well-card">
+   <div class="icon">🥗</div>
+   <h3>Nutrition & Lifestyle</h3>
+   <p>Choose balanced meals, stay hydrated and build sustainable healthy routines.</p>
+  </article>
+  <article class="well-card">
+   <div class="icon">👩‍👧</div>
+   <h3>Women & Child Health</h3>
+   <p>Stay informed about age-appropriate check-ups, maternal care and vaccination guidance.</p>
+  </article>
+  <article class="well-card">
+   <div class="icon">👴</div>
+   <h3>Senior Citizen Care</h3>
+   <p>Discuss regular follow-ups, medicines, mobility and preventive care with a clinician.</p>
+  </article>
+  <article class="well-card">
+   <div class="icon">❤️</div>
+   <h3>Heart Health</h3>
+   <p>Know your risk factors and discuss blood pressure, cholesterol and lifestyle with your doctor.</p>
+  </article>
+  <article class="well-card">
+   <div class="icon">🩺</div>
+   <h3>Know the Warning Signs</h3>
+   <p>Do not ignore persistent or worsening symptoms. Seek timely medical evaluation.</p>
+  </article>
+  <article class="well-card">
+   <div class="icon">🏃</div>
+   <h3>Active Living</h3>
+   <p>Regular physical activity, adequate sleep and avoiding tobacco support better health.</p>
+  </article>
+ </div>
+</section>
+
+<section class="gov" id="awareness">
+ <div class="kicker">PUBLIC HEALTH AWARENESS</div>
+ <h2>Know your health. Know your community.</h2>
+ <p>Public health programmes aim to improve awareness, prevention and access to healthcare. Learn about these initiatives through official government sources.</p>
+ <div class="gov-list">
+  <div class="gov-item"><strong>National Health Mission (NHM)</strong>Public health system and healthcare access initiatives.</div>
+  <div class="gov-item"><strong>TB Awareness</strong>Information on tuberculosis symptoms, testing and treatment through authorised health services.</div>
+  <div class="gov-item"><strong>Anaemia Awareness</strong>Learn about prevention, nutrition and appropriate medical evaluation.</div>
+  <div class="gov-item"><strong>Non-Communicable Diseases</strong>Awareness about diabetes, hypertension and other chronic conditions.</div>
+  <div class="gov-item"><strong>Immunisation</strong>Follow the recommended vaccination schedule through authorised health facilities.</div>
+  <div class="gov-item"><strong>Ayushman Arogya Mandir</strong>Learn about comprehensive primary healthcare services.</div>
+ </div>
+ <div class="notice">
+  Government programme information is shared for public awareness only. DRS is not claiming government affiliation, authorisation or partnership. Please verify eligibility and services with official government sources.
+ </div>
+</section>
+
+<section class="offer">
+ <div class="kicker">THE DRS COMMITMENT</div>
+ <h2>Better awareness. More informed health decisions.</h2>
+ <p>For information about pharmacy products, diagnostic test availability, prices and collection arrangements, contact DRS directly.</p>
+ <div class="actions" style="justify-content:center">
+  <a class="btn primary" href="/pharmacy/">EXPLORE PHARMACY</a>
+  <a class="btn secondary" style="background:#0b2c40;color:white" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20want%20information%20about%20your%20services.">CONTACT DRS</a>
+ </div>
+</section>
+</main>
+
+<footer id="contact">
+ <strong>DRS PATH LAB & PHARMACY</strong>
+ <p>3/22 Sector 3 KBHB Jodhpur, Rajasthan</p>
+ <p>Phone / WhatsApp: 9660073709</p>
+ <p>Diagnostic test availability and home collection are subject to confirmation.</p>
+ <div class="footer-bottom">
+  © 2026 DRS PATH LAB & PHARMACY. All rights reserved.<br>
+  Health information on this page is educational and does not replace professional medical advice.
+ </div>
+</footer>
+
+</body>
+</html>
