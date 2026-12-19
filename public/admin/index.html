@@ -1,130 +1,272 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DRS Pharmacy Admin</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172554}
-header{background:#12345a;color:white;padding:22px}
-header h2{margin:0}
-main{max-width:650px;margin:30px auto;padding:16px}
-.card{background:white;padding:24px;border-radius:16px;
-box-shadow:0 4px 18px #0001;margin-bottom:18px}
-h3{margin-top:0}
-input{width:100%;padding:14px;margin:9px 0 15px;
-border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
-button{background:#087e8b;color:white;border:0;padding:14px 20px;
-border-radius:8px;font-size:16px;cursor:pointer;width:100%}
-.stat{background:#e8f5f7;padding:18px;border-radius:10px;margin:12px 0}
-.small{color:#64748b;font-size:13px}
-#dashboard{display:none}
-#message{margin-top:14px;color:#b91c1c}
+body{margin:0;background:#f2f6fa;color:#183047;font:16px Arial}
+header{background:#12345a;color:white;padding:24px}
+header h1{margin:0;font-size:clamp(22px,4vw,32px)}
+main{max-width:1000px;margin:24px auto;padding:0 16px}
+.card{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 6px 24px #12345a12}
+h2{color:#12345a;margin-top:0}
+label{display:block;font-weight:bold;margin:12px 0 6px}
+input{width:100%;padding:13px;border:1px solid #cbd7e2;border-radius:9px;font-size:16px}
+button{padding:13px 18px;border:0;border-radius:9px;background:#087f8c;color:white;font-weight:bold;font-size:16px;margin-top:14px;cursor:pointer}
+.secondary{background:#12345a}
+.danger{background:#a83232}
+.wide{width:100%}
+.note{color:#66788a;font-size:14px;line-height:1.5}
+.hidden{display:none!important}
+#msg{display:none;padding:12px;border-radius:9px;margin-bottom:16px}
+#msg.ok{display:block;background:#e7f7ed;color:#17633a}
+#msg.err{display:block;background:#fff0ef;color:#a12626}
+.stats,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:#edf6fa;padding:15px;border-radius:10px}
+.stat strong{display:block;font-size:24px;margin-top:7px;color:#12345a}
+.wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:500px}
+td,th{text-align:left;padding:10px;border-bottom:1px solid #e4ebf0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(min-width:700px){
+.stats{grid-template-columns:repeat(4,1fr)}
+.grid{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
 <header>
-<h2>DRS PATH LAB & PHARMACY</h2>
-<div>Admin Management Panel</div>
+<h1>DRS PATH LAB &amp; PHARMACY</h1>
+<p>Admin Management Panel · Secure Access</p>
 </header>
-
 <main>
-<section class="card" id="login">
-<h3>Admin Login</h3>
-<form id="loginForm">
+<div id="msg"></div>
+
+<section id="auth">
+<div class="card">
+<h2>First-time Admin Setup</h2>
+<p class="note">Only for the first installation when no admin exists. Enter the BOOTSTRAP_SECRET configured in Cloudflare Worker. After setup, remove that Worker secret.</p>
+<label>Bootstrap Secret</label>
+<input id="secret" type="password" autocomplete="off" placeholder="Worker BOOTSTRAP_SECRET">
+<label>Create Admin Username</label>
+<input id="newuser" autocomplete="username" placeholder="4–40 characters">
+<label>Create Admin Password</label>
+<input id="newpass" type="password" autocomplete="new-password" placeholder="Minimum 12 characters">
+<button class="wide" onclick="setup()">Create First Admin</button>
+</div>
+
+<div class="card">
+<h2>Admin Login</h2>
 <label>Username</label>
-<input id="username" autocomplete="username" required>
+<input id="user" autocomplete="username">
 <label>Password</label>
-<input id="password" type="password"
-autocomplete="current-password" required>
-<button type="submit">Login Securely</button>
-</form>
-<div id="message"></div>
-<p class="small">Authorised staff only.</p>
+<input id="pass" type="password" autocomplete="current-password">
+<button class="wide secondary" onclick="login()">Login Securely</button>
+<p class="note">Authorised staff only. Never share your password or bootstrap secret.</p>
+</div>
 </section>
 
-<section id="dashboard">
-<div class="card">
-<h3>Welcome to DRS Admin</h3>
-<p id="welcome"></p>
-<button id="refresh">Refresh Dashboard</button>
+<section id="app" class="hidden">
+<div class="card top">
+<div>
+<h2>Dashboard</h2>
+<p class="note">Signed in: <b id="who"></b></p>
 </div>
-<div class="card">
-<h3>Today's Business</h3>
-<div class="stat">Today's Sales: <strong id="sales">—</strong></div>
-<div class="stat">Paid Bills: <strong id="bills">—</strong></div>
-<div class="stat">Low Stock Medicines: <strong id="low">—</strong></div>
-<div class="stat">Expiry Alerts: <strong id="expiry">—</strong></div>
-<div class="stat">New Prescriptions: <strong id="rx">—</strong></div>
-<div id="dashMessage" class="small"></div>
+<button class="danger" onclick="logout()">Logout</button>
 </div>
+
 <div class="card">
-<button id="logout">Logout</button>
+<h2>Business Overview</h2>
+<div class="stats">
+<div class="stat">Today's Sales<strong id="sales">₹0</strong></div>
+<div class="stat">Bills<strong id="bills">0</strong></div>
+<div class="stat">Low Stock<strong id="low">0</strong></div>
+<div class="stat">Expiry Alerts<strong id="expiry">0</strong></div>
+</div>
+<button class="secondary" onclick="dashboard()">Refresh</button>
+</div>
+
+<div class="card">
+<h2>Add Medicine / Batch</h2>
+<div class="grid">
+<div><label>Medicine Name *</label><input id="mname"></div>
+<div><label>Generic Name</label><input id="generic"></div>
+<div><label>Manufacturer</label><input id="manufacturer"></div>
+<div><label>Batch Number *</label><input id="batch"></div>
+<div><label>Expiry *</label><input id="exp" type="date"></div>
+<div><label>HSN</label><input id="hsn"></div>
+<div><label>GST %</label><input id="gst" type="number"></div>
+<div><label>Purchase Price</label><input id="purchase" type="number"></div>
+<div><label>Selling Price</label><input id="selling" type="number"></div>
+<div><label>Opening Quantity</label><input id="qty" type="number"></div>
+<div><label>Reorder Level</label><input id="reorder" type="number"></div>
+<div><label>Barcode</label><input id="barcode"></div>
+</div>
+<button class="wide" onclick="addMedicine()">Save Medicine</button>
+</div>
+
+<div class="card">
+<div class="top">
+<h2>Medicine Stock</h2>
+<button class="secondary" onclick="medicines()">Refresh</button>
+</div>
+<label>Search medicine / batch</label>
+<input id="search" oninput="medicines()">
+<div class="wrap">
+<table>
+<thead>
+<tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th>Qty</th><th>Sell Price</th></tr>
+</thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
 </div>
 </section>
 </main>
 
 <script>
-const $ = id => document.getElementById(id);
+const $=x=>document.getElementById(x);
 
-async function loadDashboard(){
-  $("dashMessage").textContent="Loading...";
-  try{
-    const r=await fetch("/api/dashboard",{credentials:"same-origin"});
-    const d=await r.json();
-    if(!r.ok) throw new Error(d.error||"Dashboard load failed");
-    $("sales").textContent="₹"+Number(d.sales?.total||0).toFixed(2);
-    $("bills").textContent=d.sales?.bills??0;
-    $("low").textContent=d.low??0;
-    $("expiry").textContent=d.exp??0;
-    $("rx").textContent=d.rx??0;
-    $("dashMessage").textContent="Dashboard updated successfully.";
-  }catch(e){
-    $("dashMessage").textContent=e.message;
-  }
+function msg(t,ok=false){
+$('msg').textContent=t;
+$('msg').className=ok?'ok':'err';
+window.scrollTo(0,0);
 }
 
-$("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  $("message").textContent="Checking login...";
-  try{
-    const r=await fetch("/api/auth/login",{
-      method:"POST",
-      credentials:"same-origin",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        username:$("username").value.trim(),
-        password:$("password").value
-      })
-    });
-    const d=await r.json();
-    if(!r.ok) throw new Error(d.error||"Login failed");
-    $("login").style.display="none";
-    $("dashboard").style.display="block";
-    $("welcome").textContent="Logged in as "+d.user.username+
-      " ("+d.user.role+")";
-    $("password").value="";
-    await loadDashboard();
-  }catch(e){
-    $("message").textContent=e.message;
-  }
-});
+async function api(p,o={}){
+let r=await fetch(p,{
+credentials:'same-origin',
+...o,
+headers:{'Content-Type':'application/json',...(o.headers||{})}
+}),d={};
+try{d=await r.json()}catch{}
+if(!r.ok)throw Error(d.error||'Request failed '+r.status);
+return d;
+}
 
-$("refresh").addEventListener("click",loadDashboard);
-
-$("logout").addEventListener("click",async()=>{
-  try{
-    await fetch("/api/auth/logout",{
-      method:"POST",credentials:"same-origin"
-    });
-  }finally{
-    $("dashboard").style.display="none";
-    $("login").style.display="block";
-    $("message").textContent="You have logged out.";
-  }
+async function setup(){
+try{
+let d=await api('/api/auth/setup',{
+method:'POST',
+body:JSON.stringify({
+secret:$('secret').value,
+username:$('newuser').value.trim(),
+password:$('newpass').value
+})
 });
+$('secret').value='';
+$('newpass').value='';
+$('user').value=$('newuser').value;
+msg(d.message||'Admin created. Login now.',true);
+}catch(e){msg(e.message)}
+}
+
+async function login(){
+try{
+let d=await api('/api/auth/login',{
+method:'POST',
+body:JSON.stringify({
+username:$('user').value.trim(),
+password:$('pass').value
+})
+});
+$('auth').classList.add('hidden');
+$('app').classList.remove('hidden');
+$('who').textContent=d.user.username;
+$('pass').value='';
+msg('Login successful.',true);
+await dashboard();
+await medicines();
+}catch(e){msg(e.message)}
+}
+
+async function check(){
+try{
+let d=await api('/api/me');
+$('auth').classList.add('hidden');
+$('app').classList.remove('hidden');
+$('who').textContent=d.user.username;
+await dashboard();
+await medicines();
+}catch{}
+}
+
+async function logout(){
+try{
+await api('/api/auth/logout',{method:'POST',body:'{}'});
+}catch{}
+$('app').classList.add('hidden');
+$('auth').classList.remove('hidden');
+msg('Logged out.',true);
+}
+
+async function dashboard(){
+try{
+let d=await api('/api/dashboard');
+$('sales').textContent='₹'+Number(d.sales?.total||0).toFixed(2);
+$('bills').textContent=d.sales?.bills||0;
+$('low').textContent=d.low||0;
+$('expiry').textContent=d.exp||0;
+}catch(e){msg(e.message)}
+}
+
+function esc(v){
+return String(v??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+async function medicines(){
+try{
+let d=await api('/api/medicines?q='+encodeURIComponent($('search').value||''));
+$('rows').innerHTML=(d.items||[]).map(m=>`
+<tr>
+<td>${esc(m.name)}</td>
+<td>${esc(m.batch_no)}</td>
+<td>${esc(m.expiry)}</td>
+<td>${Number(m.quantity||0)}</td>
+<td>₹${Number(m.selling_price||0).toFixed(2)}</td>
+</tr>`).join('')||'<tr><td colspan="5">No medicines found</td></tr>';
+}catch(e){msg(e.message)}
+}
+
+async function addMedicine(){
+let b={
+name:$('mname').value.trim(),
+generic_name:$('generic').value,
+manufacturer:$('manufacturer').value,
+batch_no:$('batch').value.trim(),
+expiry:$('exp').value,
+hsn:$('hsn').value,
+gst_rate:$('gst').value,
+purchase_price:$('purchase').value,
+selling_price:$('selling').value,
+quantity:$('qty').value,
+reorder_level:$('reorder').value,
+barcode:$('barcode').value
+};
+
+if(!b.name||!b.batch_no||!b.expiry){
+msg('Medicine name, batch and expiry are required.');
+return;
+}
+
+try{
+await api('/api/medicines',{
+method:'POST',
+body:JSON.stringify(b)
+});
+msg('Medicine saved.',true);
+await medicines();
+await dashboard();
+}catch(e){msg(e.message)}
+}
+
+check();
 </script>
 </body>
 </html>
+
