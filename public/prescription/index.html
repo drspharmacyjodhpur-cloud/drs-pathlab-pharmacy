@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prescription Upload | DRS Pharmacy</title>
+<meta name="description" content="DRS Pharmacy Jodhpur - Prescription submission and medicine enquiry.">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1faf8;
+ color:#073b4c;
+}
+header{
+ background:#fff;
+ padding:18px 6%;
+ display:flex;
+ align-items:center;
+ gap:14px;
+ border-bottom:1px solid #dcebe8;
+}
+.logo{
+ width:62px;height:62px;
+ border-radius:18px;
+ background:linear-gradient(135deg,#13aa91,#087d9b);
+ color:white;
+ display:grid;
+ place-items:center;
+ font-size:34px;
+ font-weight:bold;
+}
+.brand{font-size:23px;font-weight:800}
+.brand small{
+ display:block;
+ color:#13a58e;
+ font-size:12px;
+ letter-spacing:3px;
+ margin-top:5px;
+}
+main{
+ max-width:720px;
+ margin:42px auto;
+ padding:0 18px;
+}
+.card{
+ background:white;
+ border:1px solid #dcebe8;
+ border-radius:24px;
+ padding:30px;
+ box-shadow:0 12px 35px #073b4c0c;
+}
+.tag{
+ color:#12a58e;
+ font-weight:bold;
+ letter-spacing:2px;
+ font-size:13px;
+}
+h1{
+ font-size:34px;
+ margin:12px 0;
+}
+.desc{
+ color:#6b818a;
+ line-height:1.7;
+ font-size:16px;
+}
+label{
+ display:block;
+ font-weight:bold;
+ margin:20px 0 8px;
+}
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #ccdeda;
+ border-radius:10px;
+ font-size:16px;
+ background:white;
+}
+.upload{
+ border:2px dashed #12a58e;
+ background:#f2fbf9;
+ padding:25px;
+ border-radius:16px;
+ text-align:center;
+}
+.upload input{border:0;padding:10px}
+button{
+ width:100%;
+ padding:16px;
+ border:0;
+ border-radius:12px;
+ background:#0fa58d;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ margin-top:22px;
+}
+button:disabled{
+ background:#91bdb3;
+ cursor:not-allowed;
+}
+.notice{
+ background:#fff8e8;
+ color:#795b20;
+ padding:15px;
+ border-radius:12px;
+ font-size:14px;
+ line-height:1.6;
+ margin-top:20px;
+}
+#message{
+ margin-top:16px;
+ color:#a33;
+ font-size:14px;
+ line-height:1.6;
+}
+.back{
+ display:inline-block;
+ margin:22px 0;
+ color:#079b86;
+ text-decoration:none;
+ font-weight:bold;
+}
+footer{
+ background:#07313d;
+ color:#c7d9dc;
+ text-align:center;
+ padding:28px 15px;
+ line-height:1.8;
+}
+footer a{color:white}
+@media(max-width:500px){
+ header{padding:14px 18px}
+ .brand{font-size:19px}
+ .logo{width:54px;height:54px}
+ .card{padding:22px}
+ h1{font-size:29px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✚</div>
+ <div class="brand">
+  DRS PATH LAB
+  <small>AND PHARMACY</small>
+ </div>
+</header>
+
+<main>
+ <a class="back" href="/">← Back to Home</a>
+
+ <div class="card">
+  <span class="tag">DRS PHARMACY</span>
+  <h1>Prescription Upload</h1>
+
+  <p class="desc">
+   Share your prescription with DRS Pharmacy for
+   medicine availability and order assistance.
+   Our team will contact you for confirmation.
+  </p>
+
+  <form id="prescriptionForm">
+
+   <label for="customer">Patient Name *</label>
+   <input id="customer" type="text"
+    placeholder="Enter patient name" required>
+
+   <label for="phone">Mobile Number *</label>
+   <input id="phone" type="tel"
+    inputmode="numeric" maxlength="10"
+    placeholder="10-digit mobile number" required>
+
+   <label for="file">Prescription Photo / PDF *</label>
+
+   <div class="upload">
+    <div style="font-size:38px">📄</div>
+    <p><strong>Select prescription file</strong></p>
+    <p class="desc">JPG, PNG or PDF · Maximum 5 MB</p>
+    <input id="file" type="file"
+     accept=".jpg,.jpeg,.png,.pdf"
+     required>
+   </div>
+
+   <div id="message" role="status"></div>
+
+   <button type="submit" disabled>
+    Secure Upload Coming Soon
+   </button>
+
+  </form>
+
+  <div class="notice">
+   <strong>Important:</strong> Secure prescription upload
+   is currently being configured. This form does not
+   transmit or store your selected file yet.
+   Please do not submit medical documents until the
+   secure upload facility is activated.
+  </div>
+
+  <p class="desc" style="margin-top:22px">
+   For assistance, contact DRS Pharmacy:
+   <br><strong>9660073709</strong>
+  </p>
+ </div>
+</main>
+
+<footer>
+ <strong>DRS PATH LAB & PHARMACY</strong><br>
+ 3/22 Sector 3 KBHB, Jodhpur, Rajasthan<br>
+ Phone: 9660073709<br>
+ <a href="/">Visit drspathlab.com</a>
+</footer>
+
+<script>
+const form=document.getElementById("prescriptionForm");
+const fileInput=document.getElementById("file");
+const message=document.getElementById("message");
+
+fileInput.addEventListener("change",function(){
+ const file=this.files[0];
+ message.textContent="";
+
+ if(!file)return;
+
+ const allowed=[
+  "image/jpeg",
+  "image/png",
+  "application/pdf"
+ ];
+
+ if(!allowed.includes(file.type)){
+  message.textContent="Please select JPG, PNG or PDF only.";
+  this.value="";
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  message.textContent="File size must be 5 MB or less.";
+  this.value="";
+  return;
+ }
+
+ message.style.color="#087d65";
+ message.textContent="File selected: "+file.name+
+ " — Secure upload is not active yet.";
+});
+
+form.addEventListener("submit",function(event){
+ event.preventDefault();
+ message.style.color="#a33";
+ message.textContent=
+ "Secure upload is not active yet. Your file has not been sent or stored.";
+});
+</script>
+
+</body>
+</html>
