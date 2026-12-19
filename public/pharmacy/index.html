@@ -4,30 +4,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DRS Pharmacy | Prescription Upload</title>
+<title>DRS Pharmacy | Medicine Store</title>
 <style>
+:root{--navy:#073b4c;--teal:#10a88e;--light:#effaf8;--muted:#718892}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#effaf8;color:#073b4c}
-header{background:white;padding:18px 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #dcebe8}
-.logo{height:62px;width:62px;border-radius:18px;background:linear-gradient(135deg,#12a98f,#087e9a);color:white;display:grid;place-items:center;font-size:32px;font-weight:bold}
-.brand{font-size:23px;font-weight:800}
-.brand small{display:block;color:#10a88e;font-size:13px;letter-spacing:3px;margin-top:5px}
-main{max-width:720px;margin:35px auto;padding:0 16px}
-.card{background:white;border:1px solid #d9eae6;border-radius:25px;padding:30px;box-shadow:0 12px 35px #073b4c0c}
-.tag{color:#10a88e;font-weight:bold;letter-spacing:3px}
-h1{font-size:38px;margin:12px 0 18px}
-p{color:#718892;font-size:18px;line-height:1.7}
-label{display:block;font-weight:bold;font-size:17px;margin:22px 0 9px}
-input{width:100%;padding:17px;border:1px solid #c9ded9;border-radius:13px;font-size:17px;background:#fff;color:#073b4c}
-.upload{border:2px dashed #10a88e;background:#f0faf8;border-radius:18px;padding:25px;text-align:center}
-.upload strong{display:block;font-size:21px;margin:10px}
-.upload p{font-size:15px}
-button{width:100%;border:0;border-radius:14px;background:#12a98f;color:white;font-size:19px;font-weight:bold;padding:19px;margin-top:25px}
-.note{background:#fff7e8;color:#805c1d;padding:17px;border-radius:14px;font-size:15px;line-height:1.6;margin-top:20px}
-footer{text-align:center;background:#073b4c;color:white;padding:28px 15px;margin-top:35px;line-height:1.9}
-a{color:inherit}
-.back{display:inline-block;margin:0 0 18px;color:#0b9e89;text-decoration:none;font-weight:bold}
-@media(max-width:500px){h1{font-size:31px}.card{padding:23px}.brand{font-size:20px}}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--navy)}
+header{background:white;padding:16px 5%;display:flex;align-items:center;gap:13px;border-bottom:1px solid #dcebe8;position:sticky;top:0;z-index:5}
+.logo{height:53px;width:53px;border-radius:15px;background:linear-gradient(135deg,#12a98f,#087e9a);color:white;display:grid;place-items:center;font-size:29px;font-weight:bold}
+.brand{font-size:21px;font-weight:800}
+.brand small{display:block;color:var(--teal);font-size:11px;letter-spacing:3px;margin-top:4px}
+nav{margin-left:auto;display:flex;gap:17px;align-items:center}
+nav a{color:var(--navy);text-decoration:none;font-weight:bold;font-size:14px}
+.cart-btn{background:var(--teal);color:white;padding:12px 17px;border-radius:12px;text-decoration:none;font-weight:bold}
+.hero{padding:55px 20px;text-align:center;background:linear-gradient(130deg,#073b4c,#087e83);color:white}
+.hero .tag{color:#8ff0d8;font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:39px;margin:15px 0}
+.hero p{color:#d9efed;line-height:1.7;max-width:650px;margin:auto}
+main{max-width:1120px;margin:35px auto;padding:0 17px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h2{font-size:27px;margin:0 0 12px}
+.muted{color:var(--muted);line-height:1.6}
+.search{width:100%;padding:15px;border:1px solid #c9ded9;border-radius:13px;font-size:16px;margin:17px 0}
+.notice{background:#fff7e8;color:#805c1d;padding:15px;border-radius:13px;line-height:1.6;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
+.product,.panel{background:white;border:1px solid #d9eae6;border-radius:18px;padding:20px;box-shadow:0 7px 22px #073b4c08}
+.product-icon{height:65px;width:65px;border-radius:17px;background:#e5f8f3;display:grid;place-items:center;font-size:32px}
+.product h3{margin:14px 0 7px;font-size:18px}
+.price{font-size:21px;font-weight:bold;color:#0b9e89;margin:12px 0}
+.stock{font-size:13px;color:#16835f}
+button{cursor:pointer;border:0;border-radius:11px;background:var(--teal);color:white;font-size:15px;font-weight:bold;padding:13px 17px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#e6f5f1;color:#087d70}
+.panel{margin-top:25px;padding:24px}
+input,textarea{width:100%;padding:14px;border:1px solid #c9ded9;border-radius:11px;font-size:15px;margin:8px 0 15px;color:var(--navy)}
+label{display:block;font-weight:bold;margin-top:10px}
+.cart-row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #e4efec;padding:13px 0}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{padding:7px 11px}
+.total{font-size:23px;font-weight:bold;margin:18px 0}
+.upload{border:2px dashed var(--teal);background:#f0faf8;border-radius:16px;padding:22px;text-align:center}
+footer{margin-top:45px;background:#073b4c;color:white;text-align:center;padding:28px 15px;line-height:2}
+footer a{color:white}
+.small{font-size:13px;color:var(--muted)}
+@media(max-width:650px){nav{gap:10px}nav a{font-size:12px}.hero h1{font-size:30px}.brand{font-size:18px}}
 </style>
 </head>
 <body>
@@ -35,40 +54,101 @@ a{color:inherit}
 <header>
 <div class="logo">✚</div>
 <div class="brand">DRS PATH LAB<small>AND PHARMACY</small></div>
+<nav>
+<a href="/">Home</a>
+<a href="/booking/">Path Lab</a>
+<a href="#catalogue">Medicines</a>
+<a href="#prescription">Prescription</a>
+<a class="cart-btn" href="#cart">Cart (<span id="cartCount">0</span>)</a>
+</nav>
 </header>
 
-<main>
-<a class="back" href="/">← Back to Home</a>
-
-<section class="card">
+<section class="hero">
 <div class="tag">DRS PHARMACY</div>
-<h1>Prescription Upload</h1>
-<p>अपनी prescription की फोटो या PDF चुनें। अपनी जानकारी भरें और DRS Pharmacy से medicine availability के बारे में संपर्क करें।</p>
+<h1>Your Trusted Medicine Store</h1>
+<p>Order medicines conveniently from DRS Pharmacy. Check availability and send your medicine request to our team.</p>
+</section>
 
-<form id="prescriptionForm">
-<label for="patient">Patient Name *</label>
-<input id="patient" type="text" placeholder="Enter patient name" required>
-
-<label for="mobile">Mobile Number *</label>
-<input id="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required>
-
-<label for="prescription">Prescription Photo / PDF *</label>
-<div class="upload">
-<div style="font-size:42px">📄</div>
-<strong>Select prescription file</strong>
-<p>JPG, PNG or PDF · Maximum 5 MB</p>
-<input id="prescription" type="file" accept=".jpg,.jpeg,.png,.pdf" required>
-<p id="fileName">No file selected</p>
+<main>
+<section id="catalogue">
+<div class="section-head">
+<div>
+<h2>Medicine Catalogue</h2>
+<p class="muted">Search medicines and add available items to your cart.</p>
+</div>
 </div>
 
-<button type="submit">Continue on WhatsApp →</button>
+<input class="search" id="search" placeholder="Search medicine name..." oninput="renderMedicines()">
+
+<div class="notice" id="catalogueNotice">
+Medicine catalogue connection is being configured. Please contact DRS Pharmacy for current medicine availability.
+</div>
+
+<div class="grid" id="medicineGrid">
+<div class="product">
+<div class="product-icon">💊</div>
+<h3>Medicine Catalogue</h3>
+<p class="muted">Live medicine stock will appear here after the secure catalogue API is connected.</p>
+</div>
+</div>
+</section>
+
+<section class="panel" id="cart">
+<h2>Your Cart</h2>
+<div id="cartItems"><p class="muted">Your cart is empty.</p></div>
+<div class="total">Total: ₹<span id="cartTotal">0.00</span></div>
+
+<h2>Customer Details</h2>
+<form id="orderForm">
+<label>Customer Name *</label>
+<input id="customerName" required placeholder="Enter your name">
+
+<label>Mobile Number *</label>
+<input id="customerPhone" required maxlength="10" inputmode="numeric" placeholder="10-digit mobile number">
+
+<label>Delivery Address</label>
+<textarea id="customerAddress" rows="3" placeholder="Enter your address"></textarea>
+
+<label>Additional Note</label>
+<textarea id="customerNote" rows="2" placeholder="Any special instructions"></textarea>
+
+<button type="submit" id="orderButton">Send Order Request</button>
+<p class="small">No online payment is collected on this page. Order confirmation and availability will be checked by DRS Pharmacy.</p>
 </form>
+</section>
 
-<div class="note">
-<strong>Important:</strong> अभी यह फॉर्म prescription को वेबसाइट पर upload या store नहीं करता। WhatsApp खुलने पर कृपया prescription file वहाँ अलग से attach करें। Prescription medicines की supply valid prescription verification के बाद ही होगी।
+<section class="panel" id="prescription">
+<div class="tag">PRESCRIPTION SERVICE</div>
+<h2>Upload / Share Prescription</h2>
+<p class="muted">For prescription medicines, share your valid prescription with DRS Pharmacy for verification.</p>
+
+<div class="upload">
+<div style="font-size:40px">📄</div>
+<strong>Select Prescription Photo / PDF</strong>
+<p class="small">JPG, PNG or PDF · Maximum 5 MB</p>
+<input type="file" id="prescriptionFile" accept=".jpg,.jpeg,.png,.pdf">
+<p id="fileName" class="small">No file selected</p>
 </div>
 
-<p>Need help? Call DRS Pharmacy: <a href="tel:9660073709"><strong>9660073709</strong></a></p>
+<label>Patient Name *</label>
+<input id="patientName" placeholder="Enter patient name">
+
+<label>Mobile Number *</label>
+<input id="patientMobile" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number">
+
+<button type="button" onclick="sendPrescription()">Continue on WhatsApp</button>
+
+<div class="notice">
+<strong>Important:</strong> This page does not securely upload or store prescription files yet. After WhatsApp opens, please attach the selected file manually in the chat. Prescription medicines will be supplied only after valid prescription verification.
+</div>
+</section>
+
+<section class="panel">
+<h2>Contact DRS Pharmacy</h2>
+<p class="muted">For medicine availability, order confirmation or assistance.</p>
+<p><strong>Phone:</strong> <a href="tel:9660073709">9660073709</a></p>
+<p><strong>Address:</strong> 3/22 Sector 3 KBHB, Jodhpur, Rajasthan</p>
+<a href="https://wa.me/919660073709" style="color:#0b9e89;font-weight:bold">Chat on WhatsApp →</a>
 </section>
 </main>
 
@@ -80,44 +160,160 @@ Phone: <a href="tel:9660073709">9660073709</a><br>
 </footer>
 
 <script>
-const fileInput = document.getElementById("prescription");
-const fileName = document.getElementById("fileName");
+let medicines=[];
+let cart={};
 
-fileInput.addEventListener("change", function(){
-  const file = this.files[0];
-  if(!file){fileName.textContent="No file selected";return;}
-  const allowed = ["image/jpeg","image/png","application/pdf"];
-  if(!allowed.includes(file.type) || file.size > 5*1024*1024){
-    alert("Please select JPG, PNG or PDF file up to 5 MB.");
-    this.value="";
-    fileName.textContent="No file selected";
+async function loadMedicines(){
+  try{
+    const response=await fetch("/api/public/medicines");
+    if(!response.ok) throw new Error("Catalogue API unavailable");
+    const data=await response.json();
+    medicines=Array.isArray(data)?data:(data.medicines||[]);
+    document.getElementById("catalogueNotice").textContent=
+      medicines.length ? "Showing currently available medicines." :
+      "No medicines are currently available in the catalogue.";
+    renderMedicines();
+  }catch(error){
+    document.getElementById("catalogueNotice").textContent=
+      "Live catalogue connection is pending. Please contact DRS Pharmacy for current availability.";
+  }
+}
+
+function renderMedicines(){
+  const q=document.getElementById("search").value.trim().toLowerCase();
+  const list=medicines.filter(m=>
+    (m.name||"").toLowerCase().includes(q) &&
+    Number(m.quantity)>0 &&
+    (!m.expiry || new Date(m.expiry+"T23:59:59")>=new Date())
+  );
+  const grid=document.getElementById("medicineGrid");
+  grid.innerHTML="";
+  if(!list.length){
+    grid.innerHTML='<div class="product"><p class="muted">No matching medicines found or catalogue is not connected yet.</p></div>';
     return;
   }
-  fileName.textContent="Selected: "+file.name;
-});
+  list.forEach(m=>{
+    const card=document.createElement("div");
+    card.className="product";
+    const name=document.createElement("h3");
+    name.textContent=m.name||"Medicine";
+    const price=document.createElement("div");
+    price.className="price";
+    price.textContent="₹"+Number(m.selling_price||0).toFixed(2);
+    const stock=document.createElement("p");
+    stock.className="stock";
+    stock.textContent="Available stock: "+Number(m.quantity);
+    const add=document.createElement("button");
+    add.textContent="Add to Cart";
+    add.onclick=()=>addToCart(m.id);
+    card.innerHTML='<div class="product-icon">💊</div>';
+    card.append(name,price,stock,add);
+    grid.appendChild(card);
+  });
+}
 
-document.getElementById("prescriptionForm").addEventListener("submit",function(e){
+function addToCart(id){
+  const m=medicines.find(x=>String(x.id)===String(id));
+  if(!m)return;
+  cart[id]=(cart[id]||0)+1;
+  if(cart[id]>Number(m.quantity)){cart[id]=Number(m.quantity);alert("Maximum available stock reached.");}
+  renderCart();
+}
+
+function changeQty(id,delta){
+  const m=medicines.find(x=>String(x.id)===String(id));
+  if(!m)return;
+  cart[id]=(cart[id]||0)+delta;
+  if(cart[id]<=0)delete cart[id];
+  else if(cart[id]>Number(m.quantity)){cart[id]=Number(m.quantity);alert("Maximum available stock reached.");}
+  renderCart();
+}
+
+function renderCart(){
+  const box=document.getElementById("cartItems");
+  box.innerHTML="";
+  let total=0,count=0;
+  Object.keys(cart).forEach(id=>{
+    const m=medicines.find(x=>String(x.id)===String(id));
+    if(!m)return;
+    const qty=cart[id],price=Number(m.selling_price||0);
+    total+=qty*price;count+=qty;
+    const row=document.createElement("div");
+    row.className="cart-row";
+    const info=document.createElement("div");
+    info.textContent=m.name+" — ₹"+price.toFixed(2);
+    const controls=document.createElement("div");
+    controls.className="qty";
+    const minus=document.createElement("button");minus.textContent="−";minus.onclick=()=>changeQty(id,-1);
+    const number=document.createElement("strong");number.textContent=qty;
+    const plus=document.createElement("button");plus.textContent="+";plus.onclick=()=>changeQty(id,1);
+    controls.append(minus,number,plus);row.append(info,controls);box.append(row);
+  });
+  if(!count)box.innerHTML='<p class="muted">Your cart is empty.</p>';
+  document.getElementById("cartCount").textContent=count;
+  document.getElementById("cartTotal").textContent=total.toFixed(2);
+}
+
+document.getElementById("orderForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const patient=document.getElementById("patient").value.trim();
-  const mobile=document.getElementById("mobile").value.trim();
-  const file=fileInput.files[0];
+  if(!Object.keys(cart).length){alert("Please add a medicine to your cart first.");return;}
+  const name=document.getElementById("customerName").value.trim();
+  const phone=document.getElementById("customerPhone").value.trim();
+  if(!/^[0-9]{10}$/.test(phone)){alert("Enter a valid 10-digit mobile number.");return;}
+  const payload={
+    customer_name:name,
+    phone,
+    address:document.getElementById("customerAddress").value.trim(),
+    note:document.getElementById("customerNote").value.trim(),
+    items:Object.keys(cart).map(id=>({medicine_id:id,quantity:cart[id]}))
+  };
+  try{
+    const response=await fetch("/api/public/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||"Order service is not connected yet.");
+    alert("Your order request has been submitted. DRS Pharmacy will contact you.");
+    cart={};renderCart();e.target.reset();
+  }catch(error){
+    alert("Online order service is not connected yet. Please contact DRS Pharmacy on WhatsApp to place your request.");
+    const msg="Hello DRS Pharmacy, I want to request these medicines:\n"+
+      Object.keys(cart).map(id=>{
+        const m=medicines.find(x=>String(x.id)===String(id));
+        return m?m.name+" x "+cart[id]:"";
+      }).join("\n")+
+      "\nName: "+name+"\nMobile: "+phone+
+      "\nAddress: "+payload.address;
+    window.open("https://wa.me/919660073709?text="+encodeURIComponent(msg),"_blank");
+  }
+});
 
-  if(!/^[0-9]{10}$/.test(mobile)){
-    alert("Please enter a valid 10-digit mobile number.");
+const prescriptionFile=document.getElementById("prescriptionFile");
+prescriptionFile.addEventListener("change",()=>{
+  const f=prescriptionFile.files[0];
+  if(!f){document.getElementById("fileName").textContent="No file selected";return;}
+  const allowed=["image/jpeg","image/png","application/pdf"];
+  if(!allowed.includes(f.type)||f.size>5*1024*1024){
+    alert("Please select JPG, PNG or PDF up to 5 MB.");
+    prescriptionFile.value="";
+    document.getElementById("fileName").textContent="No file selected";
     return;
   }
-  if(!file){alert("Please select your prescription.");return;}
-
-  const message =
-    "Hello DRS Pharmacy,%0A"+
-    "I want to enquire about medicines.%0A"+
-    "Patient Name: "+encodeURIComponent(patient)+"%0A"+
-    "Mobile: "+encodeURIComponent(mobile)+"%0A"+
-    "I will attach my prescription file in this WhatsApp chat.";
-
-  window.location.href="https://wa.me/919660073709?text="+message;
+  document.getElementById("fileName").textContent="Selected: "+f.name+" — attach it manually in WhatsApp.";
 });
-</script>
 
+function sendPrescription(){
+  const patient=document.getElementById("patientName").value.trim();
+  const mobile=document.getElementById("patientMobile").value.trim();
+  const file=prescriptionFile.files[0];
+  if(!patient||!/^[0-9]{10}$/.test(mobile)||!file){
+    alert("Please enter patient name, valid mobile number and select a prescription file.");
+    return;
+  }
+  const msg="Hello DRS Pharmacy,\nI want to enquire about prescription medicines.\nPatient: "+patient+"\nMobile: "+mobile+"\nI will attach my prescription file in this WhatsApp chat.";
+  window.location.href="https://wa.me/919660073709?text="+encodeURIComponent(msg);
+}
+
+loadMedicines();
+renderCart();
+</script>
 </body>
 </html>
