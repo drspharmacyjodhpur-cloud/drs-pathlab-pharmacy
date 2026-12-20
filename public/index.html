@@ -334,7 +334,8 @@ footer a:hover{color:#53d4b6}
 
   <nav id="nav">
    <a href="#home">Home</a>
-   <a href="#services">Services</a>
+   <a href="#services">Services</a> 
+    <a href="#medicines">Medicines</a>
    <a href="#about">About DRS</a>
    <a href="#contact">Contact</a>
    <a class="nav-btn" href="https://wa.me/919660073709">Enquiry Now</a>
@@ -537,6 +538,124 @@ footer a:hover{color:#53d4b6}
  </div>
 </section>
 
+
+<!-- DRS LIVE MEDICINE CATALOGUE -->
+<section class="content-section" id="medicines">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">DRS PHARMACY</span>
+      <h2>Explore Our Medicines</h2>
+      <p>Search medicines and check indicative prices and availability.</p>
+    </div>
+
+    <div style="max-width:650px;margin:0 auto 30px;">
+      <input
+        id="medicineSearch"
+        type="search"
+        placeholder="Search medicine name or generic name..."
+        style="width:100%;padding:17px;border:1px solid #dcefeb;border-radius:12px;font-size:15px;"
+        oninput="filterMedicines()"
+      >
+      <p id="medicineMessage" style="margin-top:12px;color:#687e87;font-size:13px;">
+        Loading medicines...
+      </p>
+    </div>
+
+    <div id="medicineList"
+      style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;">
+    </div>
+
+    <p style="text-align:center;color:#687e87;font-size:12px;margin-top:25px;">
+      Prices and availability are subject to confirmation.
+      Prescription medicines require valid prescription verification.
+    </p>
+  </div>
+</section>
+
+<script>
+let drsMedicines = [];
+
+async function loadMedicines() {
+  const message = document.getElementById("medicineMessage");
+
+  try {
+    const response = await fetch("/api/public/medicines");
+
+    if (!response.ok) throw new Error("API unavailable");
+
+    const data = await response.json();
+    drsMedicines = data.medicines || [];
+
+    filterMedicines();
+
+  } catch (error) {
+    message.textContent = "Unable to load medicines. Please try again later.";
+  }
+}
+
+function filterMedicines() {
+  const search = document.getElementById("medicineSearch")
+    .value.trim().toLowerCase();
+
+  const list = document.getElementById("medicineList");
+  const message = document.getElementById("medicineMessage");
+
+  const filtered = drsMedicines.filter(m =>
+    (m.name || "").toLowerCase().includes(search) ||
+    (m.generic_name || "").toLowerCase().includes(search)
+  );
+
+  list.replaceChildren();
+
+  message.textContent = filtered.length
+    ? `${filtered.length} medicines found`
+    : "No medicines found.";
+
+  filtered.forEach(m => {
+    const card = document.createElement("article");
+    card.style.cssText =
+      "padding:23px;border:1px solid #e4efed;border-radius:16px;background:white;";
+
+    const name = document.createElement("h3");
+    name.textContent = m.name || "Medicine";
+    name.style.cssText =
+      "font-size:18px;color:#073b4c;margin-bottom:10px;";
+
+    const generic = document.createElement("p");
+    generic.textContent = m.generic_name || "";
+    generic.style.cssText =
+      "font-size:13px;color:#687e87;margin-bottom:9px;";
+
+    const price = document.createElement("p");
+    price.textContent = "₹" + Number(m.selling_price || 0).toFixed(2);
+    price.style.cssText =
+      "font-size:20px;font-weight:800;color:#087e9b;margin-bottom:10px;";
+
+    const stock = document.createElement("p");
+    stock.textContent = m.stock_status || "Availability to be confirmed";
+    stock.style.cssText =
+      "font-size:12px;font-weight:700;color:" +
+      (m.stock_status === "In Stock" ? "#13875c" : "#b7791f") +
+      ";margin-bottom:15px;";
+
+    const enquiry = document.createElement("a");
+    enquiry.textContent = "Enquire on WhatsApp →";
+    enquiry.href =
+      "https://wa.me/919660073709?text=" +
+      encodeURIComponent("Hello DRS, I want to enquire about " + m.name);
+    enquiry.target = "_blank";
+    enquiry.rel = "noopener";
+    enquiry.style.cssText =
+      "display:inline-block;background:#073b4c;color:white;padding:11px 15px;border-radius:9px;font-size:12px;font-weight:700;";
+
+    card.append(name, generic, price, stock, enquiry);
+    list.appendChild(card);
+  });
+}
+
+loadMedicines();
+</script>
+<!-- END DRS LIVE MEDICINE CATALOGUE -->
 
 
 <section class="cta">
