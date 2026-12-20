@@ -167,20 +167,34 @@ async function loadSuppliers() {
   });
 }
 
+
 async function getSupplierId() {
   const selected = $("supplier").value;
   if (selected) return selected;
 
-  const name = $("supplierName").value.trim();
-  if (!name) return null;
+  const supplierName = "DHRUVI HEALTHCARE PVT LTD";
 
+  // Check whether supplier already exists
+  const existing = suppliers.find(
+    s => String(s.name || "").trim().toLowerCase() ===
+         supplierName.toLowerCase()
+  );
+
+  if (existing) return existing.id;
+
+  // Create supplier automatically if not found
   const result = await api("/api/suppliers", {
     method: "POST",
-    body: JSON.stringify({ name })
+    body: JSON.stringify({
+      name: supplierName,
+      phone: "0291-4069227",
+      address: "27 B Heavy Industrial Area, Dairy Jodhpur"
+    })
   });
 
   return result.id;
 }
+
 
 async function loadStock() {
   const search = $("stockSearch").value.trim();
@@ -324,7 +338,7 @@ async function savePurchase(event) {
 }
 
 async function initPurchase() {
-  $("purchaseDate").value =
+  $("supplierName").value = "DHRUVI HEALTHCARE PVT LTD";$("purchaseDate").value =
     new Date().toISOString().slice(0, 10);
 
   $("addRow").addEventListener("click", addMedicineRow);
