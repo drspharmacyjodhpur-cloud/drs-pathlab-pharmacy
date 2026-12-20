@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f8c">
+  <title>Inventory | DRS PATH LAB & PHARMACY</title>
+  <link rel="stylesheet" href="/pharmacy/inventory.css">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f3f7fa;
+      color: #183344;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    h1 { margin: 0; color: #087f8c; }
+    .subtitle { color: #637783; margin-top: 6px; }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 10px #18334412;
+    }
+
+    .card small { color: #637783; }
+    .card strong {
+      display: block;
+      font-size: 25px;
+      margin-top: 8px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px;
+      border: 1px solid #ccd8df;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      padding: 11px 17px;
+      border: 0;
+      border-radius: 8px;
+      background: #087f8c;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.secondary { background: #31566a; }
+
+    .table-wrap {
+      background: white;
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 2px 10px #18334412;
+    }
+
+    table {
+      width: 100%;
+      min-width: 1050px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 13px 12px;
+      border-bottom: 1px solid #e8eef1;
+      text-align: left;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #eaf5f6;
+      color: #08717d;
+    }
+
+    #status {
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 12px; }
+      .summary { grid-template-columns: repeat(2, 1fr); }
+      .card { padding: 14px; }
+      .card strong { font-size: 21px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header class="header">
+      <div>
+        <h1>DRS Pharmacy</h1>
+        <div class="subtitle">Medicine Inventory Management</div>
+      </div>
+      <button class="secondary" onclick="location.href='/admin'">
+        Back to Admin
+      </button>
+    </header>
+
+    <section class="summary">
+      <div class="card">
+        <small>Total Products / Batches</small>
+        <strong id="totalProducts">0</strong>
+      </div>
+
+      <div class="card">
+        <small>Total Stock Units</small>
+        <strong id="totalUnits">0</strong>
+      </div>
+
+      <div class="card">
+        <small>Low Stock Items</small>
+        <strong id="lowStock">0</strong>
+      </div>
+
+      <div class="card">
+        <small>Expired Stock</small>
+        <strong id="expiredStock">0</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <input
+          type="search"
+          id="inventorySearch"
+          placeholder="Search medicine, batch or manufacturer..."
+        >
+
+        <button id="refreshInventory" type="button">
+          Refresh
+        </button>
+
+        <button id="exportInventory" type="button" class="secondary">
+          Export CSV
+        </button>
+      </div>
+
+      <p id="status" role="status">Loading inventory...</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Medicine Name</th>
+              <th>Generic Name</th>
+              <th>Manufacturer</th>
+              <th>Batch No.</th>
+              <th>Expiry</th>
+              <th>Quantity</th>
+              <th>Purchase Price</th>
+              <th>Selling Price</th>
+              <th>Stock Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="inventoryRows">
+            <tr>
+              <td colspan="9">Loading inventory...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/pharmacy/common.js"></script>
+  <script src="/pharmacy/inventory.js"></script>
+</body>
+</html>
