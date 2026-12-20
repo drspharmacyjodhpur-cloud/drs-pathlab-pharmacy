@@ -179,7 +179,67 @@ async function handle(req,env){
 
     return json({sales,rx:rx.n,low:low.n,exp:exp.n});
   }
+  // BULK STOCK IMPORT FROM PURCHASE BILLS
+  if(p==="/api/stock/import"&&method==="POST"){
+    const b=await body(req);
 
+    if(!Array.isArray(b.items)||!b.items.length){
+      return json({error:"Stock items required"},400);
+    }
+
+    if(b.items.length>300){
+      return json({error:"Maximum 300 items per import"},400);
+    }
+
+    let added=0,updated=0;
+
+    for(const x of b.items){
+      const name=String(x.name||"").trim();
+      const batch=String(x.batch_no||"").trim();
+      const expiry=String(x.expiry||"");
+      const qty=num(x.quantity);
+
+      if(!name||!batch||!expiry||
+         !/^\d{4}-\d{2}-\d{2}$/.test(expiry)||
+         qty<=0){
+        return json({error:"Invalid medicine, batch, expiry or quantity"},400);
+      }
+
+      const existing=await env.DB.prepare(
+        "SELECT id FROM medicines WHERE name=? AND batch_no=? LIMIT 1"
+      ).bind(name,batch).first();
+
+      if(existing){
+        await env.DB.prepare(
+          "UPDATE medicines SET quantity=quantity+?,purchase_price=?,selling_price=?,updated_at=? WHERE id=?"
+        ).bind(qty,num(x.purchase_price),num(x.selling_price),now(),existing.id).run();
+
+        updated++;
+      }else{
+        const mid=id();
+
+        await env.DB.prepare(`
+          INSERT INTO medicines
+          (id,name,generic_name,manufacturer,batch_no,expiry,hsn,gst_rate,
+          purchase_price,selling_price,quantity,reorder_level,barcode,created_at,updated_at)
+          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        `).bind(
+          mid,name,x.generic_name||"",x.manufacturer||"",batch,expiry,
+          x.hsn||"",num(x.gst_rate),num(x.purchase_price),
+          num(x.selling_price),qty,num(x.reorder_level),x.barcode||"",
+          now(),now()
+        ).run();
+
+        added++;
+      }
+    }
+
+    await audit(env,u,"stock.bulk_import","medicine",null,{
+      added,updated
+    });
+
+    return json({ok:true,added,updated});
+  }
   // MEDICINES
   if(p==="/api/medicines"&&method==="GET"){
     const q="%"+(url.searchParams.get("q")||"")+"%";
