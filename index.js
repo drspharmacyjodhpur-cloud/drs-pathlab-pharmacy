@@ -313,7 +313,8 @@ async function handle(req,env){
     return json({ok:true,id:sid},201);
   }
 
-  // PURCHASES
+  
+  // PURCHASES - AUTO STOCK UPDATE
   if(p==="/api/purchases"&&method==="POST"){
     const b=await body(req);
 
@@ -321,35 +322,89 @@ async function handle(req,env){
       return json({error:"Purchase items required"},400);
     }
 
-    for(const x of b.items){
-      const med=await env.DB.prepare("SELECT id FROM medicines WHERE id=?").bind(x.medicine_id).first();
+    const checked=[];
+    let total=0;
 
-      if(!med)return json({error:"Unknown medicine in purchase"},400);
-      if(num(x.quantity)<=0||num(x.purchase_price)<0){
-        return json({error:"Invalid purchase quantity or price"},400);
+    for(const x of b.items){
+      const med=await env.DB.prepare(
+        "SELECT id FROM medicines WHERE id=?"
+      ).bind(x.medicine_id).first();
+
+      const qty=num(x.quantity);
+      const price=num(x.purchase_price);
+      const gst=num(x.gst_rate);
+
+      if(!med){
+        return json({error:"Medicine not found"},400);
       }
+
+      if(qty<=0||price<0||gst<0||gst>100){
+        return json({error:"Invalid purchase details"},400);
+      }
+
+      const line=qty*price*(1+gst/100);
+      total+=line;
+
+      checked.push({
+        medicine_id:x.medicine_id,
+        quantity:qty,
+        purchase_price:price,
+        gst_rate:gst,
+        line_total:line
+      });
     }
 
     const pid=id();
-    const total=b.items.reduce((s,x)=>s+num(x.quantity)*num(x.purchase_price)*(1+num(x.gst_rate)/100),0);
-
-    await env.DB.prepare("INSERT INTO purchases(id,supplier_id,invoice_no,purchase_date,total,notes,created_at) VALUES(?,?,?,?,?,?,?)")
-      .bind(pid,b.supplier_id||null,b.invoice_no||"",b.purchase_date||now().slice(0,10),total,b.notes||"",now()).run();
-
     const stmts=[];
 
-    for(const x of b.items){
-      const qty=num(x.quantity),price=num(x.purchase_price),gst=num(x.gst_rate);
+    stmts.push(
+      env.DB.prepare(
+        "INSERT INTO purchases(id,supplier_id,invoice_no,purchase_date,total,notes,created_at) VALUES(?,?,?,?,?,?,?)"
+      ).bind(
+        pid,b.supplier_id||null,b.invoice_no||"",
+        b.purchase_date||now().slice(0,10),
+        total,b.notes||"",now()
+      )
+    );
 
-      stmts.push(env.DB.prepare("INSERT INTO purchase_items(id,purchase_id,medicine_id,quantity,purchase_price,gst_rate,line_total) VALUES(?,?,?,?,?,?,?)")
-        .bind(id(),pid,x.medicine_id,qty,price,gst,qty*price*(1+gst/100)));
+    for(const x of checked){
+
+      stmts.push(
+        env.DB.prepare(
+          "INSERT INTO purchase_items(id,purchase_id,medicine_id,quantity,purchase_price,gst_rate,line_total) VALUES(?,?,?,?,?,?,?)"
+        ).bind(
+          id(),pid,x.medicine_id,x.quantity,
+          x.purchase_price,x.gst_rate,x.line_total
+        )
+      );
+
+      stmts.push(
+        env.DB.prepare(
+          "UPDATE medicines SET quantity=quantity+?,purchase_price=?,gst_rate=?,updated_at=? WHERE id=?"
+        ).bind(
+          x.quantity,x.purchase_price,x.gst_rate,
+          now(),x.medicine_id
+        )
+      );
     }
 
     await env.DB.batch(stmts);
-    await audit(env,u,"purchase.create","purchase",pid,{total});
 
-    return json({ok:true,id:pid,total},201);
+    await audit(env,u,"purchase.create","purchase",pid,{
+      total,
+      items:checked.length,
+      stock_updated:true
+    });
+
+    return json({
+      ok:true,
+      id:pid,
+      total,
+      stock_updated:true,
+      items:checked.length
+    },201);
   }
+
 
   // INVOICES
   if(p==="/api/invoices"&&method==="POST"){
