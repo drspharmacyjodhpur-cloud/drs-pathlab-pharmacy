@@ -125,6 +125,53 @@ td,th{text-align:left;padding:10px;border-bottom:1px solid #e4ebf0}
 </div>
 </div>
 </section>
+  
+<!-- PURCHASE ENTRY SECTION -->
+<section id="purchaseSection">
+<div class="card">
+<h2>📦 Purchase Entry / Stock In</h2>
+
+<label>Supplier</label>
+<select id="purchaseSupplier">
+<option value="">Select Supplier (Optional)</option>
+</select>
+
+<label>Supplier Invoice Number</label>
+<input id="purchaseInvoice" placeholder="Enter invoice number">
+
+<label>Purchase Date</label>
+<input id="purchaseDate" type="date">
+
+<label>Medicine</label>
+<select id="purchaseMedicine">
+<option value="">Loading medicines...</option>
+</select>
+
+<div class="grid">
+<div>
+<label>Quantity</label>
+<input id="purchaseQty" type="number" min="1" placeholder="Quantity">
+</div>
+<div>
+<label>Purchase Price (₹)</label>
+<input id="purchasePrice" type="number" step="0.01" placeholder="Price">
+</div>
+<div>
+<label>GST (%)</label>
+<input id="purchaseGST" type="number" value="0">
+</div>
+</div>
+
+<label>Notes</label>
+<input id="purchaseNotes" placeholder="Optional notes">
+
+<button class="wide" onclick="savePurchase()">
+SAVE PURCHASE & UPDATE STOCK
+</button>
+</div>
+</section>
+<!-- END PURCHASE ENTRY -->
+
 </main>
 
 <script>
@@ -266,6 +313,75 @@ await dashboard();
 }
 
 check();
+  
+async function loadPurchaseMedicines(){
+  try{
+    const d=await api('/api/medicines');
+    $('purchaseMedicine').innerHTML=
+      '<option value="">Select Medicine / Batch</option>'+
+      (d.items||[]).map(m=>
+        `<option value="${esc(m.id)}">
+          ${esc(m.name)} | ${esc(m.batch_no)} | Stock: ${Number(m.quantity||0)}
+        </option>`
+      ).join('');
+  }catch(e){msg(e.message)}
+}
+
+async function savePurchase(){
+  const medicineId=$('purchaseMedicine').value;
+  const quantity=Number($('purchaseQty').value);
+  const price=Number($('purchasePrice').value);
+  const gst=Number($('purchaseGST').value||0);
+
+  if(!medicineId||quantity<=0||price<0||gst<0||gst>100){
+    msg('Please enter valid medicine, quantity, price and GST.');
+    return;
+  }
+
+  const button=document.querySelector(
+    'button[onclick="savePurchase()"]'
+  );
+  if(button)button.disabled=true;
+
+  try{
+    const d=await api('/api/purchases',{
+      method:'POST',
+      body:JSON.stringify({
+        items:[{
+          medicine_id:medicineId,
+          quantity:quantity,
+          purchase_price:price,
+          gst_rate:gst
+        }],
+        invoice_no:$('purchaseInvoice')?.value||'',
+        purchase_date:$('purchaseDate')?.value||new Date().toISOString().slice(0,10),
+        notes:$('purchaseNotes')?.value||''
+      })
+    });
+
+    msg(
+      'Purchase saved! Total: ₹'+Number(d.total).toFixed(2)+
+      ' | Stock updated: '+d.stock_updated,
+      true
+    );
+
+    $('purchaseQty').value='';
+    $('purchasePrice').value='';
+    $('purchaseNotes').value='';
+
+    await medicines();
+    await dashboard();
+    await loadPurchaseMedicines();
+
+  }catch(e){
+    msg(e.message);
+  }finally{
+    if(button)button.disabled=false;
+  }
+}
+
+loadPurchaseMedicines();
+
 </script>
 </body>
 </html>
