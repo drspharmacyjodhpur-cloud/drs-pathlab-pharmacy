@@ -315,96 +315,99 @@ async function handle(req,env){
 
   
 
+  
   // PURCHASES - DIRECT MEDICINE & BATCH CREATION + STOCK UPDATE
-  if(p==="/api/purchases"&&method==="POST"){
-    const b=await body(req);
+  if (p === "/api/purchases" && method === "POST") {
+    const b = await body(req);
 
-    if(!Array.isArray(b.items)||!b.items.length){
-      return json({error:"Purchase items required"},400);
+    if (!Array.isArray(b.items) || !b.items.length) {
+      return json({ error: "Purchase items required" }, 400);
     }
 
-    if(b.items.length>300){
-      return json({error:"Maximum 300 items per purchase"},400);
+    if (b.items.length > 300) {
+      return json({ error: "Maximum 300 items per purchase" }, 400);
     }
 
-    const purchaseDate=String(b.purchase_date||"");
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(purchaseDate) ||
-       !Number.isFinite(Date.parse(purchaseDate+"T00:00:00Z"))){
-      return json({error:"Valid purchase date required"},400);
+    const purchaseDate = String(b.purchase_date || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(purchaseDate) ||
+        !Number.isFinite(Date.parse(purchaseDate + "T00:00:00Z"))) {
+      return json({ error: "Valid purchase date required" }, 400);
     }
 
-    if(b.supplier_id){
-      const supplier=await env.DB.prepare(
+    if (b.supplier_id) {
+      const supplier = await env.DB.prepare(
         "SELECT id FROM suppliers WHERE id=?"
       ).bind(b.supplier_id).first();
 
-      if(!supplier){
-        return json({error:"Selected supplier not found"},400);
+      if (!supplier) {
+        return json({ error: "Selected supplier not found" }, 400);
       }
     }
 
-    const checked=[];
-    const seen=new Set();
-    let total=0;
+    const checked = [];
+    const seen = new Set();
 
-    for(const x of b.items){
-      const name=String(x.name||"").trim();
-      const generic=String(x.generic_name||"").trim();
-      const manufacturer=String(x.manufacturer||"").trim();
-      const batch=String(x.batch_no||"").trim();
-      const expiry=String(x.expiry||"");
-      const pack=String(x.pack||"").trim();
-      const hsn=String(x.hsn||"").trim();
+    let grossTotal = 0;
+    let gstBeforeDiscount = 0;
 
-      const quantity=Number(x.quantity);
-      const freeQuantity=Number(x.free_quantity??0);
-      const purchasePrice=Number(x.purchase_price);
-      const sellingPrice=Number(x.selling_price);
-      const mrp=Number(x.mrp??0);
-      const gstRate=Number(x.gst_rate??0);
-      const reorderLevel=Number(x.reorder_level??0);
+    for (const x of b.items) {
+      const name = String(x.name || "").trim();
+      const generic = String(x.generic_name || "").trim();
+      const manufacturer = String(x.manufacturer || "").trim();
+      const batch = String(x.batch_no || "").trim();
+      const expiry = String(x.expiry || "");
+      const pack = String(x.pack || "").trim();
+      const hsn = String(x.hsn || "").trim();
 
-      if(!name||!batch||
-         !/^\d{4}-\d{2}-\d{2}$/.test(expiry)||
-         !Number.isFinite(Date.parse(expiry+"T00:00:00Z"))){
-        return json({error:"Medicine name, batch and valid expiry are required"},400);
-      }
+      const quantity = Number(x.quantity);
+      const freeQuantity = Number(x.free_quantity ?? 0);
+      const purchasePrice = Number(x.purchase_price);
+      const sellingPrice = Number(x.selling_price);
+      const mrp = Number(x.mrp ?? 0);
+      const gstRate = Number(x.gst_rate ?? 0);
+      const reorderLevel = Number(x.reorder_level ?? 0);
 
-      if(!Number.isFinite(quantity)||quantity<=0||
-         !Number.isFinite(freeQuantity)||freeQuantity<0||
-         !Number.isFinite(purchasePrice)||purchasePrice<0||
-         !Number.isFinite(sellingPrice)||sellingPrice<0||
-         !Number.isFinite(mrp)||mrp<0||
-         !Number.isFinite(gstRate)||gstRate<0||gstRate>100||
-         !Number.isFinite(reorderLevel)||reorderLevel<0){
-        return json({error:`Invalid quantity, price or GST for ${name}`},400);
-      }
-
-      const duplicateKey=[
-        name.toLowerCase(),batch.toLowerCase(),expiry
-      ].join("|");
-
-      if(seen.has(duplicateKey)){
+      if (!name || !batch ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(expiry) ||
+          !Number.isFinite(Date.parse(expiry + "T00:00:00Z"))) {
         return json({
-          error:`Duplicate medicine batch in this purchase: ${name} (${batch}). Combine its quantities into one row.`
-        },400);
+          error: "Medicine name, batch and valid expiry are required"
+        }, 400);
       }
-      seen.add(duplicateKey);
 
-      const existing=await env.DB.prepare(
+      if (!Number.isFinite(quantity) || quantity <= 0 ||
+          !Number.isFinite(freeQuantity) || freeQuantity < 0 ||
+          !Number.isFinite(purchasePrice) || purchasePrice < 0 ||
+          !Number.isFinite(sellingPrice) || sellingPrice < 0 ||
+          !Number.isFinite(mrp) || mrp < 0 ||
+          !Number.isFinite(gstRate) || gstRate < 0 || gstRate > 100 ||
+          !Number.isFinite(reorderLevel) || reorderLevel < 0) {
+        return json({ error: `Invalid quantity, price or GST for ${name}` }, 400);
+      }
+
+      const key = [name.toLowerCase(), batch.toLowerCase(), expiry].join("|");
+
+      if (seen.has(key)) {
+        return json({
+          error: `Duplicate batch in purchase: ${name} (${batch}). Combine quantities into one row.`
+        }, 400);
+      }
+      seen.add(key);
+
+      const existing = await env.DB.prepare(
         "SELECT id FROM medicines WHERE lower(name)=lower(?) AND batch_no=? AND expiry=? LIMIT 1"
-      ).bind(name,batch,expiry).first();
+      ).bind(name, batch, expiry).first();
 
-      const medicineId=existing?.id||id();
-      const lineTotal=Number(
-        (quantity*purchasePrice*(1+gstRate/100)).toFixed(2)
-      );
+      const medicineId = existing?.id || id();
+      const taxable = Number((quantity * purchasePrice).toFixed(2));
+      const gstAmount = Number((taxable * gstRate / 100).toFixed(2));
 
-      total+=lineTotal;
+      grossTotal += taxable;
+      gstBeforeDiscount += gstAmount;
 
       checked.push({
         medicineId,
-        isNew:!existing,
+        isNew: !existing,
         name,
         generic,
         manufacturer,
@@ -419,33 +422,68 @@ async function handle(req,env){
         mrp,
         gstRate,
         reorderLevel,
-        lineTotal
+        taxable,
+        gstAmount
       });
     }
 
-    total=Number(total.toFixed(2));
+    grossTotal = Number(grossTotal.toFixed(2));
+    gstBeforeDiscount = Number(gstBeforeDiscount.toFixed(2));
 
-    const purchaseId=id();
-    const createdAt=now();
-    const statements=[];
+    // Header-level discount in rupees; defaults to zero.
+    const discount = Number(b.discount ?? 0);
+
+    if (!Number.isFinite(discount) || discount < 0 || discount > grossTotal) {
+      return json({ error: "Invalid purchase discount amount" }, 400);
+    }
+
+    const discountFactor = grossTotal > 0
+      ? (grossTotal - discount) / grossTotal
+      : 1;
+
+    let taxableTotal = 0;
+    let gstTotal = 0;
+
+    for (const x of checked) {
+      x.finalTaxable = Number((x.taxable * discountFactor).toFixed(2));
+      x.finalGst = Number((x.finalTaxable * x.gstRate / 100).toFixed(2));
+      x.lineTotal = Number((x.finalTaxable + x.finalGst).toFixed(2));
+
+      taxableTotal += x.finalTaxable;
+      gstTotal += x.finalGst;
+    }
+
+    taxableTotal = Number(taxableTotal.toFixed(2));
+    gstTotal = Number(gstTotal.toFixed(2));
+
+    const total = Number((taxableTotal + gstTotal).toFixed(2));
+    const purchaseId = id();
+    const createdAt = now();
+    const statements = [];
 
     statements.push(
-      env.DB.prepare(
-        "INSERT INTO purchases(id,supplier_id,invoice_no,purchase_date,total,notes,created_at) VALUES(?,?,?,?,?,?,?)"
-      ).bind(
+      env.DB.prepare(`
+        INSERT INTO purchases
+        (id,supplier_id,invoice_no,purchase_date,total,notes,created_at,
+         discount,gross_total,gst_total,taxable_total)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?)
+      `).bind(
         purchaseId,
-        b.supplier_id||null,
-        String(b.invoice_no||"").trim(),
+        b.supplier_id || null,
+        String(b.invoice_no || "").trim(),
         purchaseDate,
         total,
-        String(b.notes||"").trim(),
-        createdAt
+        String(b.notes || "").trim(),
+        createdAt,
+        discount,
+        grossTotal,
+        gstTotal,
+        taxableTotal
       )
     );
 
-    for(const x of checked){
-
-      if(x.isNew){
+    for (const x of checked) {
+      if (x.isNew) {
         statements.push(
           env.DB.prepare(`
             INSERT INTO medicines
@@ -464,7 +502,7 @@ async function handle(req,env){
             x.gstRate,
             x.purchasePrice,
             x.sellingPrice,
-            x.quantity+x.freeQuantity,
+            x.quantity + x.freeQuantity,
             x.reorderLevel,
             "",
             createdAt,
@@ -473,7 +511,7 @@ async function handle(req,env){
             x.mrp
           )
         );
-      }else{
+      } else {
         statements.push(
           env.DB.prepare(`
             UPDATE medicines
@@ -496,7 +534,7 @@ async function handle(req,env){
             x.gstRate,
             x.purchasePrice,
             x.sellingPrice,
-            x.quantity+x.freeQuantity,
+            x.quantity + x.freeQuantity,
             x.reorderLevel,
             createdAt,
             x.pack,
@@ -526,26 +564,37 @@ async function handle(req,env){
       );
     }
 
+    // D1 batch keeps purchase and stock changes together.
     await env.DB.batch(statements);
 
-    await audit(env,u,"purchase.create","purchase",purchaseId,{
+    await audit(env, u, "purchase.create", "purchase", purchaseId, {
+      invoiceNo: String(b.invoice_no || "").trim(),
+      grossTotal,
+      discount,
+      taxableTotal,
+      gstTotal,
       total,
-      items:checked.length,
-      newBatches:checked.filter(x=>x.isNew).length,
-      updatedBatches:checked.filter(x=>!x.isNew).length,
-      stockUpdated:true
+      items: checked.length,
+      newBatches: checked.filter(x => x.isNew).length,
+      updatedBatches: checked.filter(x => !x.isNew).length,
+      stockUpdated: true
     });
 
     return json({
-      ok:true,
-      id:purchaseId,
+      ok: true,
+      id: purchaseId,
+      gross_total: grossTotal,
+      discount,
+      taxable_total: taxableTotal,
+      gst_total: gstTotal,
       total,
-      items:checked.length,
-      newBatches:checked.filter(x=>x.isNew).length,
-      updatedBatches:checked.filter(x=>!x.isNew).length,
-      stock_updated:true
-    },201);
+      items: checked.length,
+      newBatches: checked.filter(x => x.isNew).length,
+      updatedBatches: checked.filter(x => !x.isNew).length,
+      stock_updated: true
+    }, 201);
   }
+
 
 
   // INVOICES
