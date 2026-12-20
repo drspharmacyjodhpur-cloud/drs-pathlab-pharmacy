@@ -1,20 +1,22 @@
 
 "use strict";
 
-const API = "";
+const $ = id => document.getElementById(id);
 
-const $ = (id) => document.getElementById(id);
-
-let medicines = [];
 let suppliers = [];
 
-function money(value) {
-  return Number(value || 0).toFixed(2);
+const money = value => Number(value || 0).toFixed(2);
+
+function status(message, error = false) {
+  const el = $("status");
+  el.textContent = message;
+  el.style.color = error ? "#c62828" : "#087443";
 }
 
 async function api(path, options = {}) {
-  const response = await fetch(API + path, {
+  const response = await fetch(path, {
     credentials: "same-origin",
+    cache: "no-store",
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -31,21 +33,18 @@ async function api(path, options = {}) {
   return data;
 }
 
-function setStatus(message, error = false) {
-  const el = $("status");
-  el.textContent = message;
-  el.style.color = error ? "#c62828" : "#087443";
-}
-
-function makeInput(type, value = "", placeholder = "") {
+function makeInput(type, placeholder, value = "") {
   const input = document.createElement("input");
   input.type = type;
-  input.value = value;
   input.placeholder = placeholder;
+  input.value = value;
+
   if (type === "number") {
     input.min = "0";
     input.step = "any";
   }
+
+  input.addEventListener("input", calculateTotal);
   return input;
 }
 
@@ -55,122 +54,92 @@ function addCell(row, element) {
   row.appendChild(td);
 }
 
-function addTextCell(row, value) {
-  const td = document.createElement("td");
-  td.textContent = value || "-";
-  row.appendChild(td);
-}
-
 function addMedicineRow() {
   const row = document.createElement("tr");
 
-  const select = document.createElement("select");
-  select.required = true;
-  select.innerHTML = '<option value="">Select medicine</option>';
+  const fields = [
+    ["name", "text", "Medicine name"],
+    ["generic_name", "text", "Generic name"],
+    ["manufacturer", "text", "Manufacturer"],
+    ["batch_no", "text", "Batch number"],
+    ["expiry", "date", ""],
+    ["pack", "text", "10 tablets"],
+    ["quantity", "number", "1"],
+    ["free_quantity", "number", "0"],
+    ["hsn", "text", "HSN"],
+    ["gst_rate", "number", "0"],
+    ["purchase_price", "number", "0"],
+    ["mrp", "number", "0"],
+    ["selling_price", "number", "0"]
+  ];
 
-  medicines.forEach(m => {
-    const option = document.createElement("option");
-    option.value = m.id;
-    option.textContent = `${m.name} | ${m.batch_no}`;
-    select.appendChild(option);
+  fields.forEach(([key, type, placeholder]) => {
+    const input = makeInput(type, placeholder);
+
+    input.dataset.field = key;
+
+    if (key === "name" || key === "batch_no" ||
+        key === "expiry" || key === "quantity" ||
+        key === "purchase_price" || key === "selling_price") {
+      input.required = true;
+    }
+
+    if (key === "gst_rate") {
+      input.max = "100";
+    }
+
+    addCell(row, input);
   });
-
-  const generic = makeInput("text");
-  const manufacturer = makeInput("text");
-  const batch = makeInput("text");
-  const expiry = makeInput("date");
-  const pack = makeInput("text", "", "N/A");
-  const qty = makeInput("number", "1");
-  const free = makeInput("number", "0");
-  const hsn = makeInput("text");
-  const gst = makeInput("number", "0");
-  const purchase = makeInput("number", "0");
-  const mrp = makeInput("number", "0");
-  const selling = makeInput("number", "0");
-
-  [generic, manufacturer, batch, expiry, hsn].forEach(x => {
-    x.readOnly = true;
-  });
-
-  // Current database/API does not yet store free quantity separately.
-  free.disabled = true;
-  free.title = "Free quantity support will be enabled after the Worker API update.";
-
-  // MRP is not a separate field in the current database.
-  mrp.disabled = true;
-  mrp.title = "MRP field requires a database update.";
-
-  [qty, gst, purchase, selling].forEach(x => {
-    x.addEventListener("input", calculateTotal);
-  });
-
-  select.addEventListener("change", () => {
-    const m = medicines.find(x => x.id === select.value);
-    if (!m) return;
-
-    generic.value = m.generic_name || "";
-    manufacturer.value = m.manufacturer || "";
-    batch.value = m.batch_no || "";
-    expiry.value = m.expiry || "";
-    hsn.value = m.hsn || "";
-    gst.value = m.gst_rate || 0;
-    purchase.value = m.purchase_price || 0;
-    selling.value = m.selling_price || 0;
-
-    calculateTotal();
-  });
-
-  addCell(row, select);
-  addCell(row, generic);
-  addCell(row, manufacturer);
-  addCell(row, batch);
-  addCell(row, expiry);
-  addCell(row, pack);
-  addCell(row, qty);
-  addCell(row, free);
-  addCell(row, hsn);
-  addCell(row, gst);
-  addCell(row, purchase);
-  addCell(row, mrp);
-  addCell(row, selling);
 
   const remove = document.createElement("button");
   remove.type = "button";
-  remove.textContent = "✕";
+  remove.textContent = "Remove";
   remove.className = "remove-btn";
+
   remove.addEventListener("click", () => {
     row.remove();
     calculateTotal();
   });
 
   addCell(row, remove);
+
   $("medicineRows").appendChild(row);
   calculateTotal();
 }
 
-function getRows() {
-  return Array.from($("medicineRows").querySelectorAll("tr"));
+function getRowData(row) {
+  const data = {};
+
+  row.querySelectorAll("[data-field]").forEach(input => {
+    data[input.dataset.field] =
+      input.type === "number"
+        ? Number(input.value || 0)
+        : input.value.trim();
+  });
+
+  return data;
 }
 
 function calculateTotal() {
+  const rows = Array.from(
+    $("medicineRows").querySelectorAll("tr")
+  );
+
   let total = 0;
   let quantity = 0;
   let count = 0;
 
-  getRows().forEach(row => {
-    const cells = row.querySelectorAll("td");
-    if (!cells.length) return;
+  rows.forEach(row => {
+    const item = getRowData(row);
 
-    const inputs = row.querySelectorAll("input");
-    const select = row.querySelector("select");
+    if (item.name) count++;
 
-    const qty = Number(inputs[5]?.value || 0);
-    const price = Number(inputs[9]?.value || 0);
-    const gst = Number(inputs[8]?.value || 0);
+    quantity += Number(item.quantity || 0) +
+                Number(item.free_quantity || 0);
 
-    if (select?.value) count++;
-    quantity += qty;
-    total += qty * price * (1 + gst / 100);
+    total += Number(item.quantity || 0) *
+             Number(item.purchase_price || 0) *
+             (1 + Number(item.gst_rate || 0) / 100);
   });
 
   $("totalItems").textContent = count;
@@ -182,39 +151,46 @@ async function loadSuppliers() {
   const data = await api("/api/suppliers");
   suppliers = data.items || [];
 
-  $("supplier").innerHTML =
-    '<option value="">Select Supplier (Optional)</option>';
+  const select = $("supplier");
+  select.replaceChildren();
 
-  suppliers.forEach(s => {
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = "Select Supplier (Optional)";
+  select.appendChild(first);
+
+  suppliers.forEach(supplier => {
     const option = document.createElement("option");
-    option.value = s.id;
-    option.textContent = s.name;
-    $("supplier").appendChild(option);
+    option.value = supplier.id;
+    option.textContent = supplier.name;
+    select.appendChild(option);
   });
 }
 
-async function loadMedicines() {
-  const data = await api("/api/medicines");
-  medicines = data.items || [];
+async function getSupplierId() {
+  const selected = $("supplier").value;
+  if (selected) return selected;
 
-  if (!medicines.length) {
-    setStatus("पहले Medicines section में medicine और batch जोड़ें।", true);
-    return;
-  }
+  const name = $("supplierName").value.trim();
+  if (!name) return null;
 
-  if (!$("medicineRows").children.length) {
-    addMedicineRow();
-  }
+  const result = await api("/api/suppliers", {
+    method: "POST",
+    body: JSON.stringify({ name })
+  });
+
+  return result.id;
 }
 
 async function loadStock() {
   const search = $("stockSearch").value.trim();
+
   const data = await api(
     "/api/medicines?q=" + encodeURIComponent(search)
   );
 
-  const rows = $("stockRows");
-  rows.replaceChildren();
+  const tbody = $("stockRows");
+  tbody.replaceChildren();
 
   const items = data.items || [];
 
@@ -224,102 +200,123 @@ async function loadStock() {
     td.colSpan = 6;
     td.textContent = "No stock records found.";
     tr.appendChild(td);
-    rows.appendChild(tr);
+    tbody.appendChild(tr);
     return;
   }
 
-  items.forEach(m => {
+  items.forEach(item => {
     const tr = document.createElement("tr");
 
     [
-      m.name,
-      m.batch_no,
-      m.expiry,
-      m.quantity,
-      "₹" + money(m.purchase_price),
-      "₹" + money(m.selling_price)
-    ].forEach(value => addTextCell(tr, String(value ?? "")));
+      item.name,
+      item.batch_no,
+      item.expiry,
+      item.quantity,
+      "₹" + money(item.purchase_price),
+      "₹" + money(item.selling_price)
+    ].forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = String(value ?? "-");
+      tr.appendChild(td);
+    });
 
-    rows.appendChild(tr);
+    tbody.appendChild(tr);
   });
+}
+
+function validateItem(item) {
+  if (!item.name || !item.batch_no || !item.expiry) {
+    return "Medicine name, batch and expiry are required.";
+  }
+
+  if (!Number.isFinite(Date.parse(item.expiry + "T00:00:00Z")) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(item.expiry)) {
+    return "Invalid expiry date for " + item.name;
+  }
+
+  if (item.quantity <= 0 ||
+      item.free_quantity < 0 ||
+      item.purchase_price < 0 ||
+      item.selling_price < 0 ||
+      item.mrp < 0 ||
+      item.gst_rate < 0 ||
+      item.gst_rate > 100) {
+    return "Please check quantity, prices and GST for " + item.name;
+  }
+
+  return "";
 }
 
 async function savePurchase(event) {
   event.preventDefault();
-  setStatus("");
 
-  const rows = getRows();
+  const rows = Array.from(
+    $("medicineRows").querySelectorAll("tr")
+  );
 
   if (!rows.length) {
-    setStatus("कम से कम एक medicine जोड़ें।", true);
+    status("Please add at least one medicine.", true);
     return;
   }
 
-  const items = [];
+  const items = rows.map(getRowData);
 
-  for (const row of rows) {
-    const select = row.querySelector("select");
-    const inputs = row.querySelectorAll("input");
-
-    const medicineId = select.value;
-    const quantity = Number(inputs[5].value);
-    const purchasePrice = Number(inputs[9].value);
-    const gstRate = Number(inputs[8].value);
-
-    if (!medicineId || quantity <= 0 ||
-        purchasePrice < 0 || gstRate < 0 || gstRate > 100) {
-      setStatus("Medicine, quantity, price और GST जाँचें।", true);
+  for (const item of items) {
+    const error = validateItem(item);
+    if (error) {
+      status(error, true);
       return;
     }
-
-    items.push({
-      medicine_id: medicineId,
-      quantity,
-      purchase_price: purchasePrice,
-      gst_rate: gstRate
-    });
   }
 
   const invoiceNo = $("invoiceNo").value.trim();
   const purchaseDate = $("purchaseDate").value;
 
   if (!invoiceNo || !purchaseDate) {
-    setStatus("Invoice number और purchase date आवश्यक हैं।", true);
+    status("Invoice number and purchase date are required.", true);
     return;
   }
-
-  const payload = {
-    supplier_id: $("supplier").value || null,
-    invoice_no: invoiceNo,
-    purchase_date: purchaseDate,
-    notes: $("notes").value.trim(),
-    items
-  };
 
   const button = $("savePurchase");
   button.disabled = true;
   button.textContent = "Saving Purchase...";
 
   try {
+    status("Saving purchase and updating stock...");
+
+    const supplierId = await getSupplierId();
+
+    const payload = {
+      supplier_id: supplierId,
+      invoice_no: invoiceNo,
+      purchase_date: purchaseDate,
+      notes: $("notes").value.trim(),
+      items
+    };
+
     const result = await api("/api/purchases", {
       method: "POST",
       body: JSON.stringify(payload)
     });
 
-    setStatus(
-      "Purchase saved successfully. Stock updated. Total: ₹" +
-      money(result.total)
+    status(
+      "Purchase saved. New batches: " + result.newBatches +
+      ", Updated batches: " + result.updatedBatches +
+      ", Total: ₹" + money(result.total)
     );
 
     $("purchaseForm").reset();
     $("medicineRows").replaceChildren();
-    $("purchaseDate").value = new Date().toISOString().slice(0, 10);
+    $("purchaseDate").value =
+      new Date().toISOString().slice(0, 10);
 
-    await loadMedicines();
+    addMedicineRow();
+    await loadSuppliers();
     await loadStock();
 
   } catch (error) {
-    setStatus(error.message, true);
+    status(error.message, true);
+
   } finally {
     button.disabled = false;
     button.textContent = "SAVE PURCHASE & UPDATE STOCK";
@@ -327,23 +324,26 @@ async function savePurchase(event) {
 }
 
 async function initPurchase() {
-  $("purchaseDate").value = new Date().toISOString().slice(0, 10);
+  $("purchaseDate").value =
+    new Date().toISOString().slice(0, 10);
 
   $("addRow").addEventListener("click", addMedicineRow);
   $("purchaseForm").addEventListener("submit", savePurchase);
-  $("refreshStock").addEventListener("click", loadStock);
+  $("refreshStock").addEventListener("click", () => {
+    loadStock().catch(error => status(error.message, true));
+  });
 
   $("stockSearch").addEventListener("input", () => {
-    loadStock().catch(e => setStatus(e.message, true));
+    loadStock().catch(error => status(error.message, true));
   });
 
   try {
-    await Promise.all([loadSuppliers(), loadMedicines()]);
-    await loadStock();
+    await Promise.all([loadSuppliers(), loadStock()]);
+    addMedicineRow();
+    status("Purchase entry ready.");
   } catch (error) {
-    setStatus(error.message, true);
+    status(error.message, true);
   }
 }
 
 document.addEventListener("DOMContentLoaded", initPurchase);
-
