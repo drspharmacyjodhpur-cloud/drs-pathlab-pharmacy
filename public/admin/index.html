@@ -227,6 +227,7 @@ $('pass').value='';
 msg('Login successful.',true);
 await dashboard();
 await medicines();
+  await loadPurchaseMedicines();
 }catch(e){msg(e.message)}
 }
 
@@ -238,6 +239,7 @@ $('app').classList.remove('hidden');
 $('who').textContent=d.user.username;
 await dashboard();
 await medicines();
+  await loadPurchaseMedicines();
 }catch{}
 }
 
@@ -380,7 +382,6 @@ async function savePurchase(){
   }
 }
 
-loadPurchaseMedicines();
 
 </script>
 </body>
