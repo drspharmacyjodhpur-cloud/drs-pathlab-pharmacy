@@ -14,8 +14,9 @@ main{max-width:1000px;margin:24px auto;padding:0 16px}
 .card{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 6px 24px #12345a12}
 h2{color:#12345a;margin-top:0}
 label{display:block;font-weight:bold;margin:12px 0 6px}
-input{width:100%;padding:13px;border:1px solid #cbd7e2;border-radius:9px;font-size:16px}
+input,select{width:100%;padding:13px;border:1px solid #cbd7e2;border-radius:9px;font-size:16px;background:white;color:#183047}
 button{padding:13px 18px;border:0;border-radius:9px;background:#087f8c;color:white;font-weight:bold;font-size:16px;margin-top:14px;cursor:pointer}
+button:disabled{opacity:.5}
 .secondary{background:#12345a}
 .danger{background:#a83232}
 .wide{width:100%}
@@ -28,9 +29,10 @@ button{padding:13px 18px;border:0;border-radius:9px;background:#087f8c;color:whi
 .stat{background:#edf6fa;padding:15px;border-radius:10px}
 .stat strong{display:block;font-size:24px;margin-top:7px;color:#12345a}
 .wrap{overflow:auto}
-table{border-collapse:collapse;width:100%;min-width:500px}
+table{border-collapse:collapse;width:100%;min-width:600px}
 td,th{text-align:left;padding:10px;border-bottom:1px solid #e4ebf0}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.section-tag{display:inline-block;background:#e8f4f7;color:#087f8c;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-bottom:12px}
 @media(min-width:700px){
 .stats{grid-template-columns:repeat(4,1fr)}
 .grid{grid-template-columns:repeat(2,1fr)}
@@ -42,19 +44,20 @@ td,th{text-align:left;padding:10px;border-bottom:1px solid #e4ebf0}
 <h1>DRS PATH LAB &amp; PHARMACY</h1>
 <p>Admin Management Panel · Secure Access</p>
 </header>
+
 <main>
 <div id="msg"></div>
 
 <section id="auth">
 <div class="card">
 <h2>First-time Admin Setup</h2>
-<p class="note">Only for the first installation when no admin exists. Enter the BOOTSTRAP_SECRET configured in Cloudflare Worker. After setup, remove that Worker secret.</p>
+<p class="note">Only for first installation when no admin exists. Enter the BOOTSTRAP_SECRET configured in Cloudflare Worker.</p>
 <label>Bootstrap Secret</label>
-<input id="secret" type="password" autocomplete="off" placeholder="Worker BOOTSTRAP_SECRET">
+<input id="secret" type="password" autocomplete="off">
 <label>Create Admin Username</label>
-<input id="newuser" autocomplete="username" placeholder="4–40 characters">
+<input id="newuser" autocomplete="username">
 <label>Create Admin Password</label>
-<input id="newpass" type="password" autocomplete="new-password" placeholder="Minimum 12 characters">
+<input id="newpass" type="password" autocomplete="new-password">
 <button class="wide" onclick="setup()">Create First Admin</button>
 </div>
 
@@ -70,6 +73,7 @@ td,th{text-align:left;padding:10px;border-bottom:1px solid #e4ebf0}
 </section>
 
 <section id="app" class="hidden">
+
 <div class="card top">
 <div>
 <h2>Dashboard</h2>
@@ -89,8 +93,11 @@ td,th{text-align:left;padding:10px;border-bottom:1px solid #e4ebf0}
 <button class="secondary" onclick="dashboard()">Refresh</button>
 </div>
 
+<!-- MEDICINE ENTRY -->
 <div class="card">
-<h2>Add Medicine / Batch</h2>
+<span class="section-tag">MEDICINES</span>
+<h2>Add Medicine / New Batch</h2>
+
 <div class="grid">
 <div><label>Medicine Name *</label><input id="mname"></div>
 <div><label>Generic Name</label><input id="generic"></div>
@@ -98,37 +105,146 @@ td,th{text-align:left;padding:10px;border-bottom:1px solid #e4ebf0}
 <div><label>Batch Number *</label><input id="batch"></div>
 <div><label>Expiry *</label><input id="exp" type="date"></div>
 <div><label>HSN</label><input id="hsn"></div>
-<div><label>GST %</label><input id="gst" type="number"></div>
-<div><label>Purchase Price</label><input id="purchase" type="number"></div>
-<div><label>Selling Price</label><input id="selling" type="number"></div>
-<div><label>Opening Quantity</label><input id="qty" type="number"></div>
-<div><label>Reorder Level</label><input id="reorder" type="number"></div>
+<div><label>GST %</label><input id="gst" type="number" value="0"></div>
+<div><label>Purchase Price</label><input id="purchase" type="number" step="0.01"></div>
+<div><label>Selling Price</label><input id="selling" type="number" step="0.01"></div>
+<div><label>Opening Quantity</label><input id="qty" type="number" value="0"></div>
+<div><label>Reorder Level</label><input id="reorder" type="number" value="0"></div>
 <div><label>Barcode</label><input id="barcode"></div>
+<div>
+<label>Drug Schedule</label>
+<select id="schedule">
+<option value="">Not classified / Verify</option>
+<option value="G">Schedule G</option>
+<option value="H">Schedule H</option>
+<option value="H1">Schedule H1</option>
+<option value="X">Schedule X</option>
+</select>
 </div>
+<div>
+<label>Prescription Required?</label>
+<select id="prescription">
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+</div>
+</div>
+
 <button class="wide" onclick="addMedicine()">Save Medicine</button>
 </div>
 
+<!-- BABY CARE ENTRY -->
+<div class="card" id="babyCareForm">
+<span class="section-tag">BABY CARE</span>
+<h2>🍼 Add Baby Care Product</h2>
+<p class="note">Baby Care products are saved separately from medicines. Select the correct product category.</p>
+
+<div class="grid">
+<div>
+<label>Product Name *</label>
+<input id="babyName" placeholder="Example: Baby Diaper Pants">
+</div>
+
+<div>
+<label>Baby Care Category *</label>
+<select id="babyCategory">
+<option value="DIAPER">Diapers</option>
+<option value="POWDER">Powder</option>
+<option value="CREAM">Cream</option>
+<option value="LOTION">Lotion</option>
+<option value="OIL">Oil</option>
+</select>
+</div>
+
+<div>
+<label>Brand / Manufacturer</label>
+<input id="babyManufacturer" placeholder="Brand name">
+</div>
+
+<div>
+<label>Batch / Lot Number *</label>
+<input id="babyBatch" placeholder="Enter batch or lot number">
+</div>
+
+<div>
+<label>Expiry Date *</label>
+<input id="babyExpiry" type="date">
+</div>
+
+<div>
+<label>Pack Size</label>
+<input id="babyPack" placeholder="Example: 100 ml / 10 pcs">
+</div>
+
+<div>
+<label>HSN</label>
+<input id="babyHSN">
+</div>
+
+<div>
+<label>GST %</label>
+<input id="babyGST" type="number" value="0" step="0.01">
+</div>
+
+<div>
+<label>Purchase Price (₹) *</label>
+<input id="babyPurchase" type="number" min="0" step="0.01">
+</div>
+
+<div>
+<label>Selling Price (₹) *</label>
+<input id="babySelling" type="number" min="0" step="0.01">
+</div>
+
+<div>
+<label>Opening Stock *</label>
+<input id="babyQty" type="number" min="0" value="0">
+</div>
+
+<div>
+<label>Reorder Level</label>
+<input id="babyReorder" type="number" min="0" value="0">
+</div>
+
+<div>
+<label>Barcode</label>
+<input id="babyBarcode">
+</div>
+</div>
+
+<button class="wide" onclick="addBabyCare()">SAVE BABY CARE PRODUCT</button>
+</div>
+
+<!-- STOCK LIST -->
 <div class="card">
 <div class="top">
-<h2>Medicine Stock</h2>
+<h2>Medicine &amp; Baby Care Stock</h2>
 <button class="secondary" onclick="medicines()">Refresh</button>
 </div>
-<label>Search medicine / batch</label>
-<input id="search" oninput="medicines()">
+
+<label>Search product / batch</label>
+<input id="search" oninput="medicines()" placeholder="Search medicine or baby care">
+
 <div class="wrap">
 <table>
 <thead>
-<tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th>Qty</th><th>Sell Price</th></tr>
+<tr>
+<th>Product</th>
+<th>Category</th>
+<th>Batch</th>
+<th>Expiry</th>
+<th>Qty</th>
+<th>Sell Price</th>
+</tr>
 </thead>
 <tbody id="rows"></tbody>
 </table>
 </div>
 </div>
-</section>
-  
-<!-- PURCHASE ENTRY SECTION -->
-<section id="purchaseSection">
+
+<!-- PURCHASE ENTRY -->
 <div class="card">
+<span class="section-tag">PURCHASE</span>
 <h2>📦 Purchase Entry / Stock In</h2>
 
 <label>Supplier</label>
@@ -142,19 +258,19 @@ td,th{text-align:left;padding:10px;border-bottom:1px solid #e4ebf0}
 <label>Purchase Date</label>
 <input id="purchaseDate" type="date">
 
-<label>Medicine</label>
+<label>Medicine / Product</label>
 <select id="purchaseMedicine">
-<option value="">Loading medicines...</option>
+<option value="">Loading products...</option>
 </select>
 
 <div class="grid">
 <div>
 <label>Quantity</label>
-<input id="purchaseQty" type="number" min="1" placeholder="Quantity">
+<input id="purchaseQty" type="number" min="1">
 </div>
 <div>
 <label>Purchase Price (₹)</label>
-<input id="purchasePrice" type="number" step="0.01" placeholder="Price">
+<input id="purchasePrice" type="number" min="0" step="0.01">
 </div>
 <div>
 <label>GST (%)</label>
@@ -165,211 +281,319 @@ td,th{text-align:left;padding:10px;border-bottom:1px solid #e4ebf0}
 <label>Notes</label>
 <input id="purchaseNotes" placeholder="Optional notes">
 
-<button class="wide" onclick="savePurchase()">
-SAVE PURCHASE & UPDATE STOCK
-</button>
+<button class="wide" onclick="savePurchase()">SAVE PURCHASE &amp; UPDATE STOCK</button>
 </div>
-</section>
-<!-- END PURCHASE ENTRY -->
 
+</section>
 </main>
 
 <script>
 const $=x=>document.getElementById(x);
 
 function msg(t,ok=false){
-$('msg').textContent=t;
-$('msg').className=ok?'ok':'err';
-window.scrollTo(0,0);
+  $("msg").textContent=t;
+  $("msg").className=ok?"ok":"err";
+  window.scrollTo(0,0);
 }
 
 async function api(p,o={}){
-let r=await fetch(p,{
-credentials:'same-origin',
-...o,
-headers:{'Content-Type':'application/json',...(o.headers||{})}
-}),d={};
-try{d=await r.json()}catch{}
-if(!r.ok)throw Error(d.error||'Request failed '+r.status);
-return d;
+  const r=await fetch(p,{
+    credentials:"same-origin",
+    ...o,
+    headers:{
+      "Content-Type":"application/json",
+      ...(o.headers||{})
+    }
+  });
+
+  let d={};
+  try{d=await r.json()}catch{}
+  if(!r.ok)throw Error(d.error||"Request failed "+r.status);
+  return d;
 }
 
 async function setup(){
-try{
-let d=await api('/api/auth/setup',{
-method:'POST',
-body:JSON.stringify({
-secret:$('secret').value,
-username:$('newuser').value.trim(),
-password:$('newpass').value
-})
-});
-$('secret').value='';
-$('newpass').value='';
-$('user').value=$('newuser').value;
-msg(d.message||'Admin created. Login now.',true);
-}catch(e){msg(e.message)}
+  try{
+    const d=await api("/api/auth/setup",{
+      method:"POST",
+      body:JSON.stringify({
+        secret:$("secret").value,
+        username:$("newuser").value.trim(),
+        password:$("newpass").value
+      })
+    });
+
+    $("secret").value="";
+    $("newpass").value="";
+    $("user").value=$("newuser").value;
+    msg(d.message||"Admin created. Login now.",true);
+  }catch(e){msg(e.message)}
 }
 
 async function login(){
-try{
-let d=await api('/api/auth/login',{
-method:'POST',
-body:JSON.stringify({
-username:$('user').value.trim(),
-password:$('pass').value
-})
-});
-$('auth').classList.add('hidden');
-$('app').classList.remove('hidden');
-$('who').textContent=d.user.username;
-$('pass').value='';
-msg('Login successful.',true);
-await dashboard();
-await medicines();
-  await loadPurchaseMedicines();
-}catch(e){msg(e.message)}
+  try{
+    const d=await api("/api/auth/login",{
+      method:"POST",
+      body:JSON.stringify({
+        username:$("user").value.trim(),
+        password:$("pass").value
+      })
+    });
+
+    $("auth").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("who").textContent=d.user.username;
+    $("pass").value="";
+    msg("Login successful.",true);
+
+    await dashboard();
+    await medicines();
+    await loadPurchaseMedicines();
+    await loadSuppliers();
+  }catch(e){msg(e.message)}
 }
 
 async function check(){
-try{
-let d=await api('/api/me');
-$('auth').classList.add('hidden');
-$('app').classList.remove('hidden');
-$('who').textContent=d.user.username;
-await dashboard();
-await medicines();
-  await loadPurchaseMedicines();
-}catch{}
+  try{
+    const d=await api("/api/me");
+    $("auth").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("who").textContent=d.user.username;
+
+    await dashboard();
+    await medicines();
+    await loadPurchaseMedicines();
+    await loadSuppliers();
+  }catch(e){}
 }
 
 async function logout(){
-try{
-await api('/api/auth/logout',{method:'POST',body:'{}'});
-}catch{}
-$('app').classList.add('hidden');
-$('auth').classList.remove('hidden');
-msg('Logged out.',true);
-}
+  try{
+    await api("/api/auth/logout",{method:"POST",body:"{}"});
+  }catch(e){}
 
-async function dashboard(){
-try{
-let d=await api('/api/dashboard');
-$('sales').textContent='₹'+Number(d.sales?.total||0).toFixed(2);
-$('bills').textContent=d.sales?.bills||0;
-$('low').textContent=d.low||0;
-$('expiry').textContent=d.exp||0;
-}catch(e){msg(e.message)}
+  $("app").classList.add("hidden");
+  $("auth").classList.remove("hidden");
+  msg("Logged out.",true);
 }
 
 function esc(v){
-return String(v??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
+  return String(v??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+async function dashboard(){
+  try{
+    const d=await api("/api/dashboard");
+    $("sales").textContent="₹"+Number(d.sales?.total||0).toFixed(2);
+    $("bills").textContent=d.sales?.bills||0;
+    $("low").textContent=d.low||0;
+    $("expiry").textContent=d.exp||0;
+  }catch(e){msg(e.message)}
 }
 
 async function medicines(){
-try{
-let d=await api('/api/medicines?q='+encodeURIComponent($('search').value||''));
-$('rows').innerHTML=(d.items||[]).map(m=>`
-<tr>
-<td>${esc(m.name)}</td>
-<td>${esc(m.batch_no)}</td>
-<td>${esc(m.expiry)}</td>
-<td>${Number(m.quantity||0)}</td>
-<td>₹${Number(m.selling_price||0).toFixed(2)}</td>
-</tr>`).join('')||'<tr><td colspan="5">No medicines found</td></tr>';
-}catch(e){msg(e.message)}
+  try{
+    const d=await api("/api/medicines?q="+encodeURIComponent($("search").value||""));
+    const items=d.items||[];
+
+    $("rows").innerHTML=items.map(m=>{
+      const category=(m.category||"MEDICINE").toUpperCase();
+      const sub=m.subcategory||"";
+      const displayCategory=category==="BABY_CARE"
+        ?"Baby Care - "+sub
+        :"Medicine";
+
+      return `<tr>
+        <td>${esc(m.name)}</td>
+        <td>${esc(displayCategory)}</td>
+        <td>${esc(m.batch_no)}</td>
+        <td>${esc(m.expiry)}</td>
+        <td>${Number(m.quantity||0)}</td>
+        <td>₹${Number(m.selling_price||0).toFixed(2)}</td>
+      </tr>`;
+    }).join("")||'<tr><td colspan="6">No products found</td></tr>';
+
+  }catch(e){msg(e.message)}
 }
 
 async function addMedicine(){
-let b={
-name:$('mname').value.trim(),
-generic_name:$('generic').value,
-manufacturer:$('manufacturer').value,
-batch_no:$('batch').value.trim(),
-expiry:$('exp').value,
-hsn:$('hsn').value,
-gst_rate:$('gst').value,
-purchase_price:$('purchase').value,
-selling_price:$('selling').value,
-quantity:$('qty').value,
-reorder_level:$('reorder').value,
-barcode:$('barcode').value
-};
+  const b={
+    name:$("mname").value.trim(),
+    generic_name:$("generic").value,
+    manufacturer:$("manufacturer").value,
+    batch_no:$("batch").value.trim(),
+    expiry:$("exp").value,
+    hsn:$("hsn").value,
+    gst_rate:$("gst").value,
+    purchase_price:$("purchase").value,
+    selling_price:$("selling").value,
+    quantity:$("qty").value,
+    reorder_level:$("reorder").value,
+    barcode:$("barcode").value,
+    category:"MEDICINE",
+    subcategory:"",
+    drug_schedule:$("schedule").value,
+    requires_prescription:$("prescription").value
+  };
 
-if(!b.name||!b.batch_no||!b.expiry){
-msg('Medicine name, batch and expiry are required.');
-return;
+  if(!b.name||!b.batch_no||!b.expiry){
+    msg("Medicine name, batch and expiry are required.");
+    return;
+  }
+
+  try{
+    await api("/api/medicines",{
+      method:"POST",
+      body:JSON.stringify(b)
+    });
+
+    msg("Medicine saved successfully.",true);
+
+    [
+      "mname","generic","manufacturer","batch","exp","hsn",
+      "gst","purchase","selling","qty","reorder","barcode"
+    ].forEach(x=>$(x).value="");
+
+    $("schedule").value="";
+    $("prescription").value="0";
+
+    await medicines();
+    await dashboard();
+    await loadPurchaseMedicines();
+  }catch(e){msg(e.message)}
 }
 
-try{
-await api('/api/medicines',{
-method:'POST',
-body:JSON.stringify(b)
-});
-msg('Medicine saved.',true);
-await medicines();
-await dashboard();
-}catch(e){msg(e.message)}
+// SAVE BABY CARE PRODUCT
+async function addBabyCare(){
+  const b={
+    name:$("babyName").value.trim(),
+    category:"BABY_CARE",
+    subcategory:$("babyCategory").value,
+    manufacturer:$("babyManufacturer").value.trim(),
+    batch_no:$("babyBatch").value.trim(),
+    expiry:$("babyExpiry").value,
+    pack:$("babyPack").value.trim(),
+    hsn:$("babyHSN").value.trim(),
+    gst_rate:$("babyGST").value,
+    purchase_price:$("babyPurchase").value,
+    selling_price:$("babySelling").value,
+    quantity:$("babyQty").value,
+    reorder_level:$("babyReorder").value,
+    barcode:$("babyBarcode").value.trim(),
+    drug_schedule:"",
+    requires_prescription:0
+  };
+
+  if(!b.name||!b.batch_no||!b.expiry){
+    msg("Baby Care name, batch/lot number and expiry are required.");
+    return;
+  }
+
+  if(b.purchase_price===""||b.selling_price===""){
+    msg("Purchase price and selling price are required.");
+    return;
+  }
+
+  if(Number(b.purchase_price)<0||Number(b.selling_price)<0||
+     Number(b.quantity)<0||Number(b.reorder_level)<0||
+     Number(b.gst_rate)<0||Number(b.gst_rate)>100){
+    msg("Please enter valid price, quantity and GST.");
+    return;
+  }
+
+  try{
+    await api("/api/medicines",{
+      method:"POST",
+      body:JSON.stringify(b)
+    });
+
+    msg("Baby Care product saved successfully.",true);
+
+    [
+      "babyName","babyManufacturer","babyBatch","babyExpiry",
+      "babyPack","babyHSN","babyPurchase","babySelling",
+      "babyQty","babyReorder","babyBarcode"
+    ].forEach(x=>$(x).value="");
+
+    $("babyGST").value="0";
+    $("babyQty").value="0";
+    $("babyReorder").value="0";
+    $("babyCategory").value="DIAPER";
+
+    await medicines();
+    await dashboard();
+    await loadPurchaseMedicines();
+
+  }catch(e){msg(e.message)}
 }
 
-check();
-  
 async function loadPurchaseMedicines(){
   try{
-    const d=await api('/api/medicines');
-    $('purchaseMedicine').innerHTML=
-      '<option value="">Select Medicine / Batch</option>'+
+    const d=await api("/api/medicines");
+    $("purchaseMedicine").innerHTML=
+      '<option value="">Select Medicine / Product</option>'+
       (d.items||[]).map(m=>
         `<option value="${esc(m.id)}">
           ${esc(m.name)} | ${esc(m.batch_no)} | Stock: ${Number(m.quantity||0)}
         </option>`
-      ).join('');
+      ).join("");
   }catch(e){msg(e.message)}
 }
 
+async function loadSuppliers(){
+  try{
+    const d=await api("/api/suppliers");
+    $("purchaseSupplier").innerHTML=
+      '<option value="">Select Supplier (Optional)</option>'+
+      (d.items||[]).map(s=>
+        `<option value="${esc(s.id)}">${esc(s.name)}</option>`
+      ).join("");
+  }catch(e){}
+}
+
 async function savePurchase(){
-  const medicineId=$('purchaseMedicine').value;
-  const quantity=Number($('purchaseQty').value);
-  const price=Number($('purchasePrice').value);
-  const gst=Number($('purchaseGST').value||0);
+  const medicineId=$("purchaseMedicine").value;
+  const quantity=Number($("purchaseQty").value);
+  const price=Number($("purchasePrice").value);
+  const gst=Number($("purchaseGST").value||0);
 
   if(!medicineId||quantity<=0||price<0||gst<0||gst>100){
-    msg('Please enter valid medicine, quantity, price and GST.');
+    msg("Please enter valid product, quantity, price and GST.");
     return;
   }
 
-  const button=document.querySelector(
-    'button[onclick="savePurchase()"]'
-  );
+  const button=document.querySelector('button[onclick="savePurchase()"]');
   if(button)button.disabled=true;
 
   try{
-    const d=await api('/api/purchases',{
-      method:'POST',
+    const d=await api("/api/purchases",{
+      method:"POST",
       body:JSON.stringify({
+        supplier_id:$("purchaseSupplier").value||null,
         items:[{
           medicine_id:medicineId,
           quantity:quantity,
           purchase_price:price,
           gst_rate:gst
         }],
-        invoice_no:$('purchaseInvoice')?.value||'',
-        purchase_date:$('purchaseDate')?.value||new Date().toISOString().slice(0,10),
-        notes:$('purchaseNotes')?.value||''
+        invoice_no:$("purchaseInvoice").value||"",
+        purchase_date:$("purchaseDate").value||new Date().toISOString().slice(0,10),
+        notes:$("purchaseNotes").value||""
       })
     });
 
     msg(
-      'Purchase saved! Total: ₹'+Number(d.total).toFixed(2)+
-      ' | Stock updated: '+d.stock_updated,
+      "Purchase saved! Total: ₹"+Number(d.total||0).toFixed(2)+
+      " | Stock updated successfully.",
       true
     );
 
-    $('purchaseQty').value='';
-    $('purchasePrice').value='';
-    $('purchaseNotes').value='';
+    $("purchaseQty").value="";
+    $("purchasePrice").value="";
+    $("purchaseNotes").value="";
+    $("purchaseInvoice").value="";
 
     await medicines();
     await dashboard();
@@ -382,12 +606,7 @@ async function savePurchase(){
   }
 }
 
-</script>
-
-
-</body>
-</html>
+check();
 </script>
 </body>
 </html>
-
