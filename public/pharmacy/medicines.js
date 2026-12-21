@@ -168,5 +168,9 @@ function renderMedicines() {
   }
 }
 
-// Load catalogue
-loadMedicines();
+// Load catalogue only after all page scripts are initialized
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", loadMedicines);
+} else {
+  loadMedicines();
+}
