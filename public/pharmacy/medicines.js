@@ -98,11 +98,7 @@ function renderMedicines() {
       m.barcode
     ].join(" ").toLowerCase();
 
-    return (
-      (!search || searchableText.includes(search)) &&
-      Number(m.quantity) > 0 &&
-      isMedicineNotExpired(m.expiry)
-    );
+    return !search || searchableText.includes(search);
   });
 
   grid.replaceChildren();
