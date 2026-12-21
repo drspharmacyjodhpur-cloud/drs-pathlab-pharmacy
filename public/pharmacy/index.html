@@ -256,45 +256,19 @@ Prescription medicines are supplied only after valid prescription verification a
 </section>
 
 <!-- BABY CARE -->
+<!-- BABY CARE DATABASE CATALOGUE -->
 <section class="wrap" id="babycare">
-<div class="baby-banner">
-<div class="section-label">LITTLE ONES · BIG CARE</div>
-<h2>Baby Care & Essentials</h2>
-<p>Explore everyday baby care categories. Contact DRS Pharmacy to check product availability and current prices.</p>
-</div>
+  <div class="baby-banner">
+    <div class="section-label">LITTLE ONES · BIG CARE</div>
+    <h2>Baby Care & Essentials</h2>
+    <p>Explore our Baby Care products, brands, pack sizes and availability.</p>
+  </div>
 
-<div class="baby-grid">
-<div class="baby-item">
-<div class="emoji">👶</div>
-<strong>Baby Diapers</strong>
-<small>Baby diaper products</small>
-<button onclick="babyEnquiry('Baby Diapers')">ENQUIRE</button>
-</div>
-<div class="baby-item">
-<div class="emoji">🧴</div>
-<strong>Baby Powder</strong>
-<small>Baby powder products</small>
-<button onclick="babyEnquiry('Baby Powder')">ENQUIRE</button>
-</div>
-<div class="baby-item">
-<div class="emoji">🫧</div>
-<strong>Baby Cream</strong>
-<small>Baby skin care creams</small>
-<button onclick="babyEnquiry('Baby Cream')">ENQUIRE</button>
-</div>
-<div class="baby-item">
-<div class="emoji">🧴</div>
-<strong>Baby Lotion</strong>
-<small>Baby moisturizing lotion</small>
-<button onclick="babyEnquiry('Baby Lotion')">ENQUIRE</button>
-</div>
-<div class="baby-item">
-<div class="emoji">🌼</div>
-<strong>Baby Oil</strong>
-<small>Baby massage oils</small>
-<button onclick="babyEnquiry('Baby Oil')">ENQUIRE</button>
-</div>
-</div>
+  <div id="babyCategoryGrid" class="baby-grid"></div>
+
+  <div id="babyProductArea" style="margin-top:25px">
+    <div class="empty">Select a Baby Care category to explore products.</div>
+  </div>
 </section>
 
 <section class="wrap">
@@ -459,11 +433,11 @@ function medicineCard(m){
  </article>`;
 }
 
-function renderMedicines(){
+function renderMedicines(){renderBabyCare();
  const search = document.getElementById("search").value.trim().toLowerCase();
  const container = document.getElementById("scheduleContainer");
 
- const filtered = medicines.filter(m=>{
+ const filtered = medicines.filter(m=>{if(isBabyProduct(m)) return false;
   const text = [
    m.name,m.generic_name,m.manufacturer,m.batch_no,m.drug_schedule,m.schedule
   ].join(" ").toLowerCase();
