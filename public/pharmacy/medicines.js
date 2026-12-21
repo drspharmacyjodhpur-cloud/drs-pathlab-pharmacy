@@ -1,25 +1,30 @@
 
 "use strict";
 
-const API_URL = "/api/public/medicines";
+// DRS Pharmacy medicine catalogue
+// Uses medicines, cart and addToCart() from index.html.
 
-let medicines = [];
-let filteredMedicines = [];
-
-const $ = id => document.getElementById(id);
+const DRS_MEDICINE_API = "/api/public/medicines";
 
 async function loadMedicines() {
-  const message = $("catalogueNotice");
-  const grid = $("medicineGrid");
+  const notice = document.getElementById("catalogueNotice");
+  const grid = document.getElementById("medicineGrid");
 
-  message.textContent = "Loading medicines from DRS database...";
-  grid.innerHTML = '<div class="empty">Loading medicines...</div>';
+  if (notice) {
+    notice.textContent = "Loading medicines from DRS database...";
+  }
+
+  if (grid) {
+    grid.innerHTML = '<div class="empty">Loading medicines...</div>';
+  }
 
   try {
-    const response = await fetch(API_URL, {
+    const response = await fetch(DRS_MEDICINE_API, {
       method: "GET",
       cache: "no-store",
-      headers: { "Accept": "application/json" }
+      headers: {
+        "Accept": "application/json"
+      }
     });
 
     if (!response.ok) {
@@ -28,84 +33,105 @@ async function loadMedicines() {
 
     const data = await response.json();
 
+    // Use the medicines array declared in index.html.
     medicines = Array.isArray(data.medicines)
       ? data.medicines
       : [];
 
-    filteredMedicines = medicines;
-
-    message.textContent = medicines.length
-      ? medicines.length + " medicine records loaded from DRS database."
-      : "Database connected, but no medicine records found.";
+    if (notice) {
+      notice.textContent = medicines.length
+        ? medicines.length + " medicine records loaded from DRS database."
+        : "Database connected, but no medicine records found.";
+    }
 
     renderMedicines();
 
   } catch (error) {
-    console.error("Medicine loading error:", error);
+    console.error("DRS Medicine Loading Error:", error);
 
-    message.textContent =
-      "Unable to load medicines. Please contact DRS Pharmacy.";
+    if (notice) {
+      notice.textContent =
+        "Unable to connect to DRS Pharmacy stock.";
+    }
 
-    grid.innerHTML =
-      '<div class="empty">Medicine database connection failed.</div>';
+    if (grid) {
+      grid.innerHTML =
+        '<div class="empty">Medicine database connection failed. Please contact DRS Pharmacy.</div>';
+    }
   }
 }
 
 function renderMedicines() {
-  const grid = $("medicineGrid");
+  const grid = document.getElementById("medicineGrid");
+  const searchInput = document.getElementById("search");
+
   if (!grid) return;
 
-  const search = ($("search")?.value || "")
+  const search = (searchInput?.value || "")
     .trim()
     .toLowerCase();
 
-  filteredMedicines = medicines.filter(m => {
-    const text = [
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const filtered = medicines.filter(m => {
+    const searchableText = [
       m.name,
       m.generic_name,
       m.manufacturer,
-      m.batch_no
+      m.batch_no,
+      m.barcode
     ].join(" ").toLowerCase();
 
-    return text.includes(search);
+    const matchesSearch =
+      !search || searchableText.includes(search);
+
+    const inStock = Number(m.quantity) > 0;
+
+    let notExpired = true;
+
+    if (m.expiry) {
+      const expiryDate = new Date(m.expiry + "T23:59:59");
+      notExpired =
+        !Number.isNaN(expiryDate.getTime()) &&
+        expiryDate >= today;
+    }
+
+    return matchesSearch && inStock && notExpired;
   });
 
   grid.replaceChildren();
 
-  if (!filteredMedicines.length) {
+  if (!filtered.length) {
     grid.innerHTML =
-      '<div class="empty">No medicines found. Try another search.</div>';
+      '<div class="empty">No matching in-stock medicines found. Please contact DRS Pharmacy for assistance.</div>';
+
     return;
   }
 
-  filteredMedicines.forEach(m => {
+  filtered.forEach(m => {
     const card = document.createElement("article");
     card.className = "product";
 
     const art = document.createElement("div");
     art.className = "product-art";
-    art.textContent = "💊";
+
+    const icon = document.createElement("span");
+    icon.textContent = "💊";
 
     const tag = document.createElement("span");
     tag.className = "product-tag";
-    tag.textContent =
-      Number(m.quantity) > 0 ? "IN STOCK" : "OUT OF STOCK";
-    art.appendChild(tag);
+    tag.textContent = "DRS AVAILABLE";
+
+    art.append(icon, tag);
 
     const name = document.createElement("h3");
     name.textContent = m.name || "Medicine";
 
     const generic = document.createElement("p");
     generic.className = "generic";
-    generic.textContent = m.generic_name || m.manufacturer || "";
-
-    const batch = document.createElement("p");
-    batch.className = "small";
-    batch.textContent = "Batch: " + (m.batch_no || "-");
-
-    const expiry = document.createElement("p");
-    expiry.className = "small";
-    expiry.textContent = "Expiry: " + (m.expiry || "-");
+    generic.textContent =
+      m.generic_name || m.manufacturer || "DRS Pharmacy";
 
     const price = document.createElement("p");
     price.className = "product-price";
@@ -115,32 +141,26 @@ function renderMedicines() {
     const stock = document.createElement("p");
     stock.className = "stock-label";
     stock.textContent =
-      "Stock: " + Number(m.quantity || 0);
+      "● Available · " + Number(m.quantity) + " in stock";
 
     const button = document.createElement("button");
     button.className = "add-btn";
     button.type = "button";
-    button.textContent = "ENQUIRE ON WHATSAPP";
+    button.textContent = "ADD TO BAG +";
 
     button.addEventListener("click", () => {
-      const message =
-        "Hello DRS Pharmacy, I want to enquire about " +
-        (m.name || "medicine") +
-        ", Batch: " + (m.batch_no || "-");
+      if (typeof addToCart !== "function") {
+        alert("Cart connection unavailable. Please refresh the page.");
+        return;
+      }
 
-      window.open(
-        "https://wa.me/919660073709?text=" +
-        encodeURIComponent(message),
-        "_blank"
-      );
+      addToCart(m.id);
     });
 
     card.append(
       art,
       name,
       generic,
-      batch,
-      expiry,
       price,
       stock,
       button
@@ -149,19 +169,13 @@ function renderMedicines() {
     grid.appendChild(card);
   });
 
-  const notice = $("catalogueNotice");
+  const notice = document.getElementById("catalogueNotice");
+
   if (notice) {
     notice.textContent =
-      filteredMedicines.length + " matching medicine records found.";
+      filtered.length + " matching in-stock medicines found.";
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const search = $("search");
-
-  if (search) {
-    search.addEventListener("input", renderMedicines);
-  }
-
-  loadMedicines();
-});
+// Load catalogue after the page HTML is ready.
+loadMedicines();
