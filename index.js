@@ -63,27 +63,44 @@ async function handle(req,env){
     return json({ok:true,service:"DRS Pharmacy API",time:now(),mode:"test"});
   }
  
-  // PUBLIC MEDICINE CATALOGUE - SAFE FIELDS ONLY
+  // PUBLIC MEDICINE CATALOGUE - ALL BATCHES
   if(p==="/api/public/medicines"&&method==="GET"){
+    const search=String(url.searchParams.get("q")||"").trim();
+    const q="%"+search+"%";
+
     const r=await env.DB.prepare(`
       SELECT
         id,
         name,
         generic_name,
         manufacturer,
+        batch_no,
+        expiry,
+        quantity,
         selling_price,
         CASE
           WHEN quantity>0 THEN 'In Stock'
           ELSE 'Out of Stock'
         END AS stock_status
       FROM medicines
-      WHERE expiry>=date('now')
-      ORDER BY name
-      LIMIT 300
-    `).all();
+      WHERE (
+        ? = ''
+        OR name LIKE ?
+        OR generic_name LIKE ?
+        OR manufacturer LIKE ?
+        OR batch_no LIKE ?
+      )
+      ORDER BY name ASC, batch_no ASC
+      LIMIT 1000
+    `).bind(search,q,q,q,q).all();
 
-    return json({medicines:r.results});
+    return json({
+      ok:true,
+      total:r.results.length,
+      medicines:r.results
+    });
   }
+
 
   if(p==="/api/prescriptions"&&method==="POST"){
     return json({error:"Prescription file upload is disabled until private encrypted file storage is configured and tested."},503);
@@ -240,15 +257,34 @@ async function handle(req,env){
 
     return json({ok:true,added,updated});
   }
-  // MEDICINES
+  
+  // MEDICINES - COMPLETE ADMIN LIST
   if(p==="/api/medicines"&&method==="GET"){
-    const q="%"+(url.searchParams.get("q")||"")+"%";
+    const search=String(url.searchParams.get("q")||"").trim();
+    const q="%"+search+"%";
 
-    const r=await env.DB.prepare("SELECT * FROM medicines WHERE name LIKE ? OR batch_no LIKE ? ORDER BY name,batch_no LIMIT 500")
-      .bind(q,q).all();
+    const r=await env.DB.prepare(`
+      SELECT *
+      FROM medicines
+      WHERE (
+        ?=''
+        OR name LIKE ?
+        OR generic_name LIKE ?
+        OR manufacturer LIKE ?
+        OR batch_no LIKE ?
+        OR barcode LIKE ?
+      )
+      ORDER BY name ASC,batch_no ASC
+      LIMIT 1000
+    `).bind(search,q,q,q,q,q).all();
 
-    return json({items:r.results});
+    return json({
+      ok:true,
+      total:r.results.length,
+      items:r.results
+    });
   }
+
 
   if(p==="/api/medicines"&&method==="POST"){
     const b=await body(req);
