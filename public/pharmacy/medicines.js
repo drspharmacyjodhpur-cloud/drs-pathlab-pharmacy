@@ -2,19 +2,22 @@
 "use strict";
 
 /* =========================================================
-   DRS ONLINE - MEDICINE CATALOGUE
+   DRS ONLINE - MEDICINES + BABY CARE
    File: public/pharmacy/medicines.js
 
    API: /api/public/medicines
-   Uses existing medicines, addToCart() from index.html
+   Uses addToCart() from index.html
 ========================================================= */
 
 (function () {
 
   const DRS_MEDICINE_API = "/api/public/medicines";
+  const WHATSAPP_NUMBER = "919660073709";
 
   let catalogueMedicines = [];
   let catalogueReady = false;
+  let babyCareOpen = false;
+  let selectedBabyCategory = "ALL";
 
   const SCHEDULES = [
     {
@@ -33,44 +36,58 @@
       key: "H",
       title: "Schedule H",
       subtitle: "Prescription medicines",
-      description: "Valid prescription and pharmacist verification required."
+      description: "Prescription verification required before supply."
     },
     {
       key: "H1",
       title: "Schedule H1",
       subtitle: "Additional prescription controls",
-      description: "Prescription verification and applicable statutory records required."
+      description: "Additional prescription and statutory controls apply."
     },
     {
       key: "X",
       title: "Schedule X",
       subtitle: "Restricted medicines",
-      description: "Not available for online cart ordering. Contact the pharmacist."
+      description: "Online cart ordering is disabled. Contact the pharmacist."
     },
     {
       key: "OTHER",
       title: "Schedule Not Recorded",
       subtitle: "Classification pending",
-      description: "Schedule information must be verified by the pharmacist before ordering."
+      description: "Pharmacist verification required."
     }
   ];
 
+  const BABY_CATEGORIES = [
+    { key: "ALL", title: "All Baby Care", icon: "🍼" },
+    { key: "DIAPER", title: "Baby Diapers", icon: "👶" },
+    { key: "POWDER", title: "Baby Powder", icon: "🧴" },
+    { key: "CREAM", title: "Baby Cream", icon: "🧴" },
+    { key: "LOTION", title: "Baby Lotion", icon: "🧴" },
+    { key: "OIL", title: "Baby Oil", icon: "🫒" }
+  ];
+
   /* ---------------------------------------------------------
-     SAFE TEXT
+     BASIC HELPERS
   --------------------------------------------------------- */
 
   function clean(value) {
     return String(value ?? "").trim();
   }
 
+  function makeElement(tag, className, text) {
+
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+
+    if (text !== undefined) element.textContent = text;
+
+    return element;
+  }
+
   /* ---------------------------------------------------------
      EXPIRY VALIDATION
-
-     Supported formats:
-     MM/YY
-     MM/YYYY
-     YYYY-MM-DD
-     YYYY-MM
   --------------------------------------------------------- */
 
   function isMedicineNotExpired(expiry) {
@@ -125,14 +142,13 @@
       }
     }
 
-    // Unknown date format: do not automatically hide it.
     if (!expiryDate) return true;
 
     return expiryDate >= new Date();
   }
 
   /* ---------------------------------------------------------
-     NORMALIZE SCHEDULE
+     MEDICINE SCHEDULE
   --------------------------------------------------------- */
 
   function getSchedule(medicine) {
@@ -145,72 +161,61 @@
 
     if (!raw) return "OTHER";
 
-    if (
-      raw === "OTC" ||
-      raw === "NONPRESCRIPTION" ||
-      raw === "NON-PRESCRIPTION"
-    ) {
+    if (["OTC", "NONPRESCRIPTION", "NON-PRESCRIPTION"].includes(raw)) {
       return "OTC";
     }
 
-    if (raw === "G" || raw === "SCHEDULEG") {
-      return "G";
-    }
+    if (raw === "G" || raw === "SCHEDULEG") return "G";
+    if (raw === "H" || raw === "SCHEDULEH") return "H";
+    if (raw === "H1" || raw === "SCHEDULEH1") return "H1";
+    if (raw === "X" || raw === "SCHEDULEX") return "X";
 
-    if (raw === "H" || raw === "SCHEDULEH") {
-      return "H";
-    }
+    return "OTHER";
+  }
 
-    if (
-      raw === "H1" ||
-      raw === "SCHEDULEH1"
-    ) {
-      return "H1";
-    }
+  function isAvailable(product) {
 
-    if (
-      raw === "X" ||
-      raw === "SCHEDULEX"
-    ) {
-      return "X";
-    }
+    return (
+      Number(product.quantity || 0) > 0 &&
+      isMedicineNotExpired(product.expiry)
+    );
+  }
+
+  /* ---------------------------------------------------------
+     PRODUCT TYPE
+  --------------------------------------------------------- */
+
+  function isBabyCare(product) {
+
+    const category = clean(product.category).toUpperCase();
+
+    return (
+      category === "BABY_CARE" ||
+      category === "BABY CARE" ||
+      category.startsWith("BABY_") ||
+      category.startsWith("BABY ")
+    );
+  }
+
+  function getBabyCategory(product) {
+
+    const value = clean(
+      product.subcategory ||
+      product.baby_category ||
+      product.category
+    ).toUpperCase().replace(/[\s-]+/g, "_");
+
+    if (value.includes("DIAPER")) return "DIAPER";
+    if (value.includes("POWDER")) return "POWDER";
+    if (value.includes("CREAM")) return "CREAM";
+    if (value.includes("LOTION")) return "LOTION";
+    if (value.includes("OIL")) return "OIL";
 
     return "OTHER";
   }
 
   /* ---------------------------------------------------------
-     STOCK AND AVAILABILITY
-  --------------------------------------------------------- */
-
-  function isAvailable(medicine) {
-
-    return (
-      Number(medicine.quantity || 0) > 0 &&
-      isMedicineNotExpired(medicine.expiry)
-    );
-  }
-
-  /* ---------------------------------------------------------
-     CREATE ELEMENT
-  --------------------------------------------------------- */
-
-  function makeElement(tag, className, text) {
-
-    const element = document.createElement(tag);
-
-    if (className) {
-      element.className = className;
-    }
-
-    if (text !== undefined) {
-      element.textContent = text;
-    }
-
-    return element;
-  }
-
-  /* ---------------------------------------------------------
-     ADD CATALOGUE STYLES
+     STYLES
   --------------------------------------------------------- */
 
   function addCatalogueStyles() {
@@ -222,23 +227,24 @@
     style.id = "drsCatalogueStyles";
 
     style.textContent = `
+
       .drs-schedule-section {
-        margin: 28px 0;
+        margin: 25px 0;
         width: 100%;
       }
 
       .drs-schedule-heading {
-        margin-bottom: 15px;
-        padding: 14px 16px;
-        border-radius: 14px;
+        margin-bottom: 14px;
+        padding: 14px;
+        border-radius: 13px;
         background: #eef8f7;
         border-left: 4px solid #087f78;
       }
 
       .drs-schedule-heading h2 {
         margin: 0 0 5px;
-        font-size: 19px;
         color: #123b45;
+        font-size: 19px;
       }
 
       .drs-schedule-heading p {
@@ -247,20 +253,11 @@
         font-size: 13px;
       }
 
-      .drs-schedule-grid {
+      .drs-schedule-grid,
+      .drs-baby-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
         gap: 14px;
-      }
-
-      .drs-medicine-warning {
-        margin: 8px 0;
-        padding: 8px 10px;
-        border-radius: 8px;
-        background: #fff5df;
-        color: #795000;
-        font-size: 12px;
-        line-height: 1.5;
       }
 
       .drs-medicine-schedule {
@@ -274,6 +271,16 @@
         font-weight: 700;
       }
 
+      .drs-medicine-warning {
+        margin: 8px 0;
+        padding: 8px;
+        border-radius: 8px;
+        background: #fff5df;
+        color: #795000;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
       .drs-no-medicines {
         padding: 18px;
         text-align: center;
@@ -283,22 +290,136 @@
         grid-column: 1 / -1;
       }
 
-      .drs-pharmacist-btn {
-        display: block;
+      .drs-baby-section {
+        margin: 30px 0;
+        border: 1px solid #dce9e8;
+        border-radius: 17px;
+        overflow: hidden;
+        background: #ffffff;
+      }
+
+      .drs-baby-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
         width: 100%;
-        padding: 11px;
+        padding: 19px 16px;
         border: 0;
-        border-radius: 9px;
-        background: #526b70;
+        background: linear-gradient(110deg, #edf8f6, #f5f9ff);
+        cursor: pointer;
+        text-align: left;
+        color: #123b45;
+      }
+
+      .drs-baby-toggle-title {
+        font-size: 19px;
+        font-weight: 800;
+      }
+
+      .drs-baby-toggle-subtitle {
+        display: block;
+        margin-top: 5px;
+        font-size: 12px;
+        color: #60767a;
+      }
+
+      .drs-baby-arrow {
+        font-size: 23px;
+        font-weight: 700;
+      }
+
+      .drs-baby-content {
+        padding: 15px;
+      }
+
+      .drs-baby-categories {
+        display: flex;
+        gap: 9px;
+        overflow-x: auto;
+        padding: 5px 0 15px;
+      }
+
+      .drs-baby-category-btn {
+        flex: 0 0 auto;
+        padding: 10px 13px;
+        border: 1px solid #d6e5e3;
+        border-radius: 30px;
+        background: #ffffff;
+        color: #31545a;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .drs-baby-category-btn.active {
+        background: #087f78;
+        color: #ffffff;
+        border-color: #087f78;
+      }
+
+      .drs-baby-card {
+        border: 1px solid #e1e9e8;
+        border-radius: 12px;
+        padding: 13px;
+        background: white;
+      }
+
+      .drs-baby-icon {
+        font-size: 30px;
+        margin-bottom: 8px;
+      }
+
+      .drs-baby-card h3 {
+        margin: 5px 0;
+        font-size: 15px;
+        color: #173d46;
+      }
+
+      .drs-baby-card p {
+        font-size: 12px;
+        color: #64777b;
+      }
+
+      .drs-baby-price {
+        font-size: 17px !important;
+        font-weight: 800;
+        color: #087f78 !important;
+      }
+
+      .drs-baby-add {
+        width: 100%;
+        padding: 10px;
+        border: 0;
+        border-radius: 8px;
+        background: #087f78;
         color: white;
         font-weight: 700;
         cursor: pointer;
       }
 
-      .drs-expired-label {
-        color: #b42318;
-        font-size: 12px;
-        font-weight: 700;
+      .drs-baby-add:disabled {
+        background: #aebcbe;
+        cursor: not-allowed;
+      }
+
+      .drs-baby-empty {
+        padding: 22px 12px;
+        text-align: center;
+        color: #71838a;
+        background: #f7fafb;
+        border-radius: 12px;
+      }
+
+      @media(max-width:480px) {
+        .drs-schedule-grid,
+        .drs-baby-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .drs-baby-content {
+          padding: 10px;
+        }
       }
     `;
 
@@ -306,25 +427,22 @@
   }
 
   /* ---------------------------------------------------------
-     WHATSAPP PHARMACIST CONTACT
+     WHATSAPP CONTACT
   --------------------------------------------------------- */
 
-  function contactPharmacist(medicine) {
-
-    const phone = "919660073709";
+  function contactPharmacist(product) {
 
     const message =
       "Hello DRS Pharmacy, I need information about " +
-      clean(medicine.name) +
+      clean(product.name) +
       ". Please guide me.";
 
-    const url =
-      "https://wa.me/" +
-      phone +
-      "?text=" +
-      encodeURIComponent(message);
-
-    window.open(url, "_blank", "noopener");
+    window.open(
+      "https://wa.me/" + WHATSAPP_NUMBER +
+      "?text=" + encodeURIComponent(message),
+      "_blank",
+      "noopener"
+    );
   }
 
   /* ---------------------------------------------------------
@@ -339,64 +457,47 @@
     const card = makeElement("article", "product");
 
     const art = makeElement("div", "product-art");
-
-    const icon = makeElement("span", "", "💊");
-
-    const tag = makeElement(
-      "span",
-      "product-tag",
-      available ? "DRS AVAILABLE" : "NOT AVAILABLE"
+    art.append(
+      makeElement("span", "", "💊"),
+      makeElement(
+        "span",
+        "product-tag",
+        available ? "DRS AVAILABLE" : "NOT AVAILABLE"
+      )
     );
-
-    art.append(icon, tag);
-
-    const name = makeElement(
-      "h3",
-      "",
-      clean(medicine.name) || "Medicine"
-    );
-
-    const generic = makeElement(
-      "p",
-      "generic",
-      clean(medicine.generic_name) ||
-      clean(medicine.manufacturer) ||
-      "DRS Pharmacy"
-    );
-
-    const scheduleLabel = makeElement(
-      "span",
-      "drs-medicine-schedule",
-      schedule === "OTHER"
-        ? "SCHEDULE NOT RECORDED"
-        : "SCHEDULE " + schedule
-    );
-
-    const price = makeElement(
-      "p",
-      "product-price",
-      "₹" + Number(medicine.selling_price || 0).toFixed(2)
-    );
-
-    const stock = makeElement("p", "stock-label");
-
-    stock.textContent = Number(medicine.quantity || 0) > 0
-      ? "● " + Number(medicine.quantity) + " in stock"
-      : "● Out of stock";
 
     card.append(
       art,
-      name,
-      generic,
-      scheduleLabel,
-      price,
-      stock
+      makeElement("h3", "", clean(medicine.name) || "Medicine"),
+      makeElement(
+        "p",
+        "generic",
+        clean(medicine.generic_name) ||
+        clean(medicine.manufacturer) ||
+        "DRS Pharmacy"
+      ),
+      makeElement(
+        "span",
+        "drs-medicine-schedule",
+        schedule === "OTHER"
+          ? "SCHEDULE NOT RECORDED"
+          : "SCHEDULE " + schedule
+      ),
+      makeElement(
+        "p",
+        "product-price",
+        "₹" + Number(medicine.selling_price || 0).toFixed(2)
+      ),
+      makeElement(
+        "p",
+        "stock-label",
+        Number(medicine.quantity || 0) > 0
+          ? "● " + Number(medicine.quantity) + " in stock"
+          : "● Out of stock"
+      )
     );
 
-    /* Schedule-specific warnings */
-
     if (schedule === "G") {
-
       card.appendChild(
         makeElement(
           "p",
@@ -407,7 +508,6 @@
     }
 
     if (schedule === "H" || schedule === "H1") {
-
       card.appendChild(
         makeElement(
           "p",
@@ -418,34 +518,34 @@
     }
 
     if (schedule === "X") {
-
       card.appendChild(
         makeElement(
           "p",
           "drs-medicine-warning",
-          "Restricted medicine. Online cart ordering is disabled."
+          "Restricted medicine. Online cart ordering disabled."
         )
       );
     }
 
     if (schedule === "OTHER") {
-
       card.appendChild(
         makeElement(
           "p",
           "drs-medicine-warning",
-          "Pharmacist must verify the medicine schedule before ordering."
+          "Pharmacist verification required."
         )
       );
     }
 
     const button = makeElement("button", "add-btn");
-
     button.type = "button";
 
-    if (!available) {
+    if (!available || schedule === "OTHER") {
 
-      button.textContent = "NOT AVAILABLE";
+      button.textContent = !available
+        ? "NOT AVAILABLE"
+        : "CLASSIFICATION PENDING";
+
       button.disabled = true;
 
     } else if (schedule === "X") {
@@ -455,11 +555,6 @@
       button.addEventListener("click", function () {
         contactPharmacist(medicine);
       });
-
-    } else if (schedule === "OTHER") {
-
-      button.textContent = "CLASSIFICATION PENDING";
-      button.disabled = true;
 
     } else {
 
@@ -473,7 +568,6 @@
         }
 
         addToCart(medicine.id);
-
       });
     }
 
@@ -483,7 +577,226 @@
   }
 
   /* ---------------------------------------------------------
-     SEARCH FILTER
+     BABY CARE CARD
+  --------------------------------------------------------- */
+
+  function createBabyCard(product) {
+
+    const available = isAvailable(product);
+
+    const card = makeElement("article", "drs-baby-card");
+
+    const category = getBabyCategory(product);
+
+    const icons = {
+      DIAPER: "👶",
+      POWDER: "🧴",
+      CREAM: "🧴",
+      LOTION: "🧴",
+      OIL: "🫒",
+      OTHER: "🍼"
+    };
+
+    card.append(
+      makeElement(
+        "div",
+        "drs-baby-icon",
+        icons[category] || "🍼"
+      ),
+      makeElement(
+        "h3",
+        "",
+        clean(product.name) || "Baby Care Product"
+      ),
+      makeElement(
+        "p",
+        "",
+        clean(product.manufacturer) || "DRS Baby Care"
+      ),
+      makeElement(
+        "p",
+        "drs-baby-price",
+        "₹" + Number(product.selling_price || 0).toFixed(2)
+      ),
+      makeElement(
+        "p",
+        "",
+        available
+          ? Number(product.quantity) + " in stock"
+          : "Out of stock"
+      )
+    );
+
+    const button = makeElement(
+      "button",
+      "drs-baby-add",
+      available ? "ADD TO BAG +" : "NOT AVAILABLE"
+    );
+
+    button.type = "button";
+    button.disabled = !available;
+
+    if (available) {
+
+      button.addEventListener("click", function () {
+
+        if (typeof addToCart !== "function") {
+          alert("Cart connection unavailable. Please refresh.");
+          return;
+        }
+
+        addToCart(product.id);
+      });
+    }
+
+    card.appendChild(button);
+
+    return card;
+  }
+
+  /* ---------------------------------------------------------
+     RENDER BABY CARE SECTION
+  --------------------------------------------------------- */
+
+  function renderBabyCare() {
+
+    const oldSection = document.getElementById("drsBabyCareSection");
+
+    if (oldSection) oldSection.remove();
+
+    const grid = document.getElementById("medicineGrid");
+
+    if (!grid) return;
+
+    const section = makeElement(
+      "section",
+      "drs-baby-section"
+    );
+
+    section.id = "drsBabyCareSection";
+
+    const toggle = makeElement(
+      "button",
+      "drs-baby-toggle"
+    );
+
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", String(babyCareOpen));
+
+    const titleArea = makeElement("div");
+
+    titleArea.append(
+      makeElement(
+        "span",
+        "drs-baby-toggle-title",
+        "🍼 BABY CARE"
+      ),
+      makeElement(
+        "span",
+        "drs-baby-toggle-subtitle",
+        "Diapers · Powder · Cream · Lotion · Oil"
+      )
+    );
+
+    const arrow = makeElement(
+      "span",
+      "drs-baby-arrow",
+      babyCareOpen ? "−" : "+"
+    );
+
+    toggle.append(titleArea, arrow);
+
+    toggle.addEventListener("click", function () {
+
+      babyCareOpen = !babyCareOpen;
+
+      renderBabyCare();
+    });
+
+    section.appendChild(toggle);
+
+    if (babyCareOpen) {
+
+      const content = makeElement(
+        "div",
+        "drs-baby-content"
+      );
+
+      const categoryBar = makeElement(
+        "div",
+        "drs-baby-categories"
+      );
+
+      BABY_CATEGORIES.forEach(function (category) {
+
+        const button = makeElement(
+          "button",
+          "drs-baby-category-btn" +
+          (selectedBabyCategory === category.key ? " active" : ""),
+          category.icon + " " + category.title
+        );
+
+        button.type = "button";
+
+        button.addEventListener("click", function () {
+
+          selectedBabyCategory = category.key;
+
+          renderBabyCare();
+        });
+
+        categoryBar.appendChild(button);
+      });
+
+      const babyProducts = catalogueMedicines.filter(function (product) {
+        return isBabyCare(product);
+      });
+
+      const filteredProducts = babyProducts.filter(function (product) {
+
+        if (selectedBabyCategory === "ALL") return true;
+
+        return getBabyCategory(product) === selectedBabyCategory;
+      });
+
+      const babyGrid = makeElement(
+        "div",
+        "drs-baby-grid"
+      );
+
+      if (!filteredProducts.length) {
+
+        babyGrid.appendChild(
+          makeElement(
+            "div",
+            "drs-baby-empty",
+            babyProducts.length
+              ? "No products found in this category."
+              : "Baby Care products are not yet added to DRS database. Please add products through Admin Panel."
+          )
+        );
+
+      } else {
+
+        filteredProducts.forEach(function (product) {
+
+          babyGrid.appendChild(
+            createBabyCard(product)
+          );
+        });
+      }
+
+      content.append(categoryBar, babyGrid);
+
+      section.appendChild(content);
+    }
+
+    // Baby Care always appears after medicine sections.
+    grid.appendChild(section);
+  }
+
+  /* ---------------------------------------------------------
+     MEDICINE SEARCH
   --------------------------------------------------------- */
 
   function getFilteredMedicines() {
@@ -493,6 +806,8 @@
     const search = clean(searchInput?.value).toLowerCase();
 
     return catalogueMedicines.filter(function (medicine) {
+
+      if (isBabyCare(medicine)) return false;
 
       const searchableText = [
         medicine.name,
@@ -510,7 +825,7 @@
   }
 
   /* ---------------------------------------------------------
-     RENDER SCHEDULE-WISE MEDICINES
+     RENDER MEDICINES
   --------------------------------------------------------- */
 
   function renderMedicines() {
@@ -518,10 +833,7 @@
     const grid = document.getElementById("medicineGrid");
     const notice = document.getElementById("catalogueNotice");
 
-    if (!grid) {
-      console.error("DRS: medicineGrid element not found.");
-      return;
-    }
+    if (!grid) return;
 
     addCatalogueStyles();
 
@@ -533,35 +845,27 @@
 
     SCHEDULES.forEach(function (scheduleInfo) {
 
-      const groupMedicines = filtered.filter(function (medicine) {
+      const group = filtered.filter(function (medicine) {
         return getSchedule(medicine) === scheduleInfo.key;
       });
 
-      if (!groupMedicines.length) return;
+      if (!group.length) return;
 
-      totalVisible += groupMedicines.length;
+      totalVisible += group.length;
 
       const section = makeElement(
         "section",
         "drs-schedule-section"
       );
 
-      section.id = "drsSchedule" + scheduleInfo.key;
-
       const heading = makeElement(
         "div",
         "drs-schedule-heading"
       );
 
-      heading.appendChild(
-        makeElement("h2", "", scheduleInfo.title)
-      );
-
-      heading.appendChild(
-        makeElement("p", "", scheduleInfo.subtitle)
-      );
-
-      heading.appendChild(
+      heading.append(
+        makeElement("h2", "", scheduleInfo.title),
+        makeElement("p", "", scheduleInfo.subtitle),
         makeElement("p", "", scheduleInfo.description)
       );
 
@@ -570,7 +874,7 @@
         "drs-schedule-grid"
       );
 
-      groupMedicines.forEach(function (medicine) {
+      group.forEach(function (medicine) {
         medicineGrid.appendChild(
           createMedicineCard(medicine)
         );
@@ -593,15 +897,16 @@
     }
 
     if (notice) {
-
       notice.textContent =
-        totalVisible +
-        " medicines found in DRS database.";
+        totalVisible + " medicines found in DRS database.";
     }
+
+    // Baby Care comes immediately below Medicines.
+    renderBabyCare();
   }
 
   /* ---------------------------------------------------------
-     LOAD MEDICINES FROM D1 DATABASE API
+     LOAD FROM DATABASE API
   --------------------------------------------------------- */
 
   async function loadMedicines() {
@@ -610,7 +915,7 @@
     const grid = document.getElementById("medicineGrid");
 
     if (notice) {
-      notice.textContent = "Loading DRS medicines...";
+      notice.textContent = "Loading DRS catalogue...";
     }
 
     if (grid) {
@@ -618,7 +923,7 @@
         makeElement(
           "div",
           "drs-no-medicines",
-          "Loading medicines..."
+          "Loading DRS catalogue..."
         )
       );
     }
@@ -651,11 +956,10 @@
         list = data.data;
       }
 
-      catalogueMedicines = list.filter(function (medicine) {
-        return medicine && medicine.id;
+      catalogueMedicines = list.filter(function (product) {
+        return product && product.id;
       });
 
-      // Keep compatibility with index.html global medicines variable.
       if (typeof medicines !== "undefined") {
         medicines = catalogueMedicines;
       } else {
@@ -671,7 +975,7 @@
       console.error("DRS Catalogue Error:", error);
 
       if (notice) {
-        notice.textContent = "Unable to load medicines.";
+        notice.textContent = "Unable to load DRS catalogue.";
       }
 
       if (grid) {
@@ -680,7 +984,7 @@
           makeElement(
             "div",
             "drs-no-medicines",
-            "Medicine database connection failed. Please try again."
+            "Database connection failed. Please try again."
           )
         );
       }
@@ -688,7 +992,7 @@
   }
 
   /* ---------------------------------------------------------
-     CONNECT SEARCH AND PAGE
+     INITIALIZE
   --------------------------------------------------------- */
 
   function initializeCatalogue() {
@@ -704,14 +1008,12 @@
         if (catalogueReady) {
           renderMedicines();
         }
-
       });
     }
 
     loadMedicines();
   }
 
-  // Expose functions for compatibility with index.html.
   window.loadMedicines = loadMedicines;
   window.renderMedicines = renderMedicines;
   window.isMedicineNotExpired = isMedicineNotExpired;
