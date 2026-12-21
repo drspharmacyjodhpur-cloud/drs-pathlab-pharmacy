@@ -111,47 +111,47 @@ footer a{color:#a7ead8}
 .checkout{width:100%;background:var(--navy);color:white;padding:15px;border-radius:11px;margin-top:17px;font-size:12px;font-weight:bold}
 .small{font-size:10px;color:var(--muted);line-height:1.7}
 @media(max-width:1000px){
- .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hero h1{font-size:43px}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero h1{font-size:43px}
 }
 @media(max-width:700px){
- header{height:70px;padding:0 15px}
- .nav{gap:9px}
- .nav a:not(.contact-btn){display:none}
- .nav .contact-btn{padding:11px 13px;font-size:11px}
- .hero-wrap{padding:0 12px;margin-top:13px}
- .hero{min-height:365px;padding:35px 25px;border-radius:22px}
- .hero h1{font-size:38px}
- .hero:before{right:-120px}
- .hero:after{right:2%;font-size:150px}
- .benefits{grid-template-columns:1fr;gap:9px}
- .wrap{margin:48px auto;padding:0 15px}
- .section-title{font-size:29px}
- .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .category{padding:18px 9px}
- .shop-heading{align-items:stretch}
- .shop-heading>div,.search{width:100%}
- .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
- .product{padding:10px;border-radius:16px}
- .product-art{height:112px}
- .product h3{font-size:12px}
- .product-price{font-size:18px}
- .promo{padding:24px;align-items:flex-start;flex-direction:column}
- .rx-card{grid-template-columns:1fr;padding:22px;gap:20px}
- .contact-panel{align-items:flex-start;flex-direction:column;padding:24px}
+header{height:70px;padding:0 15px}
+.nav{gap:9px}
+.nav a:not(.contact-btn){display:none}
+.nav .contact-btn{padding:11px 13px;font-size:11px}
+.hero-wrap{padding:0 12px;margin-top:13px}
+.hero{min-height:365px;padding:35px 25px;border-radius:22px}
+.hero h1{font-size:38px}
+.hero:before{right:-120px}
+.hero:after{right:2%;font-size:150px}
+.benefits{grid-template-columns:1fr;gap:9px}
+.wrap{margin:48px auto;padding:0 15px}
+.section-title{font-size:29px}
+.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.category{padding:18px 9px}
+.shop-heading{align-items:stretch}
+.shop-heading>div,.search{width:100%}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.product{padding:10px;border-radius:16px}
+.product-art{height:112px}
+.product h3{font-size:12px}
+.product-price{font-size:18px}
+.promo{padding:24px;align-items:flex-start;flex-direction:column}
+.rx-card{grid-template-columns:1fr;padding:22px;gap:20px}
+.contact-panel{align-items:flex-start;flex-direction:column;padding:24px}
 }
 @media(max-width:360px){
- .brand strong{font-size:16px}
- .brand small{font-size:8px}
- .product-art{height:94px}
- .product h3{font-size:11px}
- .add-btn{font-size:10px}
+.brand strong{font-size:16px}
+.brand small{font-size:8px}
+.product-art{height:94px}
+.product h3{font-size:11px}
+.add-btn{font-size:10px}
 }
 </style>
 </head>
 <body>
 
-<div class="topline">DRS PHARMACY &nbsp; · &nbsp; YOUR HEALTH, OUR PRIORITY &nbsp; · &nbsp; 9660073709</div>
+<div class="topline">DRS PHARMACY · YOUR HEALTH, OUR PRIORITY · 9660073709</div>
 
 <header>
 <a class="brand" href="/">
@@ -174,10 +174,10 @@ footer a{color:#a7ead8}
 <h1>Care that feels<br>closer to you.</h1>
 <p>Your trusted pharmacy experience, thoughtfully designed around your healthcare needs. Explore available medicines and connect with our team.</p>
 <div class="hero-actions">
-<a class="btn-light" href="#shop">Explore Store &nbsp; →</a>
+<a class="btn-light" href="#shop">Explore Store →</a>
 <a class="btn-glass" href="https://wa.me/919660073709">WhatsApp Us</a>
 </div>
-<div class="hero-foot">PERSONAL ASSISTANCE &nbsp; · &nbsp; JODHPUR &nbsp; · &nbsp; DRS PHARMACY</div>
+<div class="hero-foot">PERSONAL ASSISTANCE · JODHPUR · DRS PHARMACY</div>
 </div>
 </section>
 </div>
@@ -208,7 +208,7 @@ footer a{color:#a7ead8}
 <div class="section-label">DRS ONLINE STORE</div>
 <h2>Thoughtfully selected essentials.</h2>
 </div>
-<input class="search" id="search" placeholder="⌕  Search medicines..." oninput="renderMedicines()">
+<input class="search" id="search" placeholder="⌕ Search medicines..." oninput="renderMedicines()">
 </div>
 <div class="notice" id="catalogueNotice">Connecting to DRS Pharmacy stock...</div>
 <div class="product-grid" id="medicineGrid">
@@ -274,7 +274,7 @@ Phone: <a href="tel:9660073709">9660073709</a><br>
 Medicine availability and supply are subject to confirmation and applicable prescription requirements.
 </footer>
 
-<button class="cart-fab" onclick="openCart()">🛒 &nbsp; MY CART <span id="cartCount">0</span></button>
+<button class="cart-fab" onclick="openCart()">🛒 MY CART <span id="cartCount">0</span></button>
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
 
 <aside class="drawer" id="drawer">
@@ -297,188 +297,143 @@ Medicine availability and supply are subject to confirmation and applicable pres
 </form>
 </aside>
 
+<!-- Medicine catalogue logic is loaded separately -->
+<script src="/pharmacy/medicine.js"></script>
+
 <script>
 let medicines=[];
 let cart={};
 
-async function loadMedicines(){
- try{
-  const r=await fetch("/api/public/medicines");
-  if(!r.ok)throw new Error("API unavailable");
-  const d=await r.json();
-  medicines=Array.isArray(d)?d:(d.medicines||[]);
-  document.getElementById("catalogueNotice").textContent=
-   medicines.length?"Live availability from DRS Pharmacy stock.":"No medicines are currently listed.";
-  renderMedicines();
- }catch(e){
-  document.getElementById("catalogueNotice").textContent=
-   "Live stock connection is temporarily unavailable. Contact DRS Pharmacy for assistance.";
- }
-}
-
-function renderMedicines(){
- const q=document.getElementById("search").value.toLowerCase().trim();
- const list=medicines.filter(m=>
-  (m.name||"").toLowerCase().includes(q)&&
-  Number(m.quantity)>0&&
-  (!m.expiry||new Date(m.expiry+"T23:59:59")>=new Date())
- );
- const grid=document.getElementById("medicineGrid");
- grid.innerHTML="";
- if(!list.length){
-  grid.innerHTML='<div class="empty">No matching medicines found. Please contact our pharmacy team for assistance.</div>';
-  return;
- }
- list.forEach(m=>{
-  const card=document.createElement("article");
-  card.className="product";
-  const art=document.createElement("div");
-  art.className="product-art";
-  art.innerHTML='<span class="product-tag">DRS AVAILABLE</span><span>💊</span>';
-  const name=document.createElement("h3");
-  name.textContent=m.name||"Medicine";
-  const sub=document.createElement("div");
-  sub.className="generic";
-  sub.textContent=m.generic_name||"DRS Pharmacy";
-  const price=document.createElement("div");
-  price.className="product-price";
-  price.textContent="₹"+Number(m.selling_price||0).toFixed(2);
-  const stock=document.createElement("div");
-  stock.className="stock-label";
-  stock.textContent="● Available";
-  const add=document.createElement("button");
-  add.className="add-btn";
-  add.textContent="ADD TO BAG +";
-  add.onclick=()=>addToCart(m.id);
-  card.append(art,name,sub,price,stock,add);
-  grid.append(card);
- });
-}
-
 function addToCart(id){
- const m=medicines.find(x=>String(x.id)===String(id));
- if(!m)return;
- cart[id]=(cart[id]||0)+1;
- if(cart[id]>Number(m.quantity)){
-  cart[id]=Number(m.quantity);
-  alert("Available stock limit reached.");
- }
- renderCart();
- openCart();
+const m=medicines.find(x=>String(x.id)===String(id));
+if(!m)return;
+cart[id]=(cart[id]||0)+1;
+if(cart[id]>Number(m.quantity)){
+cart[id]=Number(m.quantity);
+alert("Available stock limit reached.");
+}
+renderCart();
+openCart();
 }
 
 function changeQty(id,delta){
- const m=medicines.find(x=>String(x.id)===String(id));
- if(!m)return;
- cart[id]=(cart[id]||0)+delta;
- if(cart[id]<=0)delete cart[id];
- else if(cart[id]>Number(m.quantity)){
-  cart[id]=Number(m.quantity);
-  alert("Available stock limit reached.");
- }
- renderCart();
+const m=medicines.find(x=>String(x.id)===String(id));
+if(!m)return;
+cart[id]=(cart[id]||0)+delta;
+if(cart[id]<=0)delete cart[id];
+else if(cart[id]>Number(m.quantity)){
+cart[id]=Number(m.quantity);
+alert("Available stock limit reached.");
+}
+renderCart();
 }
 
 function renderCart(){
- const box=document.getElementById("cartItems");
- box.innerHTML="";
- let total=0,count=0;
- Object.keys(cart).forEach(id=>{
-  const m=medicines.find(x=>String(x.id)===String(id));
-  if(!m)return;
-  const qty=cart[id],price=Number(m.selling_price||0);
-  total+=qty*price;count+=qty;
-  const row=document.createElement("div");
-  row.className="cart-row";
-  const info=document.createElement("div");
-  info.textContent=m.name+" · ₹"+price.toFixed(2);
-  const controls=document.createElement("div");
-  controls.className="qty";
-  const minus=document.createElement("button");
-  minus.textContent="−";minus.onclick=()=>changeQty(id,-1);
-  const n=document.createElement("strong");n.textContent=qty;
-  const plus=document.createElement("button");
-  plus.textContent="+";plus.onclick=()=>changeQty(id,1);
-  controls.append(minus,n,plus);
-  row.append(info,controls);
-  box.append(row);
- });
- if(!count)box.innerHTML='<p class="small">Your cart is empty. Explore medicines to get started.</p>';
- document.getElementById("cartCount").textContent=count;
- document.getElementById("cartTotal").textContent=total.toFixed(2);
+const box=document.getElementById("cartItems");
+box.innerHTML="";
+let total=0,count=0;
+Object.keys(cart).forEach(id=>{
+const m=medicines.find(x=>String(x.id)===String(id));
+if(!m)return;
+const qty=cart[id],price=Number(m.selling_price||0);
+total+=qty*price;
+count+=qty;
+const row=document.createElement("div");
+row.className="cart-row";
+const info=document.createElement("div");
+info.textContent=m.name+" · ₹"+price.toFixed(2);
+const controls=document.createElement("div");
+controls.className="qty";
+const minus=document.createElement("button");
+minus.textContent="−";
+minus.onclick=()=>changeQty(id,-1);
+const n=document.createElement("strong");
+n.textContent=qty;
+const plus=document.createElement("button");
+plus.textContent="+";
+plus.onclick=()=>changeQty(id,1);
+controls.append(minus,n,plus);
+row.append(info,controls);
+box.append(row);
+});
+if(!count)box.innerHTML='<p class="small">Your cart is empty. Explore medicines to get started.</p>';
+document.getElementById("cartCount").textContent=count;
+document.getElementById("cartTotal").textContent=total.toFixed(2);
 }
 
 function openCart(){
- document.getElementById("drawer").classList.add("open");
- document.getElementById("overlay").classList.add("open");
+document.getElementById("drawer").classList.add("open");
+document.getElementById("overlay").classList.add("open");
 }
 function closeCart(){
- document.getElementById("drawer").classList.remove("open");
- document.getElementById("overlay").classList.remove("open");
+document.getElementById("drawer").classList.remove("open");
+document.getElementById("overlay").classList.remove("open");
 }
 
 document.getElementById("orderForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!Object.keys(cart).length){alert("Please add medicines first.");return;}
- const name=document.getElementById("customerName").value.trim();
- const phone=document.getElementById("customerPhone").value.trim();
- if(!/^[0-9]{10}$/.test(phone)){alert("Enter a valid 10-digit mobile number.");return;}
- const payload={
-  customer_name:name,
-  phone,
-  address:document.getElementById("customerAddress").value.trim(),
-  items:Object.keys(cart).map(id=>({medicine_id:id,quantity:cart[id]}))
- };
- try{
-  const r=await fetch("/api/public/orders",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(payload)
-  });
-  const d=await r.json();
-  if(!r.ok)throw new Error(d.error||"Order API unavailable");
-  alert("Order request submitted. DRS Pharmacy will contact you.");
-  cart={};renderCart();e.target.reset();closeCart();
- }catch(err){
-  const lines=Object.keys(cart).map(id=>{
-   const m=medicines.find(x=>String(x.id)===String(id));
-   return m?m.name+" x "+cart[id]:"";
-  }).join("\n");
-  const msg="Hello DRS Pharmacy, I want to request these medicines:\n"+
-   lines+"\nName: "+name+"\nMobile: "+phone+
-   "\nAddress: "+payload.address;
-  alert("Online order service is not active yet. WhatsApp will open instead.");
-  window.open("https://wa.me/919660073709?text="+encodeURIComponent(msg),"_blank");
- }
+e.preventDefault();
+if(!Object.keys(cart).length){alert("Please add medicines first.");return;}
+const name=document.getElementById("customerName").value.trim();
+const phone=document.getElementById("customerPhone").value.trim();
+if(!/^[0-9]{10}$/.test(phone)){alert("Enter a valid 10-digit mobile number.");return;}
+const payload={
+customer_name:name,
+phone,
+address:document.getElementById("customerAddress").value.trim(),
+items:Object.keys(cart).map(id=>({medicine_id:id,quantity:cart[id]}))
+};
+try{
+const r=await fetch("/api/public/orders",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(payload)
+});
+const d=await r.json();
+if(!r.ok)throw new Error(d.error||"Order API unavailable");
+alert("Order request submitted. DRS Pharmacy will contact you.");
+cart={};renderCart();e.target.reset();closeCart();
+}catch(err){
+const lines=Object.keys(cart).map(id=>{
+const m=medicines.find(x=>String(x.id)===String(id));
+return m?m.name+" x "+cart[id]:"";
+}).join("\n");
+const msg="Hello DRS Pharmacy, I want to request these medicines:\n"+
+lines+"\nName: "+name+"\nMobile: "+phone+
+"\nAddress: "+payload.address;
+alert("Online order service is not active yet. WhatsApp will open instead.");
+window.open("https://wa.me/919660073709?text="+encodeURIComponent(msg),"_blank");
+}
 });
 
 const fileInput=document.getElementById("prescriptionFile");
 fileInput.addEventListener("change",()=>{
- const f=fileInput.files[0];
- if(!f){document.getElementById("fileName").textContent="No file selected";return;}
- if(!["image/jpeg","image/png","application/pdf"].includes(f.type)||f.size>5*1024*1024){
-  alert("Select JPG, PNG or PDF up to 5 MB.");
-  fileInput.value="";
-  document.getElementById("fileName").textContent="No file selected";
-  return;
- }
- document.getElementById("fileName").textContent="Selected: "+f.name+" · Attach manually in WhatsApp";
+const f=fileInput.files[0];
+if(!f){
+document.getElementById("fileName").textContent="No file selected";
+return;
+}
+if(!["image/jpeg","image/png","application/pdf"].includes(f.type)||f.size>5*1024*1024){
+alert("Select JPG, PNG or PDF up to 5 MB.");
+fileInput.value="";
+document.getElementById("fileName").textContent="No file selected";
+return;
+}
+document.getElementById("fileName").textContent="Selected: "+f.name+" · Attach manually in WhatsApp";
 });
 
 function sendPrescription(){
- const patient=document.getElementById("patientName").value.trim();
- const mobile=document.getElementById("patientMobile").value.trim();
- if(!patient||!/^[0-9]{10}$/.test(mobile)||!fileInput.files[0]){
-  alert("Enter patient name, valid mobile number and select a file.");
-  return;
- }
- const msg="Hello DRS Pharmacy,\nPatient: "+patient+
-  "\nMobile: "+mobile+
-  "\nI will attach my prescription file in this chat.";
- window.location.href="https://wa.me/919660073709?text="+encodeURIComponent(msg);
+const patient=document.getElementById("patientName").value.trim();
+const mobile=document.getElementById("patientMobile").value.trim();
+if(!patient||!/^[0-9]{10}$/.test(mobile)||!fileInput.files[0]){
+alert("Enter patient name, valid mobile number and select a file.");
+return;
+}
+const msg="Hello DRS Pharmacy,\nPatient: "+patient+
+"\nMobile: "+mobile+
+"\nI will attach my prescription file in this chat.";
+window.location.href="https://wa.me/919660073709?text="+encodeURIComponent(msg);
 }
 
-loadMedicines();
 renderCart();
 </script>
 </body>
