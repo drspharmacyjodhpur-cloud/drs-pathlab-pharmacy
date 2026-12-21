@@ -91,14 +91,16 @@ async function handle(req,env) {
     const search=clean(url.searchParams.get("q"));
     const q="%"+search+"%";
 
-    const r=await env.DB.prepare(`
+    // MEDICINES FROM MEDICINES TABLE
+    const medicineResult=await env.DB.prepare(`
       SELECT
         id,name,generic_name,manufacturer,batch_no,expiry,
         quantity,selling_price,pack,mrp,
         category,subcategory,drug_schedule,
         requires_prescription,
         CASE WHEN quantity>0 THEN 'In Stock'
-             ELSE 'Out of Stock' END AS stock_status
+             ELSE 'Out of Stock' END AS stock_status,
+        'MEDICINE' AS product_type
       FROM medicines
       WHERE (
         ?=''
@@ -111,11 +113,67 @@ async function handle(req,env) {
       LIMIT 1000
     `).bind(search,q,q,q,q).all();
 
+    // BABY CARE PRODUCTS FROM BABYCARE_CATALOG TABLE
+    const babyResult=await env.DB.prepare(`
+      SELECT
+        id,
+        product_name,
+        brand,
+        category,
+        pack_size,
+        mrp,
+        selling_price,
+        stock_quantity,
+        source_url,
+        is_active
+      FROM babycare_catalog
+      WHERE is_active=1
+        AND (
+          ?=''
+          OR product_name LIKE ?
+          OR brand LIKE ?
+          OR category LIKE ?
+        )
+      ORDER BY category ASC,product_name ASC
+      LIMIT 1000
+    `).bind(search,q,q,q).all();
+
+    // CONVERT BABY CARE ROWS TO WEBSITE PRODUCT FORMAT
+    const babyCare=babyResult.results.map(x=>({
+      id:x.id,
+      name:x.product_name,
+      product_name:x.product_name,
+      generic_name:"",
+      manufacturer:x.brand,
+      brand:x.brand,
+      batch_no:"",
+      expiry:"",
+      quantity:num(x.stock_quantity),
+      stock_quantity:num(x.stock_quantity),
+      selling_price:x.selling_price===null?0:num(x.selling_price),
+      mrp:x.mrp===null?null:num(x.mrp),
+      pack:x.pack_size||"",
+      pack_size:x.pack_size||"",
+      category:"BABY_CARE",
+      subcategory:String(x.category||"OTHER").toUpperCase(),
+      drug_schedule:"",
+      requires_prescription:0,
+      source_url:x.source_url||"",
+      product_type:"BABY_CARE",
+      stock_status:num(x.stock_quantity)>0?"In Stock":"Out of Stock"
+    }));
+
+    const medicines=medicineResult.results;
+    const allItems=[...medicines,...babyCare];
+
     return json({
       ok:true,
-      total:r.results.length,
-      medicines:r.results,
-      items:r.results
+      total:allItems.length,
+      medicine_total:medicines.length,
+      babycare_total:babyCare.length,
+      medicines:allItems,
+      items:allItems,
+      babyCare:babyCare
     });
   }
 
@@ -332,7 +390,7 @@ async function handle(req,env) {
     return json({ok:true,total:r.results.length,items:r.results});
   }
 
-  // CREATE MEDICINE OR BABY CARE PRODUCT
+  // CREATE MEDICINE OR BABY CARE PRODUCT IN MEDICINES TABLE
   if(p==="/api/medicines"&&method==="POST") {
     const b=await body(req);
 
@@ -418,7 +476,7 @@ async function handle(req,env) {
     sets.push("updated_at=?");
     vals.push(now(),mid);
 
-    const result=await env.DB.prepare(
+    await env.DB.prepare(
       `UPDATE medicines SET ${sets.join(",")} WHERE id=?`
     ).bind(...vals).run();
 
@@ -453,7 +511,6 @@ async function handle(req,env) {
   }
 
   // PURCHASE ENTRY
-  // Supports existing medicine_id OR new batch details.
   if(p==="/api/purchases"&&method==="POST") {
     const b=await body(req);
 
@@ -526,11 +583,10 @@ async function handle(req,env) {
         return json({error:"Invalid quantity, price or GST"},400);
 
       const medicineId=medicine?.id||id();
-      const key=medicineId;
 
-      if(seen.has(key))
+      if(seen.has(medicineId))
         return json({error:"Duplicate medicine in purchase. Combine quantities."},400);
-      seen.add(key);
+      seen.add(medicineId);
 
       const taxable=Number((quantity*purchasePrice).toFixed(2));
       grossTotal+=taxable;
@@ -544,7 +600,11 @@ async function handle(req,env) {
         expiry:String(x.expiry||medicine?.expiry||""),
         hsn:clean(x.hsn||medicine?.hsn),
         quantity,freeQuantity,purchasePrice,
-        sellingPrice,gstRate,reorderLevel,pack,taxable
+        sellingPrice,gstRate,reorderLevel,pack,taxable,
+        category:clean(x.category||medicine?.category||"MEDICINE"),
+        subcategory:clean(x.subcategory||medicine?.subcategory||""),
+        drug_schedule:clean(x.drug_schedule||medicine?.drug_schedule||""),
+        requires_prescription:num(x.requires_prescription||medicine?.requires_prescription)
       });
     }
 
@@ -599,10 +659,10 @@ async function handle(req,env) {
           x.expiry,x.hsn,x.gstRate,x.purchasePrice,x.sellingPrice,
           x.quantity+x.freeQuantity,x.reorderLevel,"",
           createdAt,createdAt,x.pack,num(x.mrp),
-          clean(x.category||"MEDICINE").toUpperCase(),
-          clean(x.subcategory).toUpperCase(),
-          clean(x.drug_schedule).toUpperCase(),
-          num(x.requires_prescription)
+          x.category.toUpperCase(),
+          x.subcategory.toUpperCase(),
+          x.drug_schedule.toUpperCase(),
+          x.requires_prescription
         ));
       } else {
         statements.push(env.DB.prepare(`
