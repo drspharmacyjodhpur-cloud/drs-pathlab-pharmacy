@@ -113,31 +113,31 @@ async function handle(req,env) {
       LIMIT 1000
     `).bind(search,q,q,q,q).all();
 
-    // BABY CARE PRODUCTS FROM BABYCARE_CATALOG TABLE
-    const babyResult=await env.DB.prepare(`
-      SELECT
-        id,
-        product_name,
-        brand,
-        category,
-        pack_size,
-        mrp,
-        selling_price,
-        stock_quantity,
-        source_url,
-        image_url,
-        is_active
-      FROM babycare_catalog
-      WHERE is_active=1
-        AND (
-          ?=''
-          OR product_name LIKE ?
-          OR brand LIKE ?
-          OR category LIKE ?
-        )
-      ORDER BY category ASC,product_name ASC
-      LIMIT 1000
-    `).bind(search,q,q,q).all();
+    // BABY CARE PRODUCTS FROM MEDICINES TABLE
+const babyResult = await env.DB.prepare(`
+  SELECT
+    id,
+    name AS product_name,
+    manufacturer AS brand,
+    subcategory AS category,
+    pack AS pack_size,
+    mrp,
+    selling_price,
+    quantity AS stock_quantity,
+    '' AS source_url,
+    image_url,
+    1 AS is_active
+  FROM medicines
+  WHERE UPPER(COALESCE(category,'')) = 'BABY_CARE'
+    AND (
+      ? = ''
+      OR name LIKE ?
+      OR manufacturer LIKE ?
+      OR subcategory LIKE ?
+    )
+  ORDER BY subcategory ASC, name ASC
+  LIMIT 1000
+`).bind(search,q,q,q).all();
 
     // CONVERT BABY CARE ROWS TO WEBSITE PRODUCT FORMAT
     const babyCare=babyResult.results.map(x=>({
