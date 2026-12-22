@@ -9,110 +9,232 @@
 
 <style>
 :root{
---navy:#082f3d;--deep:#052431;--teal:#079b83;
---mint:#dff5ed;--gold:#c7a66a;--paper:#f6f8f5;
---ink:#163b47;--muted:#7c9095;--line:#e4ece8;
+--navy:#082f3d;
+--deep:#052431;
+--teal:#079b83;
+--mint:#e9f6f0;
+--paper:#f6f8f5;
+--ink:#163b47;
+--muted:#81949a;
+--line:#e3ece7;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
 a{text-decoration:none;color:inherit}
 button{font:inherit;cursor:pointer;border:0}
-.topline{background:var(--deep);color:#d7eee8;text-align:center;padding:9px;font-size:11px;letter-spacing:1px}
-header{height:76px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:15;border-bottom:1px solid var(--line)}
+
+.topline{
+background:var(--deep);color:#d7eee8;
+text-align:center;padding:10px;font-size:11px;letter-spacing:1px
+}
+header{
+height:76px;background:white;display:flex;
+align-items:center;justify-content:space-between;
+padding:0 5%;position:sticky;top:0;z-index:15;
+border-bottom:1px solid var(--line)
+}
 .brand{display:flex;align-items:center;gap:11px}
-.logo{height:47px;width:47px;border-radius:15px;background:linear-gradient(140deg,#16b99a,#08768b);display:grid;place-items:center;color:white;font-size:27px}
-.brand strong{font-size:19px;color:var(--navy)}
-.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--teal);margin-top:4px}
-.nav{display:flex;align-items:center;gap:23px;font-size:12px;font-weight:bold}
+.logo{
+height:52px;width:52px;border-radius:16px;
+background:linear-gradient(140deg,#16b99a,#08768b);
+display:grid;place-items:center;color:white;font-size:29px
+}
+.brand strong{font-size:20px;color:var(--navy)}
+.brand small{
+display:block;font-size:10px;letter-spacing:3px;
+color:var(--teal);margin-top:5px
+}
+.nav{display:flex;align-items:center;gap:22px;font-size:12px;font-weight:bold}
 .nav a:hover{color:var(--teal)}
-.nav .contact-btn{background:var(--navy);color:white;border-radius:30px;padding:13px 19px}
+.contact-btn{
+background:var(--navy);color:white;border-radius:30px;
+padding:13px 20px
+}
 
 .hero-wrap{max-width:1400px;margin:25px auto;padding:0 22px}
-.hero{min-height:420px;border-radius:28px;background:linear-gradient(110deg,#062b39,#0a5557 70%,#087c70);position:relative;overflow:hidden;display:flex;align-items:center;padding:55px 7%;color:white}
-.hero:before{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff20;border-radius:50%;right:8%;top:25px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
-.hero:after{content:"✚";position:absolute;right:16%;top:50%;transform:translateY(-50%);font-size:210px;color:#ffffff15}
+.hero{
+min-height:390px;border-radius:28px;
+background:linear-gradient(110deg,#062b39,#0a5557 70%,#087c70);
+position:relative;overflow:hidden;display:flex;
+align-items:center;padding:50px 7%;color:white
+}
+.hero:before{
+content:"";position:absolute;width:390px;height:390px;
+border:1px solid #ffffff25;border-radius:50%;
+right:8%;top:20px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06
+}
+.hero:after{
+content:"✚";position:absolute;right:16%;top:50%;
+transform:translateY(-50%);font-size:210px;color:#ffffff15
+}
 .hero-copy{max-width:590px;position:relative;z-index:2}
 .eyebrow{color:#a7ead8;font-size:11px;font-weight:bold;letter-spacing:3px}
 .hero h1{font-family:Georgia,serif;font-size:53px;line-height:1.08;font-weight:normal;margin:18px 0}
 .hero p{font-size:15px;color:#d3e9e3;line-height:1.9;max-width:490px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
 .btn-light,.btn-glass{padding:15px 22px;border-radius:30px;font-size:12px;font-weight:bold}
 .btn-light{background:white;color:var(--navy)}
 .btn-glass{border:1px solid #ffffff70;color:white;background:#ffffff10}
-.hero-foot{margin-top:24px;color:#b8ded4;font-size:11px;letter-spacing:.7px}
+.hero-foot{margin-top:23px;color:#b8ded4;font-size:11px;letter-spacing:.7px}
 
-.benefits{max-width:1160px;margin:22px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:13px;padding:0 18px}
-.benefit{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;align-items:center;gap:13px}
-.b-icon{width:43px;height:43px;border-radius:14px;background:#e9f6f1;display:grid;place-items:center;font-size:21px}
+.benefits{
+max-width:1160px;margin:22px auto;
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:13px;padding:0 18px
+}
+.benefit{
+background:white;border:1px solid var(--line);
+border-radius:16px;padding:17px;display:flex;
+align-items:center;gap:13px
+}
+.b-icon{
+width:43px;height:43px;border-radius:14px;
+background:var(--mint);display:grid;place-items:center;font-size:21px
+}
 .benefit strong{font-size:12px;display:block}
 .benefit small{font-size:10px;color:var(--muted);display:block;margin-top:5px}
 
-.wrap{max-width:1160px;margin:58px auto;padding:0 20px}
+.wrap{max-width:1160px;margin:55px auto;padding:0 20px}
 .section-label{font-size:10px;color:var(--teal);letter-spacing:3px;font-weight:bold}
 .section-title{font-family:Georgia,serif;font-weight:normal;font-size:34px;color:var(--navy);margin:10px 0}
 .section-sub{font-size:13px;line-height:1.8;color:var(--muted)}
 .intro{text-align:center;margin-bottom:28px}
+
 .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.category{background:white;border:1px solid var(--line);border-radius:19px;padding:22px 14px;text-align:center;transition:.25s}
-.category:hover{transform:translateY(-4px);box-shadow:0 14px 30px #092f4010}
-.category-icon{height:56px;width:56px;border-radius:17px;background:#eaf7f2;display:grid;place-items:center;font-size:25px;margin:0 auto 13px}
+.category{
+background:white;border:1px solid var(--line);
+border-radius:19px;padding:22px 14px;text-align:center
+}
+.category-icon{
+height:56px;width:56px;border-radius:17px;
+background:var(--mint);display:grid;place-items:center;
+font-size:25px;margin:0 auto 13px
+}
 .category strong{font-size:13px;color:var(--navy)}
 .category small{display:block;color:var(--muted);font-size:10px;margin-top:6px}
 
-.shop-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:19px}
-.shop-heading h2{font-family:Georgia,serif;font-weight:normal;font-size:33px;margin:8px 0;color:var(--navy)}
-.search{width:min(100%,340px);padding:14px 18px;border:1px solid #dce8e3;border-radius:30px;background:white;font-size:13px;outline:none}
+.shop-heading{
+display:flex;justify-content:space-between;
+align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:19px
+}
+.shop-heading h2{
+font-family:Georgia,serif;font-weight:normal;
+font-size:34px;margin:8px 0;color:var(--navy)
+}
+.search{
+width:min(100%,380px);padding:16px 19px;
+border:1px solid #dce8e3;border-radius:30px;
+background:white;font-size:14px;outline:none
+}
 .search:focus{border-color:var(--teal);box-shadow:0 0 0 3px #079b8315}
-.notice{padding:14px 17px;background:#eaf5ef;border:1px solid #dcece3;border-radius:12px;color:#53756a;font-size:11px;line-height:1.6;margin-bottom:22px}
-.medicine-count{font-size:12px;color:var(--muted);margin:12px 3px 20px}
+.notice{
+padding:15px 18px;background:#eaf5ef;
+border:1px solid #dcece3;border-radius:13px;
+color:#53756a;font-size:12px;line-height:1.7;margin-bottom:18px
+}
+.medicine-count{font-size:12px;color:var(--muted);margin:15px 3px 20px}
 
 .schedule-section{margin:15px 0}
 .schedule-toggle{
-width:100%;display:flex;align-items:center;justify-content:space-between;
-gap:12px;padding:19px;background:white;border:1px solid var(--line);
-border-radius:17px;text-align:left;color:var(--navy);transition:.2s;
+width:100%;display:flex;align-items:center;
+justify-content:space-between;gap:12px;
+padding:22px;background:white;
+border:1px solid var(--line);border-radius:20px;
+text-align:left;color:var(--navy);transition:.2s
 }
 .schedule-toggle:hover,.schedule-toggle.active{
-border-color:var(--teal);box-shadow:0 7px 20px #092f4010;
+border-color:var(--teal);box-shadow:0 7px 20px #092f4010
 }
-.schedule-toggle strong{font-family:Georgia,serif;font-size:20px;font-weight:normal}
-.schedule-toggle small{display:block;color:var(--muted);font-size:10px;margin-top:6px;line-height:1.6}
-.schedule-toggle .arrow{font-size:22px;color:var(--teal);transition:.2s}
+.schedule-toggle strong{
+font-family:Georgia,serif;font-size:22px;font-weight:normal
+}
+.schedule-toggle small{
+display:block;color:var(--muted);
+font-size:12px;margin-top:8px;line-height:1.6
+}
+.schedule-toggle .arrow{font-size:25px;color:var(--teal);transition:.2s}
 .schedule-toggle.active .arrow{transform:rotate(180deg)}
-.schedule-content{padding:15px 0 5px}
-.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.product{background:white;border:1px solid var(--line);border-radius:19px;padding:13px;transition:.25s;min-width:0}
-.product:hover{transform:translateY(-4px);box-shadow:0 13px 30px #092f4010}
-.product-art{height:125px;border-radius:14px;background:linear-gradient(145deg,#eaf7f2,#e8f0f4);display:grid;place-items:center;font-size:43px;position:relative}
-.product-tag{position:absolute;top:10px;left:10px;background:white;border-radius:20px;padding:6px 9px;font-size:9px;color:#16816e;font-weight:bold}
-.product h3{font-size:13px;line-height:1.4;margin:13px 2px 6px;color:var(--navy)}
-.generic{font-size:10px;color:var(--muted);margin:0 2px;min-height:14px}
-.product-price{font-size:19px;font-weight:bold;color:var(--teal);margin:12px 2px 7px}
-.stock-label{font-size:10px;color:#16816e;margin:0 2px 12px}
-.add-btn{width:100%;background:var(--navy);color:white;border-radius:11px;padding:12px 7px;font-size:11px;font-weight:bold}
+.schedule-content{padding:18px 0 5px}
+
+.product-grid{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px
+}
+.product{
+background:white;border:1px solid var(--line);
+border-radius:20px;padding:13px;transition:.2s;min-width:0
+}
+.product:hover{transform:translateY(-3px);box-shadow:0 13px 30px #092f4010}
+
+/* PRODUCT IMAGE */
+.product-art{
+height:145px;border-radius:16px;
+background:linear-gradient(145deg,#eaf7f2,#e8f0f4);
+display:grid;place-items:center;position:relative;overflow:hidden
+}
+.product-art img{
+width:100%;height:100%;object-fit:contain;padding:12px
+}
+.product-emoji{font-size:65px;line-height:1}
+.product-tag{
+position:absolute;top:10px;left:10px;
+background:white;border-radius:20px;padding:7px 10px;
+font-size:9px;color:#16816e;font-weight:bold;z-index:2
+}
+.product h3{font-size:14px;line-height:1.5;margin:14px 2px 6px;color:var(--navy)}
+.generic{font-size:11px;color:var(--muted);margin:0 2px;min-height:16px}
+.product-price{font-size:20px;font-weight:bold;color:var(--teal);margin:14px 2px 7px}
+.stock-label{font-size:11px;color:#16816e;margin:0 2px 13px}
+.add-btn{
+width:100%;background:var(--navy);color:white;
+border-radius:11px;padding:13px 7px;font-size:11px;font-weight:bold
+}
 .add-btn:hover{background:var(--teal)}
 .add-btn:disabled{opacity:.5;cursor:not-allowed}
-.empty{grid-column:1/-1;background:white;border:1px solid var(--line);border-radius:15px;padding:25px;color:var(--muted);font-size:13px;line-height:1.7}
+.empty{
+grid-column:1/-1;background:white;border:1px solid var(--line);
+border-radius:17px;padding:25px;color:var(--muted);
+font-size:13px;line-height:1.7
+}
 
-.baby-banner{background:linear-gradient(115deg,#fff1e9,#f9f3e8);border:1px solid #f0e4d8;border-radius:23px;padding:30px;margin-bottom:20px}
-.baby-banner h2{font-family:Georgia,serif;font-size:29px;font-weight:normal;color:var(--navy);margin:8px 0}
+/* BABY CARE */
+.baby-banner{
+background:linear-gradient(115deg,#fff1e9,#f9f3e8);
+border:1px solid #f0e4d8;border-radius:23px;padding:30px;margin-bottom:20px
+}
+.baby-banner h2{
+font-family:Georgia,serif;font-size:30px;
+font-weight:normal;color:var(--navy);margin:10px 0
+}
 .baby-banner p{font-size:12px;line-height:1.8;color:var(--muted)}
-.baby-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
-.baby-item{background:white;border:1px solid var(--line);border-radius:17px;padding:20px 10px;text-align:center}
-.baby-item .emoji{font-size:34px;margin-bottom:10px}
-.baby-item strong{display:block;font-size:12px;color:var(--navy)}
-.baby-item small{display:block;font-size:10px;color:var(--muted);margin:6px 0 12px}
-.baby-item button{background:#e8f5ef;color:var(--navy);border-radius:20px;padding:9px 12px;font-size:10px;font-weight:bold}
+.baby-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.baby-item{
+background:white;border:1px solid var(--line);
+border-radius:20px;padding:22px 10px;text-align:center
+}
 .baby-item.active{border-color:var(--teal);background:#f0faf6}
-.baby-products{margin-top:20px}
+.baby-item .emoji{font-size:43px;margin-bottom:12px}
+.baby-item strong{display:block;font-size:14px;color:var(--navy)}
+.baby-item small{display:block;font-size:11px;color:var(--muted);margin:8px 0 15px}
+.baby-item button{
+background:#e8f5ef;color:var(--navy);
+border-radius:25px;padding:11px 20px;font-size:11px;font-weight:bold
+}
+.baby-products{margin-top:25px}
 
-.promo{background:linear-gradient(115deg,#e2f4ed,#eff5f4);border:1px solid #deeee6;border-radius:23px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.promo{
+background:linear-gradient(115deg,#e2f4ed,#eff5f4);
+border:1px solid #deeee6;border-radius:23px;padding:34px;
+display:flex;align-items:center;justify-content:space-between;gap:20px
+}
 .promo h2{font-family:Georgia,serif;font-size:27px;font-weight:normal;color:var(--navy);margin:9px 0}
 .promo p{font-size:12px;color:var(--muted);line-height:1.8}
-.promo a{background:var(--navy);color:white;padding:14px 20px;border-radius:30px;font-size:11px;font-weight:bold;white-space:nowrap}
+.promo a{background:var(--navy);color:white;padding:14px 20px;border-radius:30px;font-size:11px;font-weight:bold}
 
-.rx-card{background:white;border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.rx-card{
+background:white;border:1px solid var(--line);border-radius:24px;
+padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center
+}
 .rx-card h2{font-family:Georgia,serif;font-size:32px;font-weight:normal;color:var(--navy);margin:10px 0}
 .rx-card p{font-size:12px;line-height:1.9;color:var(--muted)}
 .upload{background:#f0f8f4;border:2px dashed #9acdbb;border-radius:17px;padding:22px;text-align:center}
@@ -123,7 +245,10 @@ label{display:block;font-size:11px;font-weight:bold;margin:13px 0 6px}
 .whatsapp{width:100%;background:var(--teal);color:white;border-radius:11px;padding:14px;margin-top:14px;font-weight:bold;font-size:12px}
 .disclaimer{background:#fff7e9;color:#805d2c;padding:12px;border-radius:11px;font-size:10px;line-height:1.7;margin-top:13px}
 
-.contact-panel{background:var(--navy);color:white;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.contact-panel{
+background:var(--navy);color:white;border-radius:22px;
+padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px
+}
 .contact-panel h2{font-family:Georgia,serif;font-weight:normal;font-size:27px;margin:10px 0}
 .contact-panel p{font-size:12px;color:#c5dcd9;line-height:1.8}
 .contact-links a{display:inline-block;color:#a7ead8;font-weight:bold;font-size:12px;margin:8px}
@@ -131,11 +256,20 @@ footer{margin-top:60px;background:#052431;color:#c4d9d5;text-align:center;paddin
 footer strong{font-size:16px;color:white}
 footer a{color:#a7ead8}
 
-.cart-fab{position:fixed;right:18px;bottom:20px;z-index:25;background:linear-gradient(110deg,#079b83,#087c79);color:white;border-radius:35px;padding:14px 20px;box-shadow:0 8px 25px #082f4030;font-size:13px;font-weight:bold}
+.cart-fab{
+position:fixed;right:18px;bottom:20px;z-index:25;
+background:linear-gradient(110deg,#079b83,#087c79);
+color:white;border-radius:35px;padding:15px 20px;
+box-shadow:0 8px 25px #082f4030;font-size:13px;font-weight:bold
+}
 .cart-fab span{background:white;color:var(--teal);border-radius:50%;padding:4px 8px;margin-left:7px}
 .overlay{position:fixed;inset:0;background:#031c27a8;z-index:29;opacity:0;visibility:hidden;transition:.25s}
 .overlay.open{opacity:1;visibility:visible}
-.drawer{position:fixed;right:-450px;top:0;width:min(430px,94vw);height:100%;background:white;z-index:30;padding:23px;overflow:auto;transition:.3s;box-shadow:-12px 0 40px #0002}
+.drawer{
+position:fixed;right:-450px;top:0;width:min(430px,94vw);
+height:100%;background:white;z-index:30;padding:23px;
+overflow:auto;transition:.3s;box-shadow:-12px 0 40px #0002
+}
 .drawer.open{right:0}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
 .drawer h2{font-family:Georgia,serif;font-weight:normal;color:var(--navy)}
@@ -144,8 +278,6 @@ footer a{color:#a7ead8}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{padding:6px 10px;border-radius:8px;background:#e8f5f0;color:var(--navy)}
 .total{font-size:20px;color:var(--teal);font-weight:bold;margin:20px 0}
-.drawer label{margin-top:12px}
-.drawer .field{margin-bottom:3px}
 .checkout{width:100%;background:var(--navy);color:white;padding:15px;border-radius:11px;margin-top:17px;font-size:12px;font-weight:bold}
 .small{font-size:10px;color:var(--muted);line-height:1.7}
 
@@ -158,14 +290,14 @@ footer a{color:#a7ead8}
 header{height:70px;padding:0 15px}
 .nav{gap:9px}
 .nav a:not(.contact-btn){display:none}
-.nav .contact-btn{padding:11px 13px;font-size:11px}
+.contact-btn{padding:11px 13px;font-size:11px}
 .hero-wrap{padding:0 12px;margin-top:13px}
-.hero{min-height:365px;padding:35px 25px;border-radius:22px}
+.hero{min-height:350px;padding:35px 25px;border-radius:22px}
 .hero h1{font-size:38px}
 .hero:before{right:-120px}
 .hero:after{right:2%;font-size:150px}
 .benefits{grid-template-columns:1fr;gap:9px}
-.wrap{margin:45px auto;padding:0 15px}
+.wrap{margin:42px auto;padding:0 15px}
 .section-title{font-size:29px}
 .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .category{padding:18px 9px}
@@ -173,7 +305,8 @@ header{height:70px;padding:0 15px}
 .shop-heading>div,.search{width:100%}
 .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .product{padding:10px;border-radius:16px}
-.product-art{height:105px}
+.product-art{height:115px}
+.product-emoji{font-size:52px}
 .product h3{font-size:12px}
 .product-price{font-size:18px}
 .baby-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -182,24 +315,22 @@ header{height:70px;padding:0 15px}
 .rx-card{grid-template-columns:1fr;padding:22px;gap:20px}
 .contact-panel{align-items:flex-start;flex-direction:column;padding:24px}
 }
-@media(max-width:360px){
-.brand strong{font-size:16px}
-.brand small{font-size:8px}
-.product-art{height:94px}
-.product h3{font-size:11px}
-.add-btn{font-size:10px}
-}
 </style>
 </head>
 
 <body>
 
-<div class="topline">ONLINE DRS · DRS PHARMACY · YOUR HEALTH, OUR PRIORITY · 9660073709</div>
+<div class="topline">
+ONLINE DRS · DRS PHARMACY · YOUR HEALTH, OUR PRIORITY · 9660073709
+</div>
 
 <header>
 <a class="brand" href="/">
 <div class="logo">✚</div>
-<div><strong>ONLINE DRS</strong><small>DRS PATH LAB & PHARMACY</small></div>
+<div>
+<strong>ONLINE DRS</strong>
+<small>DRS PATH LAB & PHARMACY</small>
+</div>
 </a>
 <nav class="nav">
 <a href="/">Home</a>
@@ -245,7 +376,7 @@ header{height:70px;padding:0 15px}
 </div>
 </section>
 
-<!-- ONLINE DRS MEDICINE CATALOGUE -->
+<!-- MEDICINE CATALOGUE -->
 <section class="wrap" id="shop">
 <div class="shop-heading">
 <div>
@@ -253,12 +384,11 @@ header{height:70px;padding:0 15px}
 <h2>ONLINE DRS</h2>
 <p class="section-sub">Select a medicine category or search for a medicine.</p>
 </div>
-<input class="search" id="search" type="search" placeholder="⌕ Search medicine..." oninput="renderMedicines()">
+<input class="search" id="search" type="search" placeholder="⌕ Search medicine...">
 </div>
 
 <div class="notice" id="catalogueNotice">Connecting to DRS Pharmacy stock...</div>
 <div class="medicine-count" id="medicineCount">Loading medicines...</div>
-
 <div id="scheduleContainer">
 <div class="empty">Loading medicines from DRS database...</div>
 </div>
@@ -292,7 +422,7 @@ Prescription medicines are supplied only after valid prescription verification a
 </div>
 </section>
 
-<!-- PRESCRIPTION SUPPORT -->
+<!-- PRESCRIPTION -->
 <section class="wrap" id="prescription">
 <div class="rx-card">
 <div>
@@ -348,7 +478,7 @@ Medicine availability and supply are subject to confirmation and applicable pres
 <h2>Your Shopping Bag</h2>
 <button class="close" type="button" onclick="closeCart()">×</button>
 </div>
-<div id="cartItems"><p class="small">Your cart is empty. Explore medicines to get started.</p></div>
+<div id="cartItems"><p class="small">Your cart is empty.</p></div>
 <div class="total">Total: ₹<span id="cartTotal">0.00</span></div>
 
 <form id="orderForm">
@@ -360,7 +490,7 @@ Medicine availability and supply are subject to confirmation and applicable pres
 <label>Delivery Address</label>
 <textarea class="field" id="customerAddress" rows="2" placeholder="Your address"></textarea>
 <button class="checkout" type="submit">SEND ORDER REQUEST →</button>
-<p class="small">No online payment is collected. Medicine availability and order confirmation will be checked by DRS Pharmacy.</p>
+<p class="small">No online payment is collected. Availability and order confirmation will be checked by DRS Pharmacy.</p>
 </form>
 </aside>
 
@@ -376,511 +506,536 @@ let cart={};
 let expandedSchedules=new Set();
 let selectedBabyCategory="";
 
-const SCHEDULES=[
- {key:"OTC",title:"OTC · Non-prescription",description:"Non-prescription products, where correctly classified.",icon:"OTC"},
- {key:"G",title:"Schedule G",description:"Medical supervision and applicable label warnings.",icon:"G"},
- {key:"H",title:"Schedule H",description:"Prescription medicines. Valid prescription verification required.",icon:"H"},
- {key:"H1",title:"Schedule H1",description:"Additional prescription and record controls apply.",icon:"H1"},
- {key:"X",title:"Schedule X",description:"Restricted medicines subject to applicable legal controls.",icon:"X"},
- {key:"OTHER",title:"Schedule not recorded",description:"Schedule information is not available. Verify before dispensing.",icon:"?"}
-];
-
 const el=id=>document.getElementById(id);
 
+const SCHEDULES=[
+{key:"OTC",title:"OTC · Non-prescription",description:"Non-prescription products, where correctly classified.",icon:"OTC"},
+{key:"G",title:"Schedule G",description:"Medical supervision and applicable label warnings.",icon:"G"},
+{key:"H",title:"Schedule H",description:"Prescription medicines. Valid prescription verification required.",icon:"H"},
+{key:"H1",title:"Schedule H1",description:"Additional prescription and record controls apply.",icon:"H1"},
+{key:"X",title:"Schedule X",description:"Restricted medicines subject to applicable legal controls.",icon:"X"},
+{key:"OTHER",title:"Schedule not recorded",description:"Schedule information is not available. Verify before dispensing.",icon:"?"}
+];
+
 function esc(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
 
 function money(value){
- return "₹"+Number(value||0).toLocaleString("en-IN",{
-  minimumFractionDigits:2,maximumFractionDigits:2
- });
+return "₹"+Number(value||0).toLocaleString("en-IN",{
+minimumFractionDigits:2,maximumFractionDigits:2
+});
 }
 
 function isBabyProduct(m){
- return String(m.product_type||"").toUpperCase()==="BABY_CARE" ||
-        String(m.category||"").toUpperCase()==="BABY_CARE";
+return String(m.product_type||"").toUpperCase()==="BABY_CARE"||
+String(m.category||"").toUpperCase()==="BABY_CARE";
 }
 
 function getSchedule(m){
- let raw=String(
-  m.drug_schedule??m.schedule??m.schedule_type??""
- ).trim().toUpperCase();
+let raw=String(m.drug_schedule??m.schedule??m.schedule_type??"").trim().toUpperCase();
+raw=raw.replace(/^SCHEDULE\s*/,"").replace(/\s+/g,"");
 
- raw=raw.replace(/^SCHEDULE\s*/,"").replace(/\s+/g,"");
-
- if(["OTC","NON-PRESCRIPTION","NONPRESCRIPTION"].includes(raw))return "OTC";
- if(["G","H","H1","X"].includes(raw))return raw;
- return "OTHER";
+if(["OTC","NON-PRESCRIPTION","NONPRESCRIPTION"].includes(raw))return "OTC";
+if(["G","H","H1","X"].includes(raw))return raw;
+return "OTHER";
 }
 
-function isAvailable(m){
- return Number(m.quantity||0)>0;
+/* PRODUCT IMAGE DETECTION */
+
+function productVisual(m,baby=false){
+const name=String(m.name||m.product_name||"").toLowerCase();
+const category=String(m.subcategory||m.category||"").toLowerCase();
+const text=name+" "+category;
+
+let emoji="💊";
+
+if(baby){
+if(/diaper|nappy/.test(text))emoji="🧷";
+else if(/cream|rash/.test(text))emoji="🧴";
+else if(/lotion/.test(text))emoji="🧴";
+else if(/oil/.test(text))emoji="🫒";
+else if(/powder/.test(text))emoji="🧂";
+else if(/shampoo|wash/.test(text))emoji="🧴";
+else if(/wipes/.test(text))emoji="🧻";
+else if(/bottle|feeder/.test(text))emoji="🍼";
+else if(/soap/.test(text))emoji="🧼";
+else emoji="👶";
+}else{
+if(/syrup|suspension|susp/.test(text))emoji="🧴";
+else if(/injection|inject|vial|ampoule/.test(text))emoji="💉";
+else if(/cream|ointment|gel/.test(text))emoji="🧴";
+else if(/drops/.test(text))emoji="💧";
+else if(/capsule|cap\b/.test(text))emoji="💊";
+else if(/tablet|tab\b/.test(text))emoji="💊";
+else if(/inhaler|respule|nebul/.test(text))emoji="🌬️";
+else if(/spray/.test(text))emoji="🧴";
+else if(/powder|sachet/.test(text))emoji="📦";
+else if(/soap/.test(text))emoji="🧼";
+else if(/eye|ear/.test(text))emoji="💧";
 }
 
-/* MEDICINE PRODUCT CARD */
+return emoji;
+}
+
+function productImage(m,baby=false){
+const url=m.image_url||m.image||m.photo_url||m.product_image||"";
+const emoji=productVisual(m,baby);
+
+if(url){
+return `
+<div class="product-art">
+<span class="product-tag">${baby?"BABY CARE":"DRS PHARMACY"}</span>
+<img src="${esc(url)}" alt="${esc(m.name||m.product_name||"Product")}"
+onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+<span class="product-emoji" style="display:none">${emoji}</span>
+</div>`;
+}
+
+return `
+<div class="product-art">
+<span class="product-tag">${baby?"BABY CARE":"DRS PHARMACY"}</span>
+<span class="product-emoji">${emoji}</span>
+</div>`;
+}
+
+/* MEDICINE CARD */
+
 function productCard(m){
- const id=String(m.id??"");
- const name=esc(m.name||"Medicine");
- const generic=esc(m.generic_name||m.manufacturer||"");
- const price=Number(m.selling_price||0);
- const qty=Number(m.quantity||0);
- const schedule=getSchedule(m);
+const id=String(m.id??"");
+const name=esc(m.name||"Medicine");
+const generic=esc(m.generic_name||m.manufacturer||"");
+const price=Number(m.selling_price||0);
+const qty=Number(m.quantity||0);
+const schedule=getSchedule(m);
 
- const prescriptionRequired=
-  Boolean(Number(m.requires_prescription)) ||
-  ["G","H","H1","X"].includes(schedule);
+const prescriptionRequired=
+Boolean(Number(m.requires_prescription))||
+["G","H","H1","X"].includes(schedule);
 
- const tag=prescriptionRequired?"PRESCRIPTION":
-  schedule==="OTC"?"OTC":"VERIFY";
+const tag=prescriptionRequired?"PRESCRIPTION":
+schedule==="OTC"?"OTC":"VERIFY";
 
- const button=qty>0
-  ? `<button class="add-btn" type="button" onclick="addToCart('${esc(id)}')">ADD TO CART +</button>`
-  : `<button class="add-btn" disabled>OUT OF STOCK</button>`;
+const button=qty>0?
+`<button class="add-btn" type="button" onclick="addToCart('${esc(id)}')">ADD TO CART +</button>`:
+`<button class="add-btn" disabled>OUT OF STOCK</button>`;
 
- return `
- <article class="product">
-  <div class="product-art">
-   <span class="product-tag">${tag}</span>
-   💊
-  </div>
-  <h3>${name}</h3>
-  <p class="generic">${generic}</p>
-  <div class="product-price">${money(price)}</div>
-  <p class="stock-label">${qty>0?"Available stock: "+qty:"Currently unavailable"}</p>
-  ${button}
- </article>`;
+return `
+<article class="product">
+${productImage(m)}
+<h3>${name}</h3>
+<p class="generic">${generic}</p>
+<div class="product-price">${money(price)}</div>
+<p class="stock-label">${qty>0?"Available stock: "+qty:"Currently unavailable"}</p>
+${button}
+</article>`;
 }
 
-/* ACCORDION MEDICINE CATALOGUE */
+/* MEDICINE CATEGORY ACCORDION */
+
 function toggleSchedule(key){
- if(expandedSchedules.has(key)){
-  expandedSchedules.delete(key);
- }else{
-  expandedSchedules.add(key);
- }
- renderMedicines();
+if(expandedSchedules.has(key)){
+expandedSchedules.delete(key);
+}else{
+expandedSchedules.add(key);
+}
+renderMedicines();
 }
 
 function renderMedicines(){
- const search=el("search").value.trim().toLowerCase();
- const container=el("scheduleContainer");
+const search=el("search").value.trim().toLowerCase();
+const container=el("scheduleContainer");
 
- const filtered=medicines.filter(m=>{
-  const text=[
-   m.name,m.generic_name,m.manufacturer,m.batch_no,
-   m.drug_schedule,m.category,m.subcategory,m.pack
-  ].join(" ").toLowerCase();
+const filtered=medicines.filter(m=>{
+const text=[
+m.name,m.generic_name,m.manufacturer,m.batch_no,
+m.drug_schedule,m.category,m.subcategory,m.pack
+].join(" ").toLowerCase();
 
-  return text.includes(search);
- });
+return text.includes(search);
+});
 
- el("medicineCount").textContent=
-  filtered.length+" medicines found";
+el("medicineCount").textContent=filtered.length+" medicines found";
 
- if(!filtered.length){
-  container.innerHTML=
-   '<div class="empty">No matching medicines found. Please contact DRS Pharmacy for assistance.</div>';
-  return;
- }
-
- if(search){
-  SCHEDULES.forEach(s=>{
-   const hasItems=filtered.some(m=>getSchedule(m)===s.key);
-   if(hasItems)expandedSchedules.add(s.key);
-   else expandedSchedules.delete(s.key);
-  });
- }
-
- container.innerHTML=SCHEDULES.map(s=>{
-  const items=filtered.filter(m=>getSchedule(m)===s.key);
-
-  // Hide categories without matching products
-  if(!items.length)return "";
-
-  const isOpen=expandedSchedules.has(s.key);
-
-  return `
-   <section class="schedule-section">
-    <button
-     type="button"
-     class="schedule-toggle ${isOpen?"active":""}"
-     onclick="toggleSchedule('${s.key}')"
-     aria-expanded="${isOpen}"
-    >
-     <span>
-      <strong>${s.title}</strong>
-      <small>${items.length} products · ${s.description}</small>
-     </span>
-     <span class="arrow">⌄</span>
-    </button>
-
-    ${isOpen?`
-     <div class="schedule-content">
-      <div class="product-grid">
-       ${items.map(productCard).join("")}
-      </div>
-     </div>
-    `:""}
-   </section>`;
- }).join("");
+if(!filtered.length){
+container.innerHTML='<div class="empty">No matching medicines found. Please contact DRS Pharmacy.</div>';
+return;
 }
 
-/* BABY CARE CATALOGUE */
-function babyEnquiry(category){
- const message="Hello DRS Pharmacy, I want to enquire about "+category+". Please share available products and prices.";
- window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(message),"_blank");
+/* Search results automatically open matching categories */
+if(search){
+SCHEDULES.forEach(s=>{
+const has=filtered.some(m=>getSchedule(m)===s.key);
+if(has)expandedSchedules.add(s.key);
+else expandedSchedules.delete(s.key);
+});
+}
+
+container.innerHTML=SCHEDULES.map(s=>{
+const items=filtered.filter(m=>getSchedule(m)===s.key);
+if(!items.length)return "";
+
+const isOpen=expandedSchedules.has(s.key);
+
+return `
+<section class="schedule-section">
+<button type="button"
+class="schedule-toggle ${isOpen?"active":""}"
+onclick="toggleSchedule('${s.key}')"
+aria-expanded="${isOpen}">
+<span>
+<strong>${s.title}</strong>
+<small>${items.length} products · ${s.description}</small>
+</span>
+<span class="arrow">⌄</span>
+</button>
+
+${isOpen?`
+<div class="schedule-content">
+<div class="product-grid">
+${items.map(productCard).join("")}
+</div>
+</div>`:""}
+</section>`;
+}).join("");
+}
+
+/* BABY CARE */
+
+function babyIcon(category){
+const c=category.toLowerCase();
+if(c.includes("diaper"))return "🧷";
+if(c.includes("cream"))return "🧴";
+if(c.includes("lotion"))return "🧴";
+if(c.includes("oil"))return "🫒";
+if(c.includes("powder"))return "🧂";
+if(c.includes("soap"))return "🧼";
+if(c.includes("wipe"))return "🧻";
+if(c.includes("shampoo"))return "🧴";
+return "👶";
+}
+
+function babyEnquiry(name){
+const message="Hello DRS Pharmacy, I want to enquire about "+name+". Please share availability and price.";
+window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(message),"_blank");
 }
 
 function babyProductCard(m){
- const name=esc(m.name||m.product_name||"Baby Care Product");
- const brand=esc(m.brand||m.manufacturer||"");
- const pack=esc(m.pack_size||m.pack||"");
- const qty=Number(m.quantity||m.stock_quantity||0);
+const name=esc(m.name||m.product_name||"Baby Care Product");
+const brand=esc(m.brand||m.manufacturer||"");
+const pack=esc(m.pack_size||m.pack||"");
+const qty=Number(m.quantity||m.stock_quantity||0);
 
- return `
- <article class="product">
-  <div class="product-art">🍼</div>
-  <h3>${name}</h3>
-  <p class="generic">${brand} ${pack}</p>
-  <div class="product-price">${money(m.selling_price)}</div>
-  <p class="stock-label">${qty>0?"Available stock: "+qty:"Currently unavailable"}</p>
-  <button class="add-btn" type="button"
-   onclick="babyEnquiry('${esc(m.name||m.product_name||"Baby Care Product")}')">
-   ENQUIRE ON WHATSAPP →
-  </button>
- </article>`;
+return `
+<article class="product">
+${productImage(m,true)}
+<h3>${name}</h3>
+<p class="generic">${brand} ${pack}</p>
+<div class="product-price">${money(m.selling_price)}</div>
+<p class="stock-label">${qty>0?"Available stock: "+qty:"Currently unavailable"}</p>
+<button class="add-btn" type="button"
+onclick="babyEnquiry('${esc(m.name||m.product_name||"Baby Care Product")}')">
+ENQUIRE ON WHATSAPP →
+</button>
+</article>`;
 }
 
 function renderBabyCare(){
- const grid=el("babyCategoryGrid");
- const area=el("babyProductArea");
+const grid=el("babyCategoryGrid");
+const area=el("babyProductArea");
 
- const categories=[...new Set(
-  babyProducts.map(m=>String(m.subcategory||m.category||"Other").trim())
- )].filter(Boolean);
+const categories=[...new Set(
+babyProducts.map(m=>String(m.subcategory||m.category||"Other").trim())
+)].filter(Boolean);
 
- if(!babyProducts.length){
-  grid.innerHTML="";
-  area.innerHTML='<div class="empty">No Baby Care products are currently listed. Please contact DRS Pharmacy.</div>';
-  return;
- }
+if(!babyProducts.length){
+grid.innerHTML="";
+area.innerHTML='<div class="empty">No Baby Care products currently listed.</div>';
+return;
+}
 
- if(!selectedBabyCategory || !categories.includes(selectedBabyCategory)){
-  selectedBabyCategory=categories[0];
- }
+if(!selectedBabyCategory||!categories.includes(selectedBabyCategory)){
+selectedBabyCategory=categories[0];
+}
 
- grid.innerHTML=categories.map((category,i)=>`
-  <div class="baby-item ${selectedBabyCategory===category?"active":""}">
-   <div class="emoji">🍼</div>
-   <strong>${esc(category)}</strong>
-   <small>${babyProducts.filter(m=>
-    String(m.subcategory||m.category||"Other").trim()===category
-   ).length} products</small>
-   <button type="button" onclick="selectBabyCategory('${esc(category)}')">
-    EXPLORE
-   </button>
-  </div>
- `).join("");
+grid.innerHTML=categories.map(category=>{
+const count=babyProducts.filter(m=>
+String(m.subcategory||m.category||"Other").trim()===category
+).length;
 
- renderBabyProducts();
+return `
+<div class="baby-item ${selectedBabyCategory===category?"active":""}">
+<div class="emoji">${babyIcon(category)}</div>
+<strong>${esc(category.toUpperCase())}</strong>
+<small>${count} products</small>
+<button type="button" onclick="selectBabyCategory('${esc(category)}')">EXPLORE</button>
+</div>`;
+}).join("");
+
+renderBabyProducts();
 }
 
 function selectBabyCategory(category){
- selectedBabyCategory=category;
- renderBabyCare();
+selectedBabyCategory=category;
+renderBabyCare();
 }
 
 function renderBabyProducts(){
- const area=el("babyProductArea");
+const area=el("babyProductArea");
 
- const items=babyProducts.filter(m=>
-  String(m.subcategory||m.category||"Other").trim()===selectedBabyCategory
- );
+const items=babyProducts.filter(m=>
+String(m.subcategory||m.category||"Other").trim()===selectedBabyCategory
+);
 
- area.innerHTML=`
-  <h3 style="font-family:Georgia,serif;font-weight:normal;color:var(--navy)">
-   ${esc(selectedBabyCategory)}
-  </h3>
-  <div class="product-grid">
-   ${items.length?items.map(babyProductCard).join(""):
-    '<div class="empty">No products in this category.</div>'}
-  </div>`;
+area.innerHTML=`
+<h3 style="font-family:Georgia,serif;font-weight:normal;color:var(--navy);margin-bottom:17px">
+${esc(selectedBabyCategory)}
+</h3>
+<div class="product-grid">
+${items.length?items.map(babyProductCard).join(""):
+'<div class="empty">No products in this category.</div>'}
+</div>`;
 }
 
-/* LOAD DATABASE PRODUCTS */
+/* LOAD DATABASE */
+
 async function loadMedicines(){
- const notice=el("catalogueNotice");
- const container=el("scheduleContainer");
+const notice=el("catalogueNotice");
+const container=el("scheduleContainer");
 
- notice.textContent="Connecting to DRS Pharmacy stock...";
+notice.textContent="Connecting to DRS Pharmacy stock...";
 
- try{
-  const response=await fetch(MEDICINE_API,{
-   method:"GET",
-   credentials:"same-origin",
-   headers:{"Accept":"application/json"}
-  });
+try{
+const response=await fetch(MEDICINE_API,{
+method:"GET",
+credentials:"same-origin",
+headers:{"Accept":"application/json"}
+});
 
-  if(!response.ok){
-   throw new Error("Medicine API returned "+response.status);
-  }
+if(!response.ok)throw new Error("Medicine API returned "+response.status);
 
-  const data=await response.json();
+const data=await response.json();
 
-  const all=Array.isArray(data)?data:
-   (data.items||data.medicines||data.data||[]);
+const all=Array.isArray(data)?data:
+(data.items||data.medicines||data.data||[]);
 
-  medicines=all.filter(m=>m&&!isBabyProduct(m)&&m.id!==undefined);
+medicines=all.filter(m=>m&&!isBabyProduct(m)&&m.id!==undefined);
 
-  babyProducts=Array.isArray(data.babyCare)
-   ?data.babyCare.filter(m=>m&&m.id!==undefined)
-   :all.filter(m=>m&&isBabyProduct(m));
+babyProducts=Array.isArray(data.babyCare)?
+data.babyCare.filter(m=>m&&m.id!==undefined):
+all.filter(m=>m&&isBabyProduct(m));
 
-  notice.textContent=
-   medicines.length+" medicines and "+
-   babyProducts.length+" Baby Care products received from DRS database.";
+notice.textContent=
+medicines.length+" medicines and "+babyProducts.length+
+" Baby Care products received from DRS database.";
 
-  renderMedicines();
-  renderBabyCare();
+renderMedicines();
+renderBabyCare();
 
- }catch(error){
-  medicines=[];
-  babyProducts=[];
+}catch(error){
+medicines=[];
+babyProducts=[];
+notice.textContent="Unable to connect to live medicine stock.";
+el("medicineCount").textContent="Catalogue unavailable";
 
-  notice.textContent="Unable to connect to live medicine stock.";
-
-  el("medicineCount").textContent="Catalogue unavailable";
-
-  container.innerHTML=`
-   <div class="empty">
-    <strong>Medicine catalogue could not load.</strong><br>
-    Please check the public medicine API and database connection.<br>
-    Error: ${esc(error.message)}
-   </div>`;
-
-  renderBabyCare();
- }
+container.innerHTML=`
+<div class="empty">
+<strong>Medicine catalogue could not load.</strong><br>
+Please check the public medicine API and database connection.<br>
+Error: ${esc(error.message)}
+</div>`;
+renderBabyCare();
 }
+}
+
+/* SEARCH */
+
+el("search").addEventListener("input",()=>{
+if(!el("search").value.trim()){
+expandedSchedules.clear();
+}
+renderMedicines();
+});
 
 /* CART */
+
 function addToCart(id){
- const m=medicines.find(x=>String(x.id)===String(id));
- if(!m)return;
+const m=medicines.find(x=>String(x.id)===String(id));
+if(!m)return;
 
- const schedule=getSchedule(m);
+const schedule=getSchedule(m);
 
- if(schedule==="OTHER"){
-  alert("This medicine has no recorded schedule. Please contact DRS Pharmacy for verification before ordering.");
-  return;
- }
+if(schedule==="OTHER"){
+alert("This medicine has no recorded schedule. Please contact DRS Pharmacy for verification.");
+return;
+}
 
- if(["G","H","H1","X"].includes(schedule) &&
-    !Number(m.requires_prescription)){
-  alert("Please verify prescription requirements with DRS Pharmacy before ordering this medicine.");
-  return;
- }
+if(["G","H","H1","X"].includes(schedule)){
+alert("This is a prescription/supervision category medicine. Please contact DRS Pharmacy for pharmacist verification.");
+return;
+}
 
- cart[id]=(cart[id]||0)+1;
+cart[id]=(cart[id]||0)+1;
 
- if(cart[id]>Number(m.quantity)){
-  cart[id]=Number(m.quantity);
-  alert("Available stock limit reached.");
- }
+if(cart[id]>Number(m.quantity)){
+cart[id]=Number(m.quantity);
+alert("Available stock limit reached.");
+}
 
- renderCart();
- openCart();
+renderCart();
+openCart();
 }
 
 function changeQty(id,delta){
- const m=medicines.find(x=>String(x.id)===String(id));
- if(!m)return;
+const m=medicines.find(x=>String(x.id)===String(id));
+if(!m)return;
 
- cart[id]=(cart[id]||0)+delta;
+cart[id]=(cart[id]||0)+delta;
 
- if(cart[id]<=0)delete cart[id];
- else if(cart[id]>Number(m.quantity)){
-  cart[id]=Number(m.quantity);
-  alert("Available stock limit reached.");
- }
-
- renderCart();
+if(cart[id]<=0)delete cart[id];
+else if(cart[id]>Number(m.quantity)){
+cart[id]=Number(m.quantity);
+alert("Available stock limit reached.");
+}
+renderCart();
 }
 
 function renderCart(){
- const box=el("cartItems");
- box.innerHTML="";
+const box=el("cartItems");
+box.innerHTML="";
 
- let total=0,count=0;
+let total=0,count=0;
 
- Object.keys(cart).forEach(id=>{
-  const m=medicines.find(x=>String(x.id)===String(id));
-  if(!m)return;
+Object.keys(cart).forEach(id=>{
+const m=medicines.find(x=>String(x.id)===String(id));
+if(!m)return;
 
-  const qty=cart[id];
-  const price=Number(m.selling_price||0);
+const qty=cart[id];
+const price=Number(m.selling_price||0);
 
-  total+=qty*price;
-  count+=qty;
+total+=qty*price;
+count+=qty;
 
-  const row=document.createElement("div");
-  row.className="cart-row";
+const row=document.createElement("div");
+row.className="cart-row";
 
-  const info=document.createElement("div");
-  info.textContent=m.name+" · "+money(price);
+const info=document.createElement("div");
+info.textContent=m.name+" · "+money(price);
 
-  const controls=document.createElement("div");
-  controls.className="qty";
+const controls=document.createElement("div");
+controls.className="qty";
 
-  const minus=document.createElement("button");
-  minus.type="button";
-  minus.textContent="−";
-  minus.onclick=()=>changeQty(id,-1);
+const minus=document.createElement("button");
+minus.type="button";
+minus.textContent="−";
+minus.onclick=()=>changeQty(id,-1);
 
-  const n=document.createElement("strong");
-  n.textContent=qty;
+const number=document.createElement("strong");
+number.textContent=qty;
 
-  const plus=document.createElement("button");
-  plus.type="button";
-  plus.textContent="+";
-  plus.onclick=()=>changeQty(id,1);
+const plus=document.createElement("button");
+plus.type="button";
+plus.textContent="+";
+plus.onclick=()=>changeQty(id,1);
 
-  controls.append(minus,n,plus);
-  row.append(info,controls);
-  box.append(row);
- });
+controls.append(minus,number,plus);
+row.append(info,controls);
+box.append(row);
+});
 
- if(!count){
-  box.innerHTML='<p class="small">Your cart is empty. Explore medicines to get started.</p>';
- }
+if(!count){
+box.innerHTML='<p class="small">Your cart is empty. Explore medicines to get started.</p>';
+}
 
- el("cartCount").textContent=count;
- el("cartTotal").textContent=total.toFixed(2);
+el("cartCount").textContent=count;
+el("cartTotal").textContent=total.toFixed(2);
 }
 
 function openCart(){
- el("drawer").classList.add("open");
- el("overlay").classList.add("open");
+el("drawer").classList.add("open");
+el("overlay").classList.add("open");
 }
 
 function closeCart(){
- el("drawer").classList.remove("open");
- el("overlay").classList.remove("open");
+el("drawer").classList.remove("open");
+el("overlay").classList.remove("open");
 }
 
 /* ORDER REQUEST */
+
 el("orderForm").addEventListener("submit",async e=>{
- e.preventDefault();
+e.preventDefault();
 
- if(!Object.keys(cart).length){
-  alert("Please add medicines first.");
-  return;
- }
+if(!Object.keys(cart).length){
+alert("Please add medicines first.");
+return;
+}
 
- const name=el("customerName").value.trim();
- const phone=el("customerPhone").value.trim();
- const address=el("customerAddress").value.trim();
+const name=el("customerName").value.trim();
+const phone=el("customerPhone").value.trim();
+const address=el("customerAddress").value.trim();
 
- if(!/^[0-9]{10}$/.test(phone)){
-  alert("Enter a valid 10-digit mobile number.");
-  return;
- }
+if(!/^[0-9]{10}$/.test(phone)){
+alert("Enter a valid 10-digit mobile number.");
+return;
+}
 
- const payload={
-  customer_name:name,
-  phone,
-  address,
-  items:Object.keys(cart).map(id=>({
-   medicine_id:id,
-   quantity:cart[id]
-  }))
- };
+const lines=Object.keys(cart).map(id=>{
+const m=medicines.find(x=>String(x.id)===String(id));
+return m?m.name+" x "+cart[id]+" = "+money(m.selling_price*cart[id]):"";
+}).filter(Boolean).join("\n");
 
- try{
-  const response=await fetch("/api/public/orders",{
-   method:"POST",
-   credentials:"same-origin",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(payload)
-  });
+const message=
+"Hello DRS Pharmacy, I want to request these medicines:\n"+
+lines+"\nName: "+name+"\nMobile: "+phone+"\nAddress: "+address;
 
-  const data=await response.json();
-
-  if(!response.ok){
-   throw new Error(data.error||"Order API unavailable");
-  }
-
-  alert("Order request submitted. DRS Pharmacy will contact you.");
-  cart={};
-  renderCart();
-  e.target.reset();
-  closeCart();
-
- }catch(error){
-  const lines=Object.keys(cart).map(id=>{
-   const m=medicines.find(x=>String(x.id)===String(id));
-   return m?m.name+" x "+cart[id]:"";
-  }).filter(Boolean).join("\n");
-
-  const message=
-   "Hello DRS Pharmacy, I want to request these medicines:\n"+
-   lines+"\nName: "+name+
-   "\nMobile: "+phone+
-   "\nAddress: "+address;
-
-  alert("Online order service is not active. WhatsApp will open instead.");
-
-  window.open(
-   "https://wa.me/"+PHONE+"?text="+encodeURIComponent(message),
-   "_blank"
-  );
- }
+window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(message),"_blank");
 });
 
-/* PRESCRIPTION ASSISTANCE */
+/* PRESCRIPTION */
+
 const fileInput=el("prescriptionFile");
 
 fileInput.addEventListener("change",()=>{
- const file=fileInput.files[0];
+const file=fileInput.files[0];
 
- if(!file){
-  el("fileName").textContent="No file selected";
-  return;
- }
+if(!file){
+el("fileName").textContent="No file selected";
+return;
+}
 
- if(!["image/jpeg","image/png","application/pdf"].includes(file.type)||
-    file.size>5*1024*1024){
-  alert("Select JPG, PNG or PDF up to 5 MB.");
-  fileInput.value="";
-  el("fileName").textContent="No file selected";
-  return;
- }
+if(!["image/jpeg","image/png","application/pdf"].includes(file.type)||
+file.size>5*1024*1024){
+alert("Select JPG, PNG or PDF up to 5 MB.");
+fileInput.value="";
+el("fileName").textContent="No file selected";
+return;
+}
 
- el("fileName").textContent=
-  "Selected: "+file.name+" · Attach manually in WhatsApp";
+el("fileName").textContent="Selected: "+file.name+" · Attach manually in WhatsApp";
 });
 
 function sendPrescription(){
- const patient=el("patientName").value.trim();
- const mobile=el("patientMobile").value.trim();
+const patient=el("patientName").value.trim();
+const mobile=el("patientMobile").value.trim();
 
- if(!patient||!/^[0-9]{10}$/.test(mobile)||!fileInput.files[0]){
-  alert("Enter patient name, valid mobile number and select a file.");
-  return;
- }
+if(!patient||!/^[0-9]{10}$/.test(mobile)||!fileInput.files[0]){
+alert("Enter patient name, valid mobile number and select a file.");
+return;
+}
 
- const message=
-  "Hello DRS Pharmacy,\nPatient: "+patient+
-  "\nMobile: "+mobile+
-  "\nI will attach my prescription file in this chat.";
+const message=
+"Hello DRS Pharmacy,\nPatient: "+patient+
+"\nMobile: "+mobile+
+"\nI will attach my prescription file in this chat.";
 
- window.location.href=
-  "https://wa.me/"+PHONE+"?text="+encodeURIComponent(message);
+window.location.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(message);
 }
 
 /* INITIALISE */
+
 renderCart();
 loadMedicines();
 
