@@ -1,1034 +1,595 @@
 
 "use strict";
 
-/* =========================================================
-   DRS ONLINE - MEDICINES + BABY CARE
-   File: public/pharmacy/medicines.js
+const PHONE = "919660073709";
+const MEDICINE_API = "/api/public/medicines";
 
-   API: /api/public/medicines
-   Uses addToCart() from index.html
-========================================================= */
+let medicines = [];
+let babyProducts = [];
+let cart = {};
+let expandedSchedules = new Set();
+let selectedBabyCategory = "";
 
-(function () {
+const el = id => document.getElementById(id);
 
-  const DRS_MEDICINE_API = "/api/public/medicines";
-  const WHATSAPP_NUMBER = "919660073709";
+const SCHEDULES = [
+  {key:"OTC", title:"OTC · Non-prescription", description:"Non-prescription products, where correctly classified."},
+  {key:"G", title:"Schedule G", description:"Medical supervision and applicable label warnings."},
+  {key:"H", title:"Schedule H", description:"Prescription medicines. Valid prescription verification required."},
+  {key:"H1", title:"Schedule H1", description:"Additional prescription and record controls apply."},
+  {key:"X", title:"Schedule X", description:"Restricted medicines subject to applicable legal controls."},
+  {key:"OTHER", title:"Schedule not recorded", description:"Schedule information is not available. Verify before dispensing."}
+];
 
-  let catalogueMedicines = [];
-  let catalogueReady = false;
-  let babyCareOpen = false;
-  let selectedBabyCategory = "ALL";
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
 
-  const SCHEDULES = [
-    {
-      key: "OTC",
-      title: "OTC Medicines",
-      subtitle: "Non-prescription products",
-      description: "Products available without a prescription, subject to pharmacist guidance."
-    },
-    {
-      key: "G",
-      title: "Schedule G",
-      subtitle: "Medical supervision",
-      description: "Use under appropriate medical supervision."
-    },
-    {
-      key: "H",
-      title: "Schedule H",
-      subtitle: "Prescription medicines",
-      description: "Prescription verification required before supply."
-    },
-    {
-      key: "H1",
-      title: "Schedule H1",
-      subtitle: "Additional prescription controls",
-      description: "Additional prescription and statutory controls apply."
-    },
-    {
-      key: "X",
-      title: "Schedule X",
-      subtitle: "Restricted medicines",
-      description: "Online cart ordering is disabled. Contact the pharmacist."
-    },
-    {
-      key: "OTHER",
-      title: "Schedule Not Recorded",
-      subtitle: "Classification pending",
-      description: "Pharmacist verification required."
-    }
-  ];
+function money(value) {
+  return "₹" + Number(value || 0).toLocaleString("en-IN", {
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+}
 
-  const BABY_CATEGORIES = [
-    { key: "ALL", title: "All Baby Care", icon: "🍼" },
-    { key: "DIAPER", title: "Baby Diapers", icon: "👶" },
-    { key: "POWDER", title: "Baby Powder", icon: "🧴" },
-    { key: "CREAM", title: "Baby Cream", icon: "🧴" },
-    { key: "LOTION", title: "Baby Lotion", icon: "🧴" },
-    { key: "OIL", title: "Baby Oil", icon: "🫒" }
-  ];
+function isBabyProduct(m) {
+  return String(m.product_type || "").toUpperCase() === "BABY_CARE" ||
+         String(m.category || "").toUpperCase() === "BABY_CARE";
+}
 
-  /* ---------------------------------------------------------
-     BASIC HELPERS
-  --------------------------------------------------------- */
+function getSchedule(m) {
+  let raw = String(m.drug_schedule ?? m.schedule ?? m.schedule_type ?? "")
+    .trim().toUpperCase();
 
-  function clean(value) {
-    return String(value ?? "").trim();
+  raw = raw.replace(/^SCHEDULE\s*/, "").replace(/\s+/g, "");
+
+  if (["OTC","NON-PRESCRIPTION","NONPRESCRIPTION"].includes(raw)) return "OTC";
+  if (["G","H","H1","X"].includes(raw)) return raw;
+  return "OTHER";
+}
+
+/* PRODUCT VISUALS */
+
+function productVisual(m, baby = false) {
+  const name = String(m.name || m.product_name || "").toLowerCase();
+  const category = String(m.subcategory || m.category || "").toLowerCase();
+  const text = name + " " + category;
+
+  if (baby) {
+    if (/diaper|nappy/.test(text)) return "🧷";
+    if (/cream|rash|lotion|shampoo|wash/.test(text)) return "🧴";
+    if (/oil/.test(text)) return "🫒";
+    if (/powder/.test(text)) return "🧂";
+    if (/wipes/.test(text)) return "🧻";
+    if (/bottle|feeder/.test(text)) return "🍼";
+    if (/soap/.test(text)) return "🧼";
+    return "👶";
   }
 
-  function makeElement(tag, className, text) {
+  if (/syrup|suspension|susp/.test(text)) return "🧴";
+  if (/injection|inject|vial|ampoule/.test(text)) return "💉";
+  if (/cream|ointment|gel/.test(text)) return "🧴";
+  if (/drops|eye|ear/.test(text)) return "💧";
+  if (/capsule|cap\b|tablet|tab\b/.test(text)) return "💊";
+  if (/inhaler|respule|nebul/.test(text)) return "🌬️";
+  if (/spray/.test(text)) return "🧴";
+  if (/powder|sachet/.test(text)) return "📦";
+  if (/soap/.test(text)) return "🧼";
+  return "💊";
+}
 
-    const element = document.createElement(tag);
+function productImage(m, baby = false) {
+  const url = m.image_url || m.image || m.photo_url || m.product_image || "";
+  const emoji = productVisual(m, baby);
+  const title = m.name || m.product_name || "Product";
 
-    if (className) element.className = className;
-
-    if (text !== undefined) element.textContent = text;
-
-    return element;
+  if (url) {
+    return `
+      <div class="product-art">
+        <span class="product-tag">${baby ? "BABY CARE" : "DRS PHARMACY"}</span>
+        <img src="${esc(url)}" alt="${esc(title)}"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="product-emoji" style="display:none">${emoji}</span>
+      </div>`;
   }
 
-  /* ---------------------------------------------------------
-     EXPIRY VALIDATION
-  --------------------------------------------------------- */
+  return `
+    <div class="product-art">
+      <span class="product-tag">${baby ? "BABY CARE" : "DRS PHARMACY"}</span>
+      <span class="product-emoji">${emoji}</span>
+    </div>`;
+}
 
-  function isMedicineNotExpired(expiry) {
+/* MEDICINE CARDS */
 
-    if (!expiry) return true;
+function productCard(m) {
+  const id = String(m.id ?? "");
+  const name = esc(m.name || "Medicine");
+  const generic = esc(m.generic_name || m.manufacturer || "");
+  const price = Number(m.selling_price || 0);
+  const qty = Number(m.quantity || 0);
+  const schedule = getSchedule(m);
 
-    const value = clean(expiry);
-    let expiryDate = null;
+  const restricted =
+    Boolean(Number(m.requires_prescription)) ||
+    ["G","H","H1","X","OTHER"].includes(schedule);
 
-    const monthYear = value.match(/^(\d{1,2})\/(\d{2}|\d{4})$/);
+  const button = qty > 0
+    ? `<button class="add-btn" type="button" data-add-id="${esc(id)}"
+         ${restricted ? 'disabled title="Pharmacist verification required"' : ""}>
+         ${restricted ? "PHARMACIST VERIFICATION REQUIRED" : "ADD TO CART +"}
+       </button>`
+    : `<button class="add-btn" disabled>OUT OF STOCK</button>`;
 
-    if (monthYear) {
+  return `
+    <article class="product">
+      ${productImage(m)}
+      <h3>${name}</h3>
+      <p class="generic">${generic}</p>
+      <div class="product-price">${money(price)}</div>
+      <p class="stock-label">${qty > 0 ? "Available stock: " + qty : "Currently unavailable"}</p>
+      ${button}
+    </article>`;
+}
 
-      const month = Number(monthYear[1]);
-      let year = Number(monthYear[2]);
+/* MEDICINE SCHEDULE ACCORDION */
 
-      if (year < 100) year += 2000;
+function toggleSchedule(key) {
+  if (expandedSchedules.has(key)) expandedSchedules.delete(key);
+  else expandedSchedules.add(key);
 
-      if (month < 1 || month > 12) return false;
+  renderMedicines();
+}
 
-      expiryDate = new Date(year, month, 0, 23, 59, 59);
-    }
+function renderMedicines() {
+  const search = el("search").value.trim().toLowerCase();
+  const container = el("scheduleContainer");
 
-    const yearMonth = value.match(/^(\d{4})-(\d{2})$/);
+  const filtered = medicines.filter(m => {
+    const text = [
+      m.name, m.generic_name, m.manufacturer, m.batch_no,
+      m.drug_schedule, m.category, m.subcategory, m.pack
+    ].join(" ").toLowerCase();
 
-    if (yearMonth) {
+    return text.includes(search);
+  });
 
-      const year = Number(yearMonth[1]);
-      const month = Number(yearMonth[2]);
+  el("medicineCount").textContent = filtered.length + " medicines found";
 
-      if (month < 1 || month > 12) return false;
-
-      expiryDate = new Date(year, month, 0, 23, 59, 59);
-    }
-
-    const fullDate = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-
-    if (fullDate) {
-
-      const year = Number(fullDate[1]);
-      const month = Number(fullDate[2]);
-      const day = Number(fullDate[3]);
-
-      expiryDate = new Date(year, month - 1, day, 23, 59, 59);
-
-      if (
-        expiryDate.getFullYear() !== year ||
-        expiryDate.getMonth() !== month - 1 ||
-        expiryDate.getDate() !== day
-      ) {
-        return false;
-      }
-    }
-
-    if (!expiryDate) return true;
-
-    return expiryDate >= new Date();
+  if (!filtered.length) {
+    container.innerHTML =
+      '<div class="empty">No matching medicines found. Please contact DRS Pharmacy.</div>';
+    return;
   }
 
-  /* ---------------------------------------------------------
-     MEDICINE SCHEDULE
-  --------------------------------------------------------- */
-
-  function getSchedule(medicine) {
-
-    const raw = clean(
-      medicine.drug_schedule ||
-      medicine.schedule ||
-      medicine.schedule_type
-    ).toUpperCase().replace(/\s+/g, "");
-
-    if (!raw) return "OTHER";
-
-    if (["OTC", "NONPRESCRIPTION", "NON-PRESCRIPTION"].includes(raw)) {
-      return "OTC";
-    }
-
-    if (raw === "G" || raw === "SCHEDULEG") return "G";
-    if (raw === "H" || raw === "SCHEDULEH") return "H";
-    if (raw === "H1" || raw === "SCHEDULEH1") return "H1";
-    if (raw === "X" || raw === "SCHEDULEX") return "X";
-
-    return "OTHER";
-  }
-
-  function isAvailable(product) {
-
-    return (
-      Number(product.quantity || 0) > 0 &&
-      isMedicineNotExpired(product.expiry)
-    );
-  }
-
-  /* ---------------------------------------------------------
-     PRODUCT TYPE
-  --------------------------------------------------------- */
-
-  function isBabyCare(product) {
-
-    const category = clean(product.category).toUpperCase();
-
-    return (
-      category === "BABY_CARE" ||
-      category === "BABY CARE" ||
-      category.startsWith("BABY_") ||
-      category.startsWith("BABY ")
-    );
-  }
-
-  function getBabyCategory(product) {
-
-    const value = clean(
-      product.subcategory ||
-      product.baby_category ||
-      product.category
-    ).toUpperCase().replace(/[\s-]+/g, "_");
-
-    if (value.includes("DIAPER")) return "DIAPER";
-    if (value.includes("POWDER")) return "POWDER";
-    if (value.includes("CREAM")) return "CREAM";
-    if (value.includes("LOTION")) return "LOTION";
-    if (value.includes("OIL")) return "OIL";
-
-    return "OTHER";
-  }
-
-  /* ---------------------------------------------------------
-     STYLES
-  --------------------------------------------------------- */
-
-  function addCatalogueStyles() {
-
-    if (document.getElementById("drsCatalogueStyles")) return;
-
-    const style = document.createElement("style");
-
-    style.id = "drsCatalogueStyles";
-
-    style.textContent = `
-
-      .drs-schedule-section {
-        margin: 25px 0;
-        width: 100%;
-      }
-
-      .drs-schedule-heading {
-        margin-bottom: 14px;
-        padding: 14px;
-        border-radius: 13px;
-        background: #eef8f7;
-        border-left: 4px solid #087f78;
-      }
-
-      .drs-schedule-heading h2 {
-        margin: 0 0 5px;
-        color: #123b45;
-        font-size: 19px;
-      }
-
-      .drs-schedule-heading p {
-        margin: 3px 0;
-        color: #526b70;
-        font-size: 13px;
-      }
-
-      .drs-schedule-grid,
-      .drs-baby-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-        gap: 14px;
-      }
-
-      .drs-medicine-schedule {
-        display: inline-block;
-        margin: 7px 0;
-        padding: 5px 9px;
-        border-radius: 20px;
-        background: #e8f4f3;
-        color: #087f78;
-        font-size: 11px;
-        font-weight: 700;
-      }
-
-      .drs-medicine-warning {
-        margin: 8px 0;
-        padding: 8px;
-        border-radius: 8px;
-        background: #fff5df;
-        color: #795000;
-        font-size: 12px;
-        line-height: 1.5;
-      }
-
-      .drs-no-medicines {
-        padding: 18px;
-        text-align: center;
-        color: #71838a;
-        background: #f7fafb;
-        border-radius: 12px;
-        grid-column: 1 / -1;
-      }
-
-      .drs-baby-section {
-        margin: 30px 0;
-        border: 1px solid #dce9e8;
-        border-radius: 17px;
-        overflow: hidden;
-        background: #ffffff;
-      }
-
-      .drs-baby-toggle {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        padding: 19px 16px;
-        border: 0;
-        background: linear-gradient(110deg, #edf8f6, #f5f9ff);
-        cursor: pointer;
-        text-align: left;
-        color: #123b45;
-      }
-
-      .drs-baby-toggle-title {
-        font-size: 19px;
-        font-weight: 800;
-      }
-
-      .drs-baby-toggle-subtitle {
-        display: block;
-        margin-top: 5px;
-        font-size: 12px;
-        color: #60767a;
-      }
-
-      .drs-baby-arrow {
-        font-size: 23px;
-        font-weight: 700;
-      }
-
-      .drs-baby-content {
-        padding: 15px;
-      }
-
-      .drs-baby-categories {
-        display: flex;
-        gap: 9px;
-        overflow-x: auto;
-        padding: 5px 0 15px;
-      }
-
-      .drs-baby-category-btn {
-        flex: 0 0 auto;
-        padding: 10px 13px;
-        border: 1px solid #d6e5e3;
-        border-radius: 30px;
-        background: #ffffff;
-        color: #31545a;
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-      }
-
-      .drs-baby-category-btn.active {
-        background: #087f78;
-        color: #ffffff;
-        border-color: #087f78;
-      }
-
-      .drs-baby-card {
-        border: 1px solid #e1e9e8;
-        border-radius: 12px;
-        padding: 13px;
-        background: white;
-      }
-
-      .drs-baby-icon {
-        font-size: 30px;
-        margin-bottom: 8px;
-      }
-
-      .drs-baby-card h3 {
-        margin: 5px 0;
-        font-size: 15px;
-        color: #173d46;
-      }
-
-      .drs-baby-card p {
-        font-size: 12px;
-        color: #64777b;
-      }
-
-      .drs-baby-price {
-        font-size: 17px !important;
-        font-weight: 800;
-        color: #087f78 !important;
-      }
-
-      .drs-baby-add {
-        width: 100%;
-        padding: 10px;
-        border: 0;
-        border-radius: 8px;
-        background: #087f78;
-        color: white;
-        font-weight: 700;
-        cursor: pointer;
-      }
-
-      .drs-baby-add:disabled {
-        background: #aebcbe;
-        cursor: not-allowed;
-      }
-
-      .drs-baby-empty {
-        padding: 22px 12px;
-        text-align: center;
-        color: #71838a;
-        background: #f7fafb;
-        border-radius: 12px;
-      }
-
-      @media(max-width:480px) {
-        .drs-schedule-grid,
-        .drs-baby-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 10px;
-        }
-
-        .drs-baby-content {
-          padding: 10px;
-        }
-      }
-    `;
-
-    document.head.appendChild(style);
-  }
-
-  /* ---------------------------------------------------------
-     WHATSAPP CONTACT
-  --------------------------------------------------------- */
-
-  function contactPharmacist(product) {
-
-    const message =
-      "Hello DRS Pharmacy, I need information about " +
-      clean(product.name) +
-      ". Please guide me.";
-
-    window.open(
-      "https://wa.me/" + WHATSAPP_NUMBER +
-      "?text=" + encodeURIComponent(message),
-      "_blank",
-      "noopener"
-    );
-  }
-
-  /* ---------------------------------------------------------
-     MEDICINE CARD
-  --------------------------------------------------------- */
-
-  function createMedicineCard(medicine) {
-
-    const available = isAvailable(medicine);
-    const schedule = getSchedule(medicine);
-
-    const card = makeElement("article", "product");
-
-    const art = makeElement("div", "product-art");
-    art.append(
-      makeElement("span", "", "💊"),
-      makeElement(
-        "span",
-        "product-tag",
-        available ? "DRS AVAILABLE" : "NOT AVAILABLE"
-      )
-    );
-
-    card.append(
-      art,
-      makeElement("h3", "", clean(medicine.name) || "Medicine"),
-      makeElement(
-        "p",
-        "generic",
-        clean(medicine.generic_name) ||
-        clean(medicine.manufacturer) ||
-        "DRS Pharmacy"
-      ),
-      makeElement(
-        "span",
-        "drs-medicine-schedule",
-        schedule === "OTHER"
-          ? "SCHEDULE NOT RECORDED"
-          : "SCHEDULE " + schedule
-      ),
-      makeElement(
-        "p",
-        "product-price",
-        "₹" + Number(medicine.selling_price || 0).toFixed(2)
-      ),
-      makeElement(
-        "p",
-        "stock-label",
-        Number(medicine.quantity || 0) > 0
-          ? "● " + Number(medicine.quantity) + " in stock"
-          : "● Out of stock"
-      )
-    );
-
-    if (schedule === "G") {
-      card.appendChild(
-        makeElement(
-          "p",
-          "drs-medicine-warning",
-          "Medical supervision recommended."
-        )
-      );
-    }
-
-    if (schedule === "H" || schedule === "H1") {
-      card.appendChild(
-        makeElement(
-          "p",
-          "drs-medicine-warning",
-          "Prescription verification required before supply."
-        )
-      );
-    }
-
-    if (schedule === "X") {
-      card.appendChild(
-        makeElement(
-          "p",
-          "drs-medicine-warning",
-          "Restricted medicine. Online cart ordering disabled."
-        )
-      );
-    }
-
-    if (schedule === "OTHER") {
-      card.appendChild(
-        makeElement(
-          "p",
-          "drs-medicine-warning",
-          "Pharmacist verification required."
-        )
-      );
-    }
-
-    const button = makeElement("button", "add-btn");
-    button.type = "button";
-
-    if (!available || schedule === "OTHER") {
-
-      button.textContent = !available
-        ? "NOT AVAILABLE"
-        : "CLASSIFICATION PENDING";
-
-      button.disabled = true;
-
-    } else if (schedule === "X") {
-
-      button.textContent = "CONTACT PHARMACIST";
-
-      button.addEventListener("click", function () {
-        contactPharmacist(medicine);
-      });
-
-    } else {
-
-      button.textContent = "ADD TO BAG +";
-
-      button.addEventListener("click", function () {
-
-        if (typeof addToCart !== "function") {
-          alert("Cart connection unavailable. Please refresh.");
-          return;
-        }
-
-        addToCart(medicine.id);
-      });
-    }
-
-    card.appendChild(button);
-
-    return card;
-  }
-
-  /* ---------------------------------------------------------
-     BABY CARE CARD
-  --------------------------------------------------------- */
-
-  function createBabyCard(product) {
-
-    const available = isAvailable(product);
-
-    const card = makeElement("article", "drs-baby-card");
-
-    const category = getBabyCategory(product);
-
-    const icons = {
-      DIAPER: "👶",
-      POWDER: "🧴",
-      CREAM: "🧴",
-      LOTION: "🧴",
-      OIL: "🫒",
-      OTHER: "🍼"
-    };
-
-    card.append(
-      makeElement(
-        "div",
-        "drs-baby-icon",
-        icons[category] || "🍼"
-      ),
-      makeElement(
-        "h3",
-        "",
-        clean(product.name) || "Baby Care Product"
-      ),
-      makeElement(
-        "p",
-        "",
-        clean(product.manufacturer) || "DRS Baby Care"
-      ),
-      makeElement(
-        "p",
-        "drs-baby-price",
-        "₹" + Number(product.selling_price || 0).toFixed(2)
-      ),
-      makeElement(
-        "p",
-        "",
-        available
-          ? Number(product.quantity) + " in stock"
-          : "Out of stock"
-      )
-    );
-
-    const button = makeElement(
-      "button",
-      "drs-baby-add",
-      available ? "ADD TO BAG +" : "NOT AVAILABLE"
-    );
-
-    button.type = "button";
-    button.disabled = !available;
-
-    if (available) {
-
-      button.addEventListener("click", function () {
-
-        if (typeof addToCart !== "function") {
-          alert("Cart connection unavailable. Please refresh.");
-          return;
-        }
-
-        addToCart(product.id);
-      });
-    }
-
-    card.appendChild(button);
-
-    return card;
-  }
-
-  /* ---------------------------------------------------------
-     RENDER BABY CARE SECTION
-  --------------------------------------------------------- */
-
-  function renderBabyCare() {
-
-    const oldSection = document.getElementById("drsBabyCareSection");
-
-    if (oldSection) oldSection.remove();
-
-    const grid = document.getElementById("medicineGrid");
-
-    if (!grid) return;
-
-    const section = makeElement(
-      "section",
-      "drs-baby-section"
-    );
-
-    section.id = "drsBabyCareSection";
-
-    const toggle = makeElement(
-      "button",
-      "drs-baby-toggle"
-    );
-
-    toggle.type = "button";
-    toggle.setAttribute("aria-expanded", String(babyCareOpen));
-
-    const titleArea = makeElement("div");
-
-    titleArea.append(
-      makeElement(
-        "span",
-        "drs-baby-toggle-title",
-        "🍼 BABY CARE"
-      ),
-      makeElement(
-        "span",
-        "drs-baby-toggle-subtitle",
-        "Diapers · Powder · Cream · Lotion · Oil"
-      )
-    );
-
-    const arrow = makeElement(
-      "span",
-      "drs-baby-arrow",
-      babyCareOpen ? "−" : "+"
-    );
-
-    toggle.append(titleArea, arrow);
-
-    toggle.addEventListener("click", function () {
-
-      babyCareOpen = !babyCareOpen;
-
-      renderBabyCare();
-    });
-
-    section.appendChild(toggle);
-
-    if (babyCareOpen) {
-
-      const content = makeElement(
-        "div",
-        "drs-baby-content"
-      );
-
-      const categoryBar = makeElement(
-        "div",
-        "drs-baby-categories"
-      );
-
-      BABY_CATEGORIES.forEach(function (category) {
-
-        const button = makeElement(
-          "button",
-          "drs-baby-category-btn" +
-          (selectedBabyCategory === category.key ? " active" : ""),
-          category.icon + " " + category.title
-        );
-
-        button.type = "button";
-
-        button.addEventListener("click", function () {
-
-          selectedBabyCategory = category.key;
-
-          renderBabyCare();
-        });
-
-        categoryBar.appendChild(button);
-      });
-
-      const babyProducts = catalogueMedicines.filter(function (product) {
-        return isBabyCare(product);
-      });
-
-      const filteredProducts = babyProducts.filter(function (product) {
-
-        if (selectedBabyCategory === "ALL") return true;
-
-        return getBabyCategory(product) === selectedBabyCategory;
-      });
-
-      const babyGrid = makeElement(
-        "div",
-        "drs-baby-grid"
-      );
-
-      if (!filteredProducts.length) {
-
-        babyGrid.appendChild(
-          makeElement(
-            "div",
-            "drs-baby-empty",
-            babyProducts.length
-              ? "No products found in this category."
-              : "Baby Care products are not yet added to DRS database. Please add products through Admin Panel."
-          )
-        );
-
-      } else {
-
-        filteredProducts.forEach(function (product) {
-
-          babyGrid.appendChild(
-            createBabyCard(product)
-          );
-        });
-      }
-
-      content.append(categoryBar, babyGrid);
-
-      section.appendChild(content);
-    }
-
-    // Baby Care always appears after medicine sections.
-    grid.appendChild(section);
-  }
-
-  /* ---------------------------------------------------------
-     MEDICINE SEARCH
-  --------------------------------------------------------- */
-
-  function getFilteredMedicines() {
-
-    const searchInput = document.getElementById("search");
-
-    const search = clean(searchInput?.value).toLowerCase();
-
-    return catalogueMedicines.filter(function (medicine) {
-
-      if (isBabyCare(medicine)) return false;
-
-      const searchableText = [
-        medicine.name,
-        medicine.generic_name,
-        medicine.manufacturer,
-        medicine.batch_no,
-        medicine.barcode,
-        medicine.drug_schedule,
-        medicine.schedule,
-        medicine.schedule_type
-      ].map(clean).join(" ").toLowerCase();
-
-      return !search || searchableText.includes(search);
+  if (search) {
+    SCHEDULES.forEach(s => {
+      const has = filtered.some(m => getSchedule(m) === s.key);
+      if (has) expandedSchedules.add(s.key);
+      else expandedSchedules.delete(s.key);
     });
   }
 
-  /* ---------------------------------------------------------
-     RENDER MEDICINES
-  --------------------------------------------------------- */
+  container.innerHTML = SCHEDULES.map(s => {
+    const items = filtered.filter(m => getSchedule(m) === s.key);
+    if (!items.length) return "";
 
-  function renderMedicines() {
+    const isOpen = expandedSchedules.has(s.key);
 
-    const grid = document.getElementById("medicineGrid");
-    const notice = document.getElementById("catalogueNotice");
+    return `
+      <section class="schedule-section">
+        <button type="button"
+          class="schedule-toggle ${isOpen ? "active" : ""}"
+          data-schedule="${s.key}"
+          aria-expanded="${isOpen}">
+          <span>
+            <strong>${s.title}</strong>
+            <small>${items.length} products · ${s.description}</small>
+          </span>
+          <span class="arrow">⌄</span>
+        </button>
+        ${isOpen ? `
+          <div class="schedule-content">
+            <div class="product-grid">
+              ${items.map(productCard).join("")}
+            </div>
+          </div>` : ""}
+      </section>`;
+  }).join("");
+}
 
-    if (!grid) return;
+/* BABY CARE */
 
-    addCatalogueStyles();
+function babyIcon(category) {
+  const c = category.toLowerCase();
+  if (c.includes("diaper")) return "🧷";
+  if (c.includes("cream")) return "🧴";
+  if (c.includes("lotion")) return "🧴";
+  if (c.includes("oil")) return "🫒";
+  if (c.includes("powder")) return "🧂";
+  if (c.includes("soap")) return "🧼";
+  if (c.includes("wipe")) return "🧻";
+  if (c.includes("shampoo")) return "🧴";
+  return "👶";
+}
 
-    const filtered = getFilteredMedicines();
+function babyEnquiry(name) {
+  const message = "Hello DRS Pharmacy, I want to enquire about " +
+    name + ". Please share availability and price.";
 
-    grid.replaceChildren();
+  window.open(
+    "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
 
-    let totalVisible = 0;
+function babyProductCard(m) {
+  const name = esc(m.name || m.product_name || "Baby Care Product");
+  const brand = esc(m.brand || m.manufacturer || "");
+  const pack = esc(m.pack_size || m.pack || "");
+  const qty = Number(m.quantity ?? m.stock_quantity ?? 0);
 
-    SCHEDULES.forEach(function (scheduleInfo) {
+  return `
+    <article class="product">
+      ${productImage(m, true)}
+      <h3>${name}</h3>
+      <p class="generic">${brand} ${pack}</p>
+      <div class="product-price">${money(m.selling_price)}</div>
+      <p class="stock-label">${qty > 0 ? "Available stock: " + qty : "Currently unavailable"}</p>
+      <button class="add-btn" type="button" data-baby-enquiry="${name}">
+        ENQUIRE ON WHATSAPP →
+      </button>
+    </article>`;
+}
 
-      const group = filtered.filter(function (medicine) {
-        return getSchedule(medicine) === scheduleInfo.key;
-      });
+function renderBabyCare() {
+  const grid = el("babyCategoryGrid");
+  const area = el("babyProductArea");
 
-      if (!group.length) return;
+  const categories = [...new Set(
+    babyProducts.map(m =>
+      String(m.subcategory || m.category || "Other").trim()
+    )
+  )].filter(Boolean);
 
-      totalVisible += group.length;
+  if (!babyProducts.length) {
+    grid.innerHTML = "";
+    area.innerHTML = '<div class="empty">No Baby Care products currently listed.</div>';
+    return;
+  }
 
-      const section = makeElement(
-        "section",
-        "drs-schedule-section"
-      );
+  if (!selectedBabyCategory || !categories.includes(selectedBabyCategory)) {
+    selectedBabyCategory = categories[0];
+  }
 
-      const heading = makeElement(
-        "div",
-        "drs-schedule-heading"
-      );
+  grid.innerHTML = categories.map(category => {
+    const count = babyProducts.filter(m =>
+      String(m.subcategory || m.category || "Other").trim() === category
+    ).length;
 
-      heading.append(
-        makeElement("h2", "", scheduleInfo.title),
-        makeElement("p", "", scheduleInfo.subtitle),
-        makeElement("p", "", scheduleInfo.description)
-      );
+    return `
+      <div class="baby-item ${selectedBabyCategory === category ? "active" : ""}">
+        <div class="emoji">${babyIcon(category)}</div>
+        <strong>${esc(category.toUpperCase())}</strong>
+        <small>${count} products</small>
+        <button type="button" data-baby-category="${esc(category)}">EXPLORE</button>
+      </div>`;
+  }).join("");
 
-      const medicineGrid = makeElement(
-        "div",
-        "drs-schedule-grid"
-      );
+  renderBabyProducts();
+}
 
-      group.forEach(function (medicine) {
-        medicineGrid.appendChild(
-          createMedicineCard(medicine)
-        );
-      });
+function renderBabyProducts() {
+  const area = el("babyProductArea");
 
-      section.append(heading, medicineGrid);
+  const items = babyProducts.filter(m =>
+    String(m.subcategory || m.category || "Other").trim() === selectedBabyCategory
+  );
 
-      grid.appendChild(section);
+  area.innerHTML = `
+    <h3 style="font-family:Georgia,serif;font-weight:normal;color:var(--navy);margin-bottom:17px">
+      ${esc(selectedBabyCategory)}
+    </h3>
+    <div class="product-grid">
+      ${items.length ? items.map(babyProductCard).join("") :
+        '<div class="empty">No products in this category.</div>'}
+    </div>`;
+}
+
+/* LOAD DATABASE */
+
+async function loadMedicines() {
+  const notice = el("catalogueNotice");
+  const container = el("scheduleContainer");
+
+  notice.textContent = "Connecting to DRS Pharmacy stock...";
+
+  try {
+    const response = await fetch(MEDICINE_API, {
+      method: "GET",
+      credentials: "same-origin",
+      headers: {"Accept":"application/json"}
     });
 
-    if (!totalVisible) {
-
-      grid.appendChild(
-        makeElement(
-          "div",
-          "drs-no-medicines",
-          "No matching medicines found."
-        )
-      );
+    if (!response.ok) {
+      throw new Error("Medicine API returned " + response.status);
     }
 
-    if (notice) {
-      notice.textContent =
-        totalVisible + " medicines found in DRS database.";
-    }
+    const data = await response.json();
 
-    // Baby Care comes immediately below Medicines.
+    const all = Array.isArray(data)
+      ? data
+      : (data.items || data.medicines || data.data || []);
+
+    medicines = all.filter(m =>
+      m && !isBabyProduct(m) && m.id !== undefined
+    );
+
+    babyProducts = Array.isArray(data.babyCare)
+      ? data.babyCare.filter(m => m && m.id !== undefined)
+      : all.filter(m => m && isBabyProduct(m));
+
+    notice.textContent =
+      medicines.length + " medicines and " +
+      babyProducts.length + " Baby Care products received from DRS database.";
+
+    renderMedicines();
+    renderBabyCare();
+
+  } catch (error) {
+    medicines = [];
+    babyProducts = [];
+
+    notice.textContent = "Unable to connect to live medicine stock.";
+    el("medicineCount").textContent = "Catalogue unavailable";
+
+    container.innerHTML = `
+      <div class="empty">
+        <strong>Medicine catalogue could not load.</strong><br>
+        Please check the public medicine API and database connection.<br>
+        Error: ${esc(error.message)}
+      </div>`;
+
     renderBabyCare();
   }
+}
 
-  /* ---------------------------------------------------------
-     LOAD FROM DATABASE API
-  --------------------------------------------------------- */
+/* CART */
 
-  async function loadMedicines() {
+function addToCart(id) {
+  const m = medicines.find(x => String(x.id) === String(id));
+  if (!m) return;
 
-    const notice = document.getElementById("catalogueNotice");
-    const grid = document.getElementById("medicineGrid");
+  const schedule = getSchedule(m);
 
-    if (notice) {
-      notice.textContent = "Loading DRS catalogue...";
-    }
-
-    if (grid) {
-      grid.replaceChildren(
-        makeElement(
-          "div",
-          "drs-no-medicines",
-          "Loading DRS catalogue..."
-        )
-      );
-    }
-
-    try {
-
-      const response = await fetch(DRS_MEDICINE_API, {
-        method: "GET",
-        cache: "no-store",
-        headers: {
-          "Accept": "application/json"
-        }
-      });
-
-      if (!response.ok) {
-        throw new Error("API error: " + response.status);
-      }
-
-      const data = await response.json();
-
-      let list = [];
-
-      if (Array.isArray(data)) {
-        list = data;
-      } else if (Array.isArray(data.medicines)) {
-        list = data.medicines;
-      } else if (Array.isArray(data.items)) {
-        list = data.items;
-      } else if (Array.isArray(data.data)) {
-        list = data.data;
-      }
-
-      catalogueMedicines = list.filter(function (product) {
-        return product && product.id;
-      });
-
-      if (typeof medicines !== "undefined") {
-        medicines = catalogueMedicines;
-      } else {
-        window.medicines = catalogueMedicines;
-      }
-
-      catalogueReady = true;
-
-      renderMedicines();
-
-    } catch (error) {
-
-      console.error("DRS Catalogue Error:", error);
-
-      if (notice) {
-        notice.textContent = "Unable to load DRS catalogue.";
-      }
-
-      if (grid) {
-
-        grid.replaceChildren(
-          makeElement(
-            "div",
-            "drs-no-medicines",
-            "Database connection failed. Please try again."
-          )
-        );
-      }
-    }
+  if (Boolean(Number(m.requires_prescription)) ||
+      ["G","H","H1","X","OTHER"].includes(schedule)) {
+    alert("This medicine requires pharmacist verification. Please contact DRS Pharmacy.");
+    return;
   }
 
-  /* ---------------------------------------------------------
-     INITIALIZE
-  --------------------------------------------------------- */
+  const available = Number(m.quantity || 0);
+  if (available <= 0) {
+    alert("This medicine is currently out of stock.");
+    return;
+  }
 
-  function initializeCatalogue() {
+  cart[id] = (cart[id] || 0) + 1;
 
-    const searchInput = document.getElementById("search");
+  if (cart[id] > available) {
+    cart[id] = available;
+    alert("Available stock limit reached.");
+  }
 
-    if (searchInput && !searchInput.dataset.drsSearchConnected) {
+  renderCart();
+  openCart();
+}
 
-      searchInput.dataset.drsSearchConnected = "true";
+function changeQty(id, delta) {
+  const m = medicines.find(x => String(x.id) === String(id));
+  if (!m) return;
 
-      searchInput.addEventListener("input", function () {
+  cart[id] = (cart[id] || 0) + delta;
 
-        if (catalogueReady) {
-          renderMedicines();
-        }
-      });
+  if (cart[id] <= 0) {
+    delete cart[id];
+  } else if (cart[id] > Number(m.quantity || 0)) {
+    cart[id] = Number(m.quantity || 0);
+    alert("Available stock limit reached.");
+  }
+
+  renderCart();
+}
+
+function renderCart() {
+  const box = el("cartItems");
+  box.innerHTML = "";
+
+  let total = 0;
+  let count = 0;
+
+  Object.keys(cart).forEach(id => {
+    const m = medicines.find(x => String(x.id) === String(id));
+    if (!m) return;
+
+    const qty = cart[id];
+    const price = Number(m.selling_price || 0);
+
+    total += qty * price;
+    count += qty;
+
+    const row = document.createElement("div");
+    row.className = "cart-row";
+
+    const info = document.createElement("div");
+    info.textContent = m.name + " · " + money(price);
+
+    const controls = document.createElement("div");
+    controls.className = "qty";
+
+    const minus = document.createElement("button");
+    minus.type = "button";
+    minus.textContent = "−";
+    minus.addEventListener("click", () => changeQty(id, -1));
+
+    const number = document.createElement("strong");
+    number.textContent = qty;
+
+    const plus = document.createElement("button");
+    plus.type = "button";
+    plus.textContent = "+";
+    plus.addEventListener("click", () => changeQty(id, 1));
+
+    controls.append(minus, number, plus);
+    row.append(info, controls);
+    box.append(row);
+  });
+
+  if (!count) {
+    box.innerHTML = '<p class="small">Your cart is empty. Explore medicines to get started.</p>';
+  }
+
+  el("cartCount").textContent = count;
+  el("cartTotal").textContent = total.toFixed(2);
+}
+
+function openCart() {
+  el("drawer").classList.add("open");
+  el("overlay").classList.add("open");
+}
+
+function closeCart() {
+  el("drawer").classList.remove("open");
+  el("overlay").classList.remove("open");
+}
+
+/* ORDER REQUEST */
+
+function submitOrder(e) {
+  e.preventDefault();
+
+  if (!Object.keys(cart).length) {
+    alert("Please add medicines first.");
+    return;
+  }
+
+  const name = el("customerName").value.trim();
+  const phone = el("customerPhone").value.trim();
+  const address = el("customerAddress").value.trim();
+
+  if (!/^[0-9]{10}$/.test(phone)) {
+    alert("Enter a valid 10-digit mobile number.");
+    return;
+  }
+
+  const lines = Object.keys(cart).map(id => {
+    const m = medicines.find(x => String(x.id) === String(id));
+    return m ? m.name + " x " + cart[id] + " = " +
+      money(Number(m.selling_price || 0) * cart[id]) : "";
+  }).filter(Boolean).join("\n");
+
+  const message =
+    "Hello DRS Pharmacy, I want to request these medicines:\n" +
+    lines + "\nName: " + name +
+    "\nMobile: " + phone +
+    "\nAddress: " + address;
+
+  window.open(
+    "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+/* PRESCRIPTION */
+
+function setupPrescription() {
+  const fileInput = el("prescriptionFile");
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files[0];
+
+    if (!file) {
+      el("fileName").textContent = "No file selected";
+      return;
     }
 
-    loadMedicines();
-  }
+    if (!["image/jpeg","image/png","application/pdf"].includes(file.type) ||
+        file.size > 5 * 1024 * 1024) {
+      alert("Select JPG, PNG or PDF up to 5 MB.");
+      fileInput.value = "";
+      el("fileName").textContent = "No file selected";
+      return;
+    }
 
-  window.loadMedicines = loadMedicines;
-  window.renderMedicines = renderMedicines;
-  window.isMedicineNotExpired = isMedicineNotExpired;
+    el("fileName").textContent =
+      "Selected: " + file.name + " · Attach manually in WhatsApp";
+  });
 
-  if (document.readyState === "loading") {
+  el("sendPrescriptionBtn").addEventListener("click", () => {
+    const patient = el("patientName").value.trim();
+    const mobile = el("patientMobile").value.trim();
 
-    document.addEventListener(
-      "DOMContentLoaded",
-      initializeCatalogue,
-      { once: true }
-    );
+    if (!patient || !/^[0-9]{10}$/.test(mobile) || !fileInput.files[0]) {
+      alert("Enter patient name, valid mobile number and select a file.");
+      return;
+    }
 
-  } else {
+    const message =
+      "Hello DRS Pharmacy,\nPatient: " + patient +
+      "\nMobile: " + mobile +
+      "\nI will attach my prescription file in this chat.";
 
-    initializeCatalogue();
-  }
+    window.location.href =
+      "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(message);
+  });
+}
 
-})();
+/* EVENT HANDLERS */
+
+function setupEvents() {
+  el("search").addEventListener("input", () => {
+    if (!el("search").value.trim()) expandedSchedules.clear();
+    renderMedicines();
+  });
+
+  el("scheduleContainer").addEventListener("click", e => {
+    const button = e.target.closest("[data-schedule]");
+    if (button) {
+      toggleSchedule(button.dataset.schedule);
+      return;
+    }
+
+    const addButton = e.target.closest("[data-add-id]");
+    if (addButton) addToCart(addButton.dataset.addId);
+  });
+
+  el("babyCategoryGrid").addEventListener("click", e => {
+    const button = e.target.closest("[data-baby-category]");
+    if (!button) return;
+
+    selectedBabyCategory = button.dataset.babyCategory;
+    renderBabyCare();
+  });
+
+  el("babyProductArea").addEventListener("click", e => {
+    const button = e.target.closest("[data-baby-enquiry]");
+    if (button) babyEnquiry(button.dataset.babyEnquiry);
+  });
+
+  el("openCartBtn").addEventListener("click", openCart);
+  el("closeCartBtn").addEventListener("click", closeCart);
+  el("overlay").addEventListener("click", closeCart);
+  el("orderForm").addEventListener("submit", submitOrder);
+
+  setupPrescription();
+}
+
+/* START */
+
+document.addEventListener("DOMContentLoaded", () => {
+  setupEvents();
+  renderCart();
+  loadMedicines();
+});
