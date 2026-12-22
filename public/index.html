@@ -24,6 +24,7 @@
   --muted:#687e87;
   --white:#fff;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'DM Sans',sans-serif;color:var(--text);background:#fff}
@@ -32,12 +33,27 @@ a{text-decoration:none;color:inherit}
 
 /* HEADER */
 header{
- position:sticky;top:0;z-index:99;background:#ffffffed;
+ position:sticky;
+ top:0;
+ z-index:99;
+ background:#ffffffed;
  backdrop-filter:blur(15px);
  border-bottom:1px solid #e8f0ef;
 }
-.navbar{height:82px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:11px}
+
+.navbar{
+ height:82px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
+
 .logo-icon{
  width:47px;
  height:47px;
@@ -46,6 +62,7 @@ header{
  display:grid;
  place-items:center;
  overflow:hidden;
+ flex-shrink:0;
 }
 
 .logo-icon img{
@@ -55,226 +72,568 @@ header{
  transform:scale(1.42);
  mix-blend-mode:normal;
 }
-.logo-text{font-family:Manrope;font-weight:800;font-size:17px;color:var(--navy);line-height:1.3}
-.logo-text small{display:block;font-size:10px;letter-spacing:2px;color:var(--teal)}
-nav{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:700}
-nav a:hover{color:var(--teal)}
-.nav-btn,.btn{
- display:inline-flex;align-items:center;justify-content:center;
- padding:14px 23px;border-radius:9px;background:var(--navy);
- color:white;font-weight:700;transition:.25s;
+
+.logo-text{
+ font-family:Manrope;
+ font-weight:800;
+ font-size:17px;
+ color:var(--navy);
+ line-height:1.3;
 }
-.nav-btn:hover,.btn:hover{background:var(--teal);transform:translateY(-2px)}
-.menu{display:none;background:none;border:0;font-size:27px;color:var(--navy)}
+
+.logo-text small{
+ display:block;
+ font-size:10px;
+ letter-spacing:2px;
+ color:var(--teal);
+}
+
+nav{
+ display:flex;
+ align-items:center;
+ gap:28px;
+ font-size:13px;
+ font-weight:700;
+}
+
+nav a:hover{color:var(--teal)}
+
+.nav-btn,.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:14px 23px;
+ border-radius:9px;
+ background:var(--navy);
+ color:white;
+ font-weight:700;
+ transition:.25s;
+}
+
+.nav-btn:hover,.btn:hover{
+ background:var(--teal);
+ transform:translateY(-2px);
+}
+
+.menu{
+ display:none;
+ background:none;
+ border:0;
+ font-size:27px;
+ color:var(--navy);
+}
 
 /* HERO */
 .hero{
  background:linear-gradient(120deg,#f0faf8,#f8fbff);
- padding:85px 0 75px;overflow:hidden;
+ padding:85px 0 75px;
+ overflow:hidden;
 }
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:55px}
+
+.hero-grid{
+ display:grid;
+ grid-template-columns:1.08fr .92fr;
+ align-items:center;
+ gap:55px;
+}
+
 .eyebrow{
- display:inline-block;color:var(--teal);font-weight:800;
- font-size:12px;letter-spacing:2px;text-transform:uppercase;
+ display:inline-block;
+ color:var(--teal);
+ font-weight:800;
+ font-size:12px;
+ letter-spacing:2px;
+ text-transform:uppercase;
  margin-bottom:20px;
 }
+
 .hero h1{
- font-family:Manrope;font-size:clamp(42px,5.3vw,67px);
- line-height:1.12;letter-spacing:-2.5px;color:var(--navy);
+ font-family:Manrope;
+ font-size:clamp(42px,5.3vw,67px);
+ line-height:1.12;
+ letter-spacing:-2.5px;
+ color:var(--navy);
  margin-bottom:23px;
 }
+
 .hero h1 span{color:var(--teal)}
-.hero-copy{font-size:16px;line-height:1.9;color:var(--muted);max-width:550px}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+
+.hero-copy{
+ font-size:16px;
+ line-height:1.9;
+ color:var(--muted);
+ max-width:550px;
+}
+
+.hero-actions{
+ display:flex;
+ gap:13px;
+ flex-wrap:wrap;
+ margin-top:30px;
+}
+
 .btn-green{background:var(--teal)}
 .btn-outline{background:white;color:var(--navy);border:1px solid #d6e5e3}
 .hero-note{font-size:12px;color:#81939a;margin-top:30px}
+
 .hero-art{
- min-height:390px;position:relative;display:grid;place-items:center;
+ min-height:390px;
+ position:relative;
+ display:grid;
+ place-items:center;
  background:radial-gradient(circle,#c8f0e5 0,#e6f8f3 48%,transparent 70%);
 }
+
 .health-card{
- width:90%;max-width:430px;background:white;border-radius:24px;
- padding:30px;box-shadow:0 25px 70px #073b4c1b;
+ width:90%;
+ max-width:430px;
+ background:white;
+ border-radius:24px;
+ padding:30px;
+ box-shadow:0 25px 70px #073b4c1b;
 }
-.health-card .cross{font-size:45px;color:var(--teal)}
-.health-card h3{font:800 25px Manrope;color:var(--navy);margin:16px 0}
-.health-card p{font-size:13px;line-height:1.8;color:var(--muted)}
+
+.health-card .cross{
+ width:75px;
+ height:75px;
+ object-fit:contain;
+}
+
+.health-card h3{
+ font:800 25px Manrope;
+ color:var(--navy);
+ margin:16px 0;
+}
+
+.health-card p{
+ font-size:13px;
+ line-height:1.8;
+ color:var(--muted);
+}
+
 .pulse{
- width:100%;height:100px;margin:20px 0;
- background:#eff9f6;border-radius:14px;padding:12px;
+ width:100%;
+ height:100px;
+ margin:20px 0;
+ background:#eff9f6;
+ border-radius:14px;
+ padding:12px;
 }
+
 .pulse svg{width:100%;height:100%}
+
 .float-tag{
- position:absolute;bottom:22px;right:0;background:white;
- padding:16px 20px;border-radius:13px;box-shadow:0 12px 30px #073b4c18;
- font-size:13px;font-weight:800;color:var(--navy)
+ position:absolute;
+ bottom:22px;
+ right:0;
+ background:white;
+ padding:16px 20px;
+ border-radius:13px;
+ box-shadow:0 12px 30px #073b4c18;
+ font-size:13px;
+ font-weight:800;
+ color:var(--navy);
 }
 
 /* TRUST STRIP */
-.trust{background:var(--navy);color:white;padding:24px 0}
-.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
-.trust-item strong{display:block;font:800 21px Manrope;color:#54d6b9;margin-bottom:5px}
-.trust-item span{font-size:12px;color:#d2e5e7}
+.trust{
+ background:var(--navy);
+ color:white;
+ padding:24px 0;
+}
+
+.trust-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+ text-align:center;
+}
+
+.trust-item strong{
+ display:block;
+ font:800 21px Manrope;
+ color:#54d6b9;
+ margin-bottom:5px;
+}
+
+.trust-item span{
+ font-size:12px;
+ color:#d2e5e7;
+}
 
 /* SECTIONS */
 section.content-section{padding:85px 0}
-.section-heading{text-align:center;max-width:650px;margin:0 auto 45px}
+
+.section-heading{
+ text-align:center;
+ max-width:650px;
+ margin:0 auto 45px;
+}
+
 .section-heading .eyebrow{margin-bottom:13px}
+
 .section-heading h2{
- font:800 clamp(30px,4vw,43px) Manrope;color:var(--navy);
- line-height:1.2;margin-bottom:15px
+ font:800 clamp(30px,4vw,43px) Manrope;
+ color:var(--navy);
+ line-height:1.2;
+ margin-bottom:15px;
 }
-.section-heading p{font-size:14px;line-height:1.8;color:var(--muted)}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+
+.section-heading p{
+ font-size:14px;
+ line-height:1.8;
+ color:var(--muted);
+}
+
+.service-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+
 .service-card{
- border:1px solid #e4efed;border-radius:18px;padding:30px;
- background:white;transition:.25s;
+ border:1px solid #e4efed;
+ border-radius:18px;
+ padding:30px;
+ background:white;
+ transition:.25s;
 }
-.service-card:hover{transform:translateY(-7px);box-shadow:0 18px 40px #073b4c12}
+
+.service-card:hover{
+ transform:translateY(-7px);
+ box-shadow:0 18px 40px #073b4c12;
+}
+
 .service-icon{
- width:55px;height:55px;border-radius:15px;background:var(--mint);
- display:grid;place-items:center;font-size:27px;color:var(--teal);
- margin-bottom:22px
+ width:55px;
+ height:55px;
+ border-radius:15px;
+ background:var(--mint);
+ display:grid;
+ place-items:center;
+ font-size:27px;
+ color:var(--teal);
+ margin-bottom:22px;
 }
-.service-card h3{font:800 20px Manrope;color:var(--navy);margin-bottom:12px}
-.service-card p{font-size:13px;line-height:1.85;color:var(--muted);min-height:95px}
-.service-card a{display:inline-block;margin-top:19px;color:var(--teal);font-size:12px;font-weight:800}
+
+.service-card h3{
+ font:800 20px Manrope;
+ color:var(--navy);
+ margin-bottom:12px;
+}
+
+.service-card p{
+ font-size:13px;
+ line-height:1.85;
+ color:var(--muted);
+ min-height:95px;
+}
+
+.service-card a{
+ display:inline-block;
+ margin-top:19px;
+ color:var(--teal);
+ font-size:12px;
+ font-weight:800;
+}
 
 /* DRS ULTRA PREMIUM SERVICE CARDS */
 .service-card.premium-card{
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
-  padding:34px 30px;
-  min-height:340px;
-  border:1px solid #dcefeb;
-  border-radius:24px;
-  background:linear-gradient(145deg,#ffffff 0%,#f0faf7 100%);
-  box-shadow:0 12px 35px rgba(7,59,76,.07);
-  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+ padding:34px 30px;
+ min-height:340px;
+ border:1px solid #dcefeb;
+ border-radius:24px;
+ background:linear-gradient(145deg,#ffffff 0%,#f0faf7 100%);
+ box-shadow:0 12px 35px rgba(7,59,76,.07);
+ transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
 }
+
 .premium-card:hover{
-  transform:translateY(-10px);
-  border-color:#13a58c;
-  box-shadow:0 24px 55px rgba(7,59,76,.15);
+ transform:translateY(-10px);
+ border-color:#13a58c;
+ box-shadow:0 24px 55px rgba(7,59,76,.15);
 }
+
 .premium-glow{
-  position:absolute;
-  width:190px;
-  height:190px;
-  right:-75px;
-  top:-80px;
-  border-radius:50%;
-  background:radial-gradient(circle,#b9f0df 0%,rgba(185,240,223,0) 70%);
-  z-index:-1;
+ position:absolute;
+ width:190px;
+ height:190px;
+ right:-75px;
+ top:-80px;
+ border-radius:50%;
+ background:radial-gradient(circle,#b9f0df 0%,rgba(185,240,223,0) 70%);
+ z-index:-1;
 }
+
 .premium-icon{
-  width:70px;
-  height:70px;
-  border-radius:21px;
-  background:linear-gradient(145deg,#13a58c,#087e9b);
-  color:white;
-  font-size:32px;
-  box-shadow:0 12px 25px rgba(19,165,140,.22);
+ width:70px;
+ height:70px;
+ border-radius:21px;
+ background:linear-gradient(145deg,#13a58c,#087e9b);
+ box-shadow:0 12px 25px rgba(19,165,140,.22);
+ overflow:hidden;
+ display:grid;
+ place-items:center;
 }
+
+.premium-icon img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ display:block;
+}
+
 .premium-label{
-  display:block;
-  margin:24px 0 10px;
-  color:#13a58c;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2px;
+ display:block;
+ margin:24px 0 10px;
+ color:#13a58c;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2px;
 }
+
 .premium-card h3{
-  font-size:23px;
-  margin-bottom:13px;
+ font-size:23px;
+ margin-bottom:13px;
 }
+
 .premium-card p{
-  min-height:75px;
-  font-size:14px;
+ min-height:75px;
+ font-size:14px;
 }
+
 .premium-link{
-  display:flex!important;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:23px!important;
-  padding:14px 17px;
-  border-radius:11px;
-  background:#073b4c;
-  color:white!important;
-  font-size:12px!important;
-  letter-spacing:.5px;
+ display:flex!important;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:23px!important;
+ padding:14px 17px;
+ border-radius:11px;
+ background:#073b4c;
+ color:white!important;
+ font-size:12px!important;
+ letter-spacing:.5px;
 }
+
 .premium-link span{
-  font-size:22px;
-  transition:transform .25s ease;
+ font-size:22px;
+ transition:transform .25s ease;
 }
-.premium-link:hover{
-  background:#13a58c;
-}
-.premium-link:hover span{
-  transform:translateX(5px);
-}
-@media(max-width:800px){
-  .service-card.premium-card{
-    min-height:0;
-    padding:29px 24px;
-  }
-  .premium-card p{min-height:0}
-}
+
+.premium-link:hover{background:#13a58c}
+.premium-link:hover span{transform:translateX(5px)}
 
 /* ABOUT */
 .about{background:#f1f9f7}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:65px;
+ align-items:center;
+}
+
 .about-visual{
  background:linear-gradient(145deg,#d6f4eb,#eaf7ff);
- min-height:340px;border-radius:24px;display:grid;place-items:center;
+ min-height:340px;
+ border-radius:24px;
+ display:grid;
+ place-items:center;
 }
+
 .about-symbol{
- width:180px;height:180px;border-radius:50%;background:white;
- display:grid;place-items:center;font-size:75px;color:var(--teal);
- box-shadow:0 20px 50px #073b4c15
+ width:180px;
+ height:180px;
+ border-radius:50%;
+ background:white;
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+ box-shadow:0 20px 50px #073b4c15;
 }
-.about-copy h2{font:800 40px Manrope;color:var(--navy);margin:14px 0 20px}
-.about-copy p{font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:15px}
-.check{margin:13px 0;font-size:14px;font-weight:700;color:var(--navy)}
+
+.about-symbol img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+
+.about-copy h2{
+ font:800 40px Manrope;
+ color:var(--navy);
+ margin:14px 0 20px;
+}
+
+.about-copy p{
+ font-size:14px;
+ line-height:1.9;
+ color:var(--muted);
+ margin-bottom:15px;
+}
+
+.check{
+ margin:13px 0;
+ font-size:14px;
+ font-weight:700;
+ color:var(--navy);
+}
+
 .check span{color:var(--teal);margin-right:9px}
 
 /* WHY */
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.why-card{padding:25px;background:#f6faf9;border-radius:15px}
-.why-card b{font:800 17px Manrope;color:var(--navy)}
-.why-card p{font-size:13px;line-height:1.8;color:var(--muted);margin-top:9px}
+.why-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+
+.why-card{
+ padding:25px;
+ background:#f6faf9;
+ border-radius:15px;
+}
+
+.why-card b{
+ font:800 17px Manrope;
+ color:var(--navy);
+}
+
+.why-card p{
+ font-size:13px;
+ line-height:1.8;
+ color:var(--muted);
+ margin-top:9px;
+}
 
 /* CTA */
-.cta{padding:65px 0;background:linear-gradient(110deg,var(--navy),#086d7c);color:white}
-.cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
-.cta h2{font:800 32px Manrope;margin-bottom:12px}
-.cta p{color:#d4e7e9;font-size:14px;line-height:1.7}
-.cta .btn{background:white;color:var(--navy);white-space:nowrap}
+.cta{
+ padding:65px 0;
+ background:linear-gradient(110deg,var(--navy),#086d7c);
+ color:white;
+}
+
+.cta-inner{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:30px;
+}
+
+.cta h2{
+ font:800 32px Manrope;
+ margin-bottom:12px;
+}
+
+.cta p{
+ color:#d4e7e9;
+ font-size:14px;
+ line-height:1.7;
+}
+
+.cta .btn{
+ background:white;
+ color:var(--navy);
+ white-space:nowrap;
+}
 
 /* CONTACT */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.contact-box{padding:30px;border:1px solid #e4efed;border-radius:17px}
-.contact-box h3{font:800 20px Manrope;color:var(--navy);margin-bottom:18px}
-.contact-box p{font-size:14px;color:var(--muted);line-height:2}
-.contact-box a.link{display:inline-block;color:var(--teal);font-weight:800;margin-top:17px}
-.contact-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.notice{font-size:11px;line-height:1.8;color:#82939a;margin-top:30px}
+.contact-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:25px;
+}
+
+.contact-box{
+ padding:30px;
+ border:1px solid #e4efed;
+ border-radius:17px;
+}
+
+.contact-box h3{
+ font:800 20px Manrope;
+ color:var(--navy);
+ margin-bottom:18px;
+}
+
+.contact-box p{
+ font-size:14px;
+ color:var(--muted);
+ line-height:2;
+}
+
+.contact-box a.link{
+ display:inline-block;
+ color:var(--teal);
+ font-weight:800;
+ margin-top:17px;
+}
+
+.contact-buttons{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:20px;
+}
+
+.notice{
+ font-size:11px;
+ line-height:1.8;
+ color:#82939a;
+ margin-top:30px;
+}
 
 /* FOOTER */
-footer{background:#062e3d;color:white;padding:45px 0 22px}
-.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px}
-footer h3{font:800 17px Manrope;margin-bottom:15px}
-footer p,footer a{font-size:12px;line-height:2;color:#c2d7da}
-footer a:hover{color:#53d4b6}
-.footer-bottom{border-top:1px solid #ffffff24;margin-top:30px;padding-top:20px;text-align:center;font-size:11px;color:#9fb9bd}
-.whatsapp-float{
- position:fixed;right:20px;bottom:20px;z-index:100;
- background:#18a96c;color:white;padding:15px 19px;border-radius:40px;
- font-weight:800;font-size:13px;box-shadow:0 8px 25px #0002
+footer{
+ background:#062e3d;
+ color:white;
+ padding:45px 0 22px;
 }
+
+.footer-grid{
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr;
+ gap:35px;
+}
+
+footer h3{
+ font:800 17px Manrope;
+ margin-bottom:15px;
+}
+
+footer p,footer a{
+ font-size:12px;
+ line-height:2;
+ color:#c2d7da;
+}
+
+footer a:hover{color:#53d4b6}
+
+.footer-bottom{
+ border-top:1px solid #ffffff24;
+ margin-top:30px;
+ padding-top:20px;
+ text-align:center;
+ font-size:11px;
+ color:#9fb9bd;
+}
+
+.whatsapp-float{
+ position:fixed;
+ right:20px;
+ bottom:20px;
+ z-index:100;
+ background:#18a96c;
+ color:white;
+ padding:15px 19px;
+ border-radius:40px;
+ font-weight:800;
+ font-size:13px;
+ box-shadow:0 8px 25px #0002;
+}
+
 /* DRS PREMIUM INTRO SLIDER */
 .intro-slider{
  display:flex;
@@ -295,21 +654,28 @@ footer a:hover{color:#53d4b6}
   scrollbar-width:none;
   -webkit-overflow-scrolling:touch;
  }
- .intro-slider::-webkit-scrollbar{
-  display:none;
- }
- .intro-slide{
-  min-height:520px;
- }
+
+ .intro-slider::-webkit-scrollbar{display:none}
+ .intro-slide{min-height:520px}
 }
+
 /* MOBILE */
 @media(max-width:800px){
  .navbar{height:70px}
+
  nav{
-  display:none;position:absolute;top:70px;left:0;width:100%;
-  background:white;padding:22px;flex-direction:column;align-items:stretch;
-  border-bottom:1px solid #e5efed
+  display:none;
+  position:absolute;
+  top:70px;
+  left:0;
+  width:100%;
+  background:white;
+  padding:22px;
+  flex-direction:column;
+  align-items:stretch;
+  border-bottom:1px solid #e5efed;
  }
+
  nav.open{display:flex}
  nav a{padding:9px}
  .menu{display:block}
@@ -331,6 +697,177 @@ footer a:hover{color:#53d4b6}
  .contact-grid{grid-template-columns:1fr}
  .footer-grid{grid-template-columns:1fr}
  .whatsapp-float{right:12px;bottom:12px}
+
+ .drs-slide{
+  padding:27px 22px;
+  min-height:0;
+ }
+}
+
+/* DRS LOGO IMAGE */
+.drs-brandmark{
+ width:110px;
+ height:110px;
+ border-radius:28px;
+ background:linear-gradient(145deg,#13a58c,#087e9b);
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+ box-shadow:0 15px 35px #073b4c22;
+}
+
+.drs-brandmark img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ display:block;
+}
+
+/* DRS INTRO SLIDER */
+.drs-slider-wrap{
+ max-width:1160px;
+ width:90%;
+ margin:auto;
+ position:relative;
+}
+
+.drs-slider{
+ display:flex;
+ overflow-x:auto;
+ scroll-snap-type:x mandatory;
+ scroll-behavior:smooth;
+ scrollbar-width:none;
+ border-radius:26px;
+}
+
+.drs-slider::-webkit-scrollbar{display:none}
+
+.drs-slide{
+ flex:0 0 100%;
+ min-width:100%;
+ scroll-snap-align:start;
+ min-height:490px;
+ background:white;
+ border-radius:26px;
+ padding:48px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ gap:35px;
+ box-sizing:border-box;
+}
+
+.drs-slide h2{
+ font:800 clamp(30px,4vw,48px) Manrope,sans-serif;
+ color:#073b4c;
+ line-height:1.15;
+ margin:12px 0 20px;
+}
+
+.drs-slide p{
+ font:400 16px/1.8 'DM Sans',sans-serif;
+ color:#687e87;
+}
+
+.drs-kicker{
+ color:#13a58c;
+ font-weight:800;
+ letter-spacing:2px;
+ font-size:12px;
+}
+
+.drs-visual{
+ min-height:330px;
+ border-radius:22px;
+ background:linear-gradient(140deg,#d5f5eb,#e6f5ff);
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+}
+
+.drs-visual img{
+ width:100%;
+ height:330px;
+ object-fit:cover;
+ border-radius:22px;
+}
+
+.drs-points{
+ display:grid;
+ gap:13px;
+ margin-top:22px;
+}
+
+.drs-point{
+ background:#f1f9f7;
+ border-radius:13px;
+ padding:15px 18px;
+ color:#073b4c;
+ font-weight:700;
+}
+
+.drs-point span{
+ color:#13a58c;
+ margin-right:9px;
+}
+
+.drs-controls{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:16px;
+ margin-top:22px;
+}
+
+.drs-arrow{
+ border:0;
+ background:#073b4c;
+ color:white;
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ font-size:23px;
+ cursor:pointer;
+}
+
+.drs-dots{
+ display:flex;
+ gap:9px;
+}
+
+.drs-dot{
+ width:9px;
+ height:9px;
+ border:0;
+ border-radius:20px;
+ background:#b8d8d1;
+ padding:0;
+ cursor:pointer;
+}
+
+.drs-dot.active{
+ width:27px;
+ background:#13a58c;
+}
+
+@media(max-width:800px){
+ .drs-slider-wrap{width:92%}
+
+ .drs-slide{
+  grid-template-columns:1fr;
+  gap:20px;
+  padding:27px 22px;
+  min-height:0;
+ }
+
+ .drs-slide h2{font-size:32px}
+ .drs-slide p{font-size:14px}
+ .drs-visual{min-height:210px}
+ .drs-controls{margin-top:17px}
+ .drs-brandmark{
+  width:110px;
+  height:110px;
+ }
 }
 </style>
 </head>
@@ -341,15 +878,15 @@ footer a:hover{color:#53d4b6}
  <div class="container navbar">
   <a href="#home" class="logo">
    <span class="logo-icon">
-  <img src="/assets/drs-logo.png" alt="DRS Logo">
-</span>
+    <img src="/assets/drs-logo.png" alt="DRS Logo">
+   </span>
    <span class="logo-text">DRS PATH LAB<small>AND PHARMACY</small></span>
   </a>
 
   <nav id="nav">
    <a href="#home">Home</a>
-   <a href="#services">Services</a> 
-    <a href="/pharmacy/">Pharmacy</a>
+   <a href="#services">Services</a>
+   <a href="/pharmacy/">Pharmacy</a>
    <a href="#about">About DRS</a>
    <a href="#contact">Contact</a>
    <a class="nav-btn" href="https://wa.me/919660073709">Enquiry Now</a>
@@ -361,38 +898,8 @@ footer a:hover{color:#53d4b6}
 
 <main>
 
-
 <!-- DRS PREMIUM INTRO SLIDER -->
 <section id="home" style="background:#f0faf8;padding:35px 0 45px;overflow:hidden;">
-  <style>
-    .drs-slider-wrap{max-width:1160px;width:90%;margin:auto;position:relative}
-    .drs-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:26px}
-    .drs-slider::-webkit-scrollbar{display:none}
-    .drs-slide{flex:0 0 100%;min-width:100%;scroll-snap-align:start;min-height:490px;background:white;border-radius:26px;padding:48px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;box-sizing:border-box}
-    .drs-slide h2{font:800 clamp(30px,4vw,48px) Manrope,sans-serif;color:#073b4c;line-height:1.15;margin:12px 0 20px}
-    .drs-slide p{font:400 16px/1.8 'DM Sans',sans-serif;color:#687e87}
-    .drs-kicker{color:#13a58c;font-weight:800;letter-spacing:2px;font-size:12px}
-    .drs-visual{min-height:330px;border-radius:22px;background:linear-gradient(140deg,#d5f5eb,#e6f5ff);display:grid;place-items:center;overflow:hidden}
-    .drs-visual img{width:100%;height:330px;object-fit:cover;border-radius:22px}
-    .drs-brandmark{width:110px;height:110px;border-radius:28px;background:linear-gradient(145deg,#13a58c,#087e9b);display:grid;place-items:center;color:white;font-size:55px;font-weight:800;box-shadow:0 15px 35px #073b4c22}
-    .drs-points{display:grid;gap:13px;margin-top:22px}
-    .drs-point{background:#f1f9f7;border-radius:13px;padding:15px 18px;color:#073b4c;font-weight:700}
-    .drs-point span{color:#13a58c;margin-right:9px}
-    .drs-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:22px}
-    .drs-arrow{border:0;background:#073b4c;color:white;width:42px;height:42px;border-radius:50%;font-size:23px;cursor:pointer}
-    .drs-dots{display:flex;gap:9px}
-    .drs-dot{width:9px;height:9px;border:0;border-radius:20px;background:#b8d8d1;padding:0;cursor:pointer}
-    .drs-dot.active{width:27px;background:#13a58c}
-    @media(max-width:800px){
-      .drs-slider-wrap{width:92%}
-      .drs-slide{grid-template-columns:1fr;gap:20px;padding:27px 22px;min-height:0}
-      .drs-slide h2{font-size:32px}
-      .drs-slide p{font-size:14px}
-      .drs-visual{min-height:210px}
-      .drs-visual img{height:210px}
-      .drs-controls{margin-top:17px}
-    }
-  </style>
 
   <div class="drs-slider-wrap">
     <div class="drs-slider" id="drsIntroSlider">
@@ -406,9 +913,12 @@ footer a:hover{color:#53d4b6}
           <p style="margin-top:20px;font-weight:800;color:#13a58c;">DRS PATH LAB & PHARMACY · JODHPUR</p>
           <a href="/discover/" style="display:inline-block;margin-top:22px;background:#13a58c;color:white;padding:14px 23px;border-radius:10px;font-weight:800;">Discover DRS →</a>
         </div>
+
         <div class="drs-visual">
           <div style="text-align:center;padding:25px;">
-            <div class="drs-brandmark">✚</div>
+            <div class="drs-brandmark">
+              <img src="/assets/drs-logo.png" alt="DRS Official Logo">
+            </div>
             <h3 style="font:800 24px Manrope;color:#073b4c;margin-top:20px;">DRS PATH LAB</h3>
             <p style="font-size:13px;letter-spacing:3px;font-weight:800;color:#13a58c;">AND PHARMACY</p>
           </div>
@@ -421,16 +931,20 @@ footer a:hover{color:#53d4b6}
           <span class="drs-kicker">ABOUT DRS</span>
           <h2>Your healthcare needs deserve attention.</h2>
           <p>DRS Path Lab & Pharmacy is based in Jodhpur, Rajasthan. Our aim is to make access to pharmacy support and diagnostic service information more convenient through clear communication and responsible assistance.</p>
+
           <div class="drs-points">
             <div class="drs-point"><span>✓</span> Clear service information</div>
             <div class="drs-point"><span>✓</span> Pharmacy enquiry assistance</div>
             <div class="drs-point"><span>✓</span> Diagnostic test coordination</div>
           </div>
         </div>
+
         <div class="drs-visual">
           <div style="text-align:center;padding:25px;">
-            <div style="font-size:100px;color:#13a58c;">✚</div>
-            <h3 style="font:800 25px Manrope;color:#073b4c;">Care with responsibility</h3>
+            <div class="drs-brandmark">
+              <img src="/assets/drs-logo.png" alt="DRS Official Logo">
+            </div>
+            <h3 style="font:800 25px Manrope;color:#073b4c;margin-top:20px;">Care with responsibility</h3>
             <p>Serving Jodhpur, Rajasthan</p>
           </div>
         </div>
@@ -442,17 +956,22 @@ footer a:hover{color:#53d4b6}
           <span class="drs-kicker">WHY CHOOSE DRS</span>
           <h2>Simple access. Responsible care.</h2>
           <p>We believe healthcare support should be clear, approachable and responsible.</p>
+
           <div class="drs-points">
             <div class="drs-point"><span>01 ·</span> Clear Communication</div>
             <div class="drs-point"><span>02 ·</span> Convenient Enquiries</div>
             <div class="drs-point"><span>03 ·</span> Local Assistance</div>
           </div>
+
           <a href="https://wa.me/919660073709" style="display:inline-block;margin-top:22px;background:#073b4c;color:white;padding:14px 23px;border-radius:10px;font-weight:800;">Connect with DRS →</a>
         </div>
+
         <div class="drs-visual">
           <div style="text-align:center;padding:25px;">
-            <div style="font-size:95px;color:#13a58c;">♥</div>
-            <h3 style="font:800 25px Manrope;color:#073b4c;">Your trust matters</h3>
+            <div class="drs-brandmark">
+              <img src="/assets/drs-logo.png" alt="DRS Official Logo">
+            </div>
+            <h3 style="font:800 25px Manrope;color:#073b4c;margin-top:20px;">Your trust matters</h3>
             <p>Clear information · Local support · Responsible care</p>
           </div>
         </div>
@@ -462,40 +981,80 @@ footer a:hover{color:#53d4b6}
 
     <div class="drs-controls">
       <button class="drs-arrow" type="button" onclick="drsMove(-1)" aria-label="Previous slide">‹</button>
+
       <div class="drs-dots">
         <button class="drs-dot active" onclick="drsGo(0)" aria-label="Slide 1"></button>
         <button class="drs-dot" onclick="drsGo(1)" aria-label="Slide 2"></button>
         <button class="drs-dot" onclick="drsGo(2)" aria-label="Slide 3"></button>
       </div>
+
       <button class="drs-arrow" type="button" onclick="drsMove(1)" aria-label="Next slide">›</button>
     </div>
   </div>
 
   <script>
     (function(){
-      const slider=document.getElementById('drsIntroSlider');
-      if(!slider)return;
-      const dots=document.querySelectorAll('.drs-dot');
+      const slider = document.getElementById('drsIntroSlider');
+      if(!slider) return;
+
+      const dots = document.querySelectorAll('.drs-dot');
+      let autoTimer = null;
+
       function current(){
-        return Math.round(slider.scrollLeft/slider.clientWidth);
+        return Math.round(slider.scrollLeft / slider.clientWidth);
       }
+
       function update(){
-        const index=current();
-        dots.forEach((dot,i)=>dot.classList.toggle('active',i===index));
+        const index = current();
+        dots.forEach((dot,i)=>{
+          dot.classList.toggle('active',i===index);
+        });
       }
-      window.drsGo=function(index){
-        slider.scrollTo({left:index*slider.clientWidth,behavior:'smooth'});
+
+      function goTo(index){
+        const safeIndex = (index + 3) % 3;
+        slider.scrollTo({
+          left:safeIndex * slider.clientWidth,
+          behavior:'smooth'
+        });
+      }
+
+      function startAutoSlide(){
+        clearInterval(autoTimer);
+        autoTimer = setInterval(function(){
+          goTo(current()+1);
+        },5000);
+      }
+
+      window.drsGo = function(index){
+        goTo(index);
+        startAutoSlide();
       };
-      window.drsMove=function(direction){
-        let next=current()+direction;
-        if(next<0)next=2;
-        if(next>2)next=0;
-        window.drsGo(next);
+
+      window.drsMove = function(direction){
+        goTo(current()+direction);
+        startAutoSlide();
       };
+
       slider.addEventListener('scroll',update);
       window.addEventListener('resize',update);
+
+      slider.addEventListener('mouseenter',function(){
+        clearInterval(autoTimer);
+      });
+
+      slider.addEventListener('mouseleave',startAutoSlide);
+
+      slider.addEventListener('touchstart',function(){
+        clearInterval(autoTimer);
+      },{passive:true});
+
+      slider.addEventListener('touchend',startAutoSlide,{passive:true});
+
+      startAutoSlide();
     })();
   </script>
+
 </section>
 <!-- END DRS PREMIUM INTRO SLIDER -->
 
@@ -509,6 +1068,7 @@ footer a:hover{color:#53d4b6}
 
 <section class="content-section" id="services">
  <div class="container">
+
   <div class="section-heading">
    <span class="eyebrow">OUR SERVICES</span>
    <h2>Healthcare support, made simpler.</h2>
@@ -517,44 +1077,51 @@ footer a:hover{color:#53d4b6}
 
   <div class="service-grid">
 
-  
-<!-- DRS PREMIUM SERVICE CARDS -->
-<article class="service-card premium-card">
-  <div class="premium-glow"></div>
-  <div class="service-icon premium-icon">✚</div>
-  <span class="premium-label">DIAGNOSTICS</span>
-  <h3>DRS Path Lab</h3>
-  <p>Explore diagnostic test information, indicative prices and online booking assistance.</p>
-  <a href="/test/" class="premium-link">EXPLORE PATH LAB <span>→</span></a>
-</article>
+   <!-- DRS PREMIUM SERVICE CARD 1 -->
+   <article class="service-card premium-card">
+    <div class="premium-glow"></div>
 
-<article class="service-card premium-card">
-  <div class="premium-glow"></div>
-  <div class="service-icon premium-icon">⚕</div>
-  <span class="premium-label">PHARMACY CARE</span>
-  <h3>DRS Pharmacy</h3>
-  <p>Explore medicines, check product availability, place enquiries and access prescription assistance.</p>
-  <a href="/pharmacy/" class="premium-link">EXPLORE PHARMACY <span>→</span></a>
-</article>
+    <div class="service-icon premium-icon">
+     <img src="/assets/drs-logo.png" alt="DRS Official Logo">
+    </div>
 
-<article class="service-card premium-card">
-  <div class="premium-glow"></div>
-  <div class="service-icon premium-icon">♥</div>
-  <span class="premium-label">HEALTH & WELLNESS</span>
-  <h3>DRS Health & Wellness</h3>
-  <p>Explore family wellness, diagnostic awareness and healthy living information.</p>
-  <a href="/discover/" class="premium-link">DISCOVER WELLNESS <span>→</span></a>
-</article>
-<!-- END DRS PREMIUM SERVICE CARDS -->
+    <span class="premium-label">DIAGNOSTICS</span>
+    <h3>DRS Path Lab</h3>
+    <p>Explore diagnostic test information, indicative prices and online booking assistance.</p>
+    <a href="/test/" class="premium-link">EXPLORE PATH LAB <span>→</span></a>
+   </article>
 
+   <!-- DRS PREMIUM SERVICE CARD 2 -->
+   <article class="service-card premium-card">
+    <div class="premium-glow"></div>
 
-</div>
+    <div class="service-icon premium-icon">
+     <img src="/assets/drs-logo.png" alt="DRS Official Logo">
+    </div>
+
+    <span class="premium-label">PHARMACY CARE</span>
+    <h3>DRS Pharmacy</h3>
+    <p>Explore medicines, check product availability, place enquiries and access prescription assistance.</p>
+    <a href="/pharmacy/" class="premium-link">EXPLORE PHARMACY <span>→</span></a>
+   </article>
+
+   <!-- DRS PREMIUM SERVICE CARD 3 -->
+   <article class="service-card premium-card">
+    <div class="premium-glow"></div>
+
+    <div class="service-icon premium-icon">
+     <img src="/assets/drs-logo.png" alt="DRS Official Logo">
+    </div>
+
+    <span class="premium-label">HEALTH & WELLNESS</span>
+    <h3>DRS Health & Wellness</h3>
+    <p>Explore family wellness, diagnostic awareness and healthy living information.</p>
+    <a href="/discover/" class="premium-link">DISCOVER WELLNESS <span>→</span></a>
+   </article>
+
+  </div>
  </div>
 </section>
-
-
-
-
 
 <section class="cta">
  <div class="container cta-inner">
@@ -568,6 +1135,7 @@ footer a:hover{color:#53d4b6}
 
 <section class="content-section" id="contact">
  <div class="container">
+
   <div class="section-heading">
    <span class="eyebrow">CONTACT US</span>
    <h2>We are here to help.</h2>
@@ -575,10 +1143,12 @@ footer a:hover{color:#53d4b6}
   </div>
 
   <div class="contact-grid">
+
    <div class="contact-box">
     <h3>DRS PATH LAB & PHARMACY</h3>
     <p>3/22 Sector 3 KBHB,<br>Jodhpur, Rajasthan</p>
     <p><strong>Phone:</strong> 9660073709</p>
+
     <div class="contact-buttons">
      <a class="btn btn-green" href="tel:+919660073709">Call Now</a>
      <a class="btn" href="https://wa.me/919660073709">WhatsApp</a>
@@ -588,11 +1158,13 @@ footer a:hover{color:#53d4b6}
    <div class="contact-box">
     <h3>Visit / Find Us</h3>
     <p>For current opening hours, service availability and directions, please contact our team.</p>
+
     <a class="link" target="_blank" rel="noopener"
- href="https://maps.app.goo.gl/eRQJBZ7PfSSZrwAV6?g_st=ic">
- OPEN GOOGLE MAPS →
-</a>
+       href="https://maps.app.goo.gl/eRQJBZ7PfSSZrwAV6?g_st=ic">
+       OPEN GOOGLE MAPS →
+    </a>
    </div>
+
   </div>
 
   <p class="notice">
@@ -600,6 +1172,7 @@ footer a:hover{color:#53d4b6}
    Website information is for general assistance and does not replace professional medical advice.
    Prescription medicines are supplied only after applicable prescription verification.
   </p>
+
  </div>
 </section>
 
@@ -607,36 +1180,45 @@ footer a:hover{color:#53d4b6}
 
 <footer>
  <div class="container">
+
   <div class="footer-grid">
+
    <div>
     <h3>DRS PATH LAB & PHARMACY</h3>
     <p>Your healthcare support partner in Jodhpur, Rajasthan.</p>
     <p>3/22 Sector 3 KBHB, Jodhpur</p>
     <p>Phone: 9660073709</p>
    </div>
+
    <div>
     <h3>Quick Links</h3>
     <p><a href="#home">Home</a></p>
     <p><a href="#services">Our Services</a></p>
-     <p><a href="/pharmacy/">Online DRS Pharmacy</a></p>
+    <p><a href="/pharmacy/">Online DRS Pharmacy</a></p>
     <p><a href="#about">About DRS</a></p>
     <p><a href="#contact">Contact</a></p>
    </div>
+
    <div>
     <h3>Connect With Us</h3>
     <p><a href="tel:+919660073709">Call DRS</a></p>
     <p><a href="https://wa.me/919660073709">WhatsApp</a></p>
     <p><a href="https://drspathlab.com">drspathlab.com</a></p>
    </div>
+
   </div>
 
   <div class="footer-bottom">
    © 2026 DRS PATH LAB & PHARMACY. All Rights Reserved.
   </div>
+
  </div>
 </footer>
 
-<a class="whatsapp-float" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20assistance." target="_blank" rel="noopener">WhatsApp Us</a>
+<a class="whatsapp-float"
+   href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20assistance."
+   target="_blank"
+   rel="noopener">WhatsApp Us</a>
 
 </body>
 </html>
