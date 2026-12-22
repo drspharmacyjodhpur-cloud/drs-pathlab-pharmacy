@@ -95,7 +95,7 @@ async function handle(req,env) {
     const medicineResult=await env.DB.prepare(`
       SELECT
         id,name,generic_name,manufacturer,batch_no,expiry,
-        quantity,selling_price,pack,mrp,
+        quantity,selling_price,pack,mrp,image_url,
         category,subcategory,drug_schedule,
         requires_prescription,
         CASE WHEN quantity>0 THEN 'In Stock'
@@ -125,6 +125,7 @@ async function handle(req,env) {
         selling_price,
         stock_quantity,
         source_url,
+        image_url,
         is_active
       FROM babycare_catalog
       WHERE is_active=1
@@ -159,6 +160,7 @@ async function handle(req,env) {
       drug_schedule:"",
       requires_prescription:0,
       source_url:x.source_url||"",
+      image_url:x.image_url||"",
       product_type:"BABY_CARE",
       stock_status:num(x.stock_quantity)>0?"In Stock":"Out of Stock"
     }));
