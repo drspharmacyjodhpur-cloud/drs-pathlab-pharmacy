@@ -1,8 +1,11 @@
 
 "use strict";
 
+/* DRS PHARMACY CONFIGURATION */
 const PHONE = "919660073709";
-const MEDICINE_API = "/api/public/medicines";
+
+const MEDICINE_API =
+  "https://drs-pharmacy-test.drspharmacyjodhpur.workers.dev/api/public/medicines";
 
 let medicines = [];
 let babyProducts = [];
@@ -13,17 +16,21 @@ let selectedBabyCategory = "";
 const el = id => document.getElementById(id);
 
 const SCHEDULES = [
-  {key:"OTC", title:"OTC · Non-prescription", description:"Non-prescription products, where correctly classified."},
-  {key:"G", title:"Schedule G", description:"Medical supervision and applicable label warnings."},
-  {key:"H", title:"Schedule H", description:"Prescription medicines. Valid prescription verification required."},
-  {key:"H1", title:"Schedule H1", description:"Additional prescription and record controls apply."},
-  {key:"X", title:"Schedule X", description:"Restricted medicines subject to applicable legal controls."},
-  {key:"OTHER", title:"Schedule not recorded", description:"Schedule information is not available. Verify before dispensing."}
+  {key:"OTC",title:"OTC · Non-prescription",description:"Non-prescription products, where correctly classified."},
+  {key:"G",title:"Schedule G",description:"Medical supervision and applicable label warnings."},
+  {key:"H",title:"Schedule H",description:"Prescription medicines. Valid prescription verification required."},
+  {key:"H1",title:"Schedule H1",description:"Additional prescription and record controls apply."},
+  {key:"X",title:"Schedule X",description:"Restricted medicines subject to applicable legal controls."},
+  {key:"OTHER",title:"Schedule not recorded",description:"Schedule information is not available. Verify before dispensing."}
 ];
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[c]);
 }
 
@@ -40,13 +47,15 @@ function isBabyProduct(m) {
 }
 
 function getSchedule(m) {
-  let raw = String(m.drug_schedule ?? m.schedule ?? m.schedule_type ?? "")
-    .trim().toUpperCase();
+  let raw = String(
+    m.drug_schedule ?? m.schedule ?? m.schedule_type ?? ""
+  ).trim().toUpperCase();
 
   raw = raw.replace(/^SCHEDULE\s*/, "").replace(/\s+/g, "");
 
   if (["OTC","NON-PRESCRIPTION","NONPRESCRIPTION"].includes(raw)) return "OTC";
   if (["G","H","H1","X"].includes(raw)) return raw;
+
   return "OTHER";
 }
 
@@ -77,6 +86,7 @@ function productVisual(m, baby = false) {
   if (/spray/.test(text)) return "🧴";
   if (/powder|sachet/.test(text)) return "📦";
   if (/soap/.test(text)) return "🧼";
+
   return "💊";
 }
 
@@ -90,7 +100,7 @@ function productImage(m, baby = false) {
       <div class="product-art">
         <span class="product-tag">${baby ? "BABY CARE" : "DRS PHARMACY"}</span>
         <img src="${esc(url)}" alt="${esc(title)}"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
         <span class="product-emoji" style="display:none">${emoji}</span>
       </div>`;
   }
@@ -116,12 +126,18 @@ function productCard(m) {
     Boolean(Number(m.requires_prescription)) ||
     ["G","H","H1","X","OTHER"].includes(schedule);
 
-  const button = qty > 0
-    ? `<button class="add-btn" type="button" data-add-id="${esc(id)}"
-         ${restricted ? 'disabled title="Pharmacist verification required"' : ""}>
-         ${restricted ? "PHARMACIST VERIFICATION REQUIRED" : "ADD TO CART +"}
-       </button>`
-    : `<button class="add-btn" disabled>OUT OF STOCK</button>`;
+  let button = "";
+
+  if (qty <= 0) {
+    button = `<button class="add-btn" disabled>OUT OF STOCK</button>`;
+  } else if (restricted) {
+    button = `<button class="add-btn" disabled>PHARMACIST VERIFICATION REQUIRED</button>`;
+  } else {
+    button = `
+      <button class="add-btn" type="button" data-add-id="${esc(id)}">
+        ADD TO CART +
+      </button>`;
+  }
 
   return `
     <article class="product">
@@ -129,7 +145,9 @@ function productCard(m) {
       <h3>${name}</h3>
       <p class="generic">${generic}</p>
       <div class="product-price">${money(price)}</div>
-      <p class="stock-label">${qty > 0 ? "Available stock: " + qty : "Currently unavailable"}</p>
+      <p class="stock-label">
+        ${qty > 0 ? "Available stock: " + qty : "Currently unavailable"}
+      </p>
       ${button}
     </article>`;
 }
@@ -137,8 +155,11 @@ function productCard(m) {
 /* MEDICINE SCHEDULE ACCORDION */
 
 function toggleSchedule(key) {
-  if (expandedSchedules.has(key)) expandedSchedules.delete(key);
-  else expandedSchedules.add(key);
+  if (expandedSchedules.has(key)) {
+    expandedSchedules.delete(key);
+  } else {
+    expandedSchedules.add(key);
+  }
 
   renderMedicines();
 }
@@ -149,14 +170,21 @@ function renderMedicines() {
 
   const filtered = medicines.filter(m => {
     const text = [
-      m.name, m.generic_name, m.manufacturer, m.batch_no,
-      m.drug_schedule, m.category, m.subcategory, m.pack
+      m.name,
+      m.generic_name,
+      m.manufacturer,
+      m.batch_no,
+      m.drug_schedule,
+      m.category,
+      m.subcategory,
+      m.pack
     ].join(" ").toLowerCase();
 
     return text.includes(search);
   });
 
-  el("medicineCount").textContent = filtered.length + " medicines found";
+  el("medicineCount").textContent =
+    filtered.length + " medicines found";
 
   if (!filtered.length) {
     container.innerHTML =
@@ -167,6 +195,7 @@ function renderMedicines() {
   if (search) {
     SCHEDULES.forEach(s => {
       const has = filtered.some(m => getSchedule(m) === s.key);
+
       if (has) expandedSchedules.add(s.key);
       else expandedSchedules.delete(s.key);
     });
@@ -174,6 +203,7 @@ function renderMedicines() {
 
   container.innerHTML = SCHEDULES.map(s => {
     const items = filtered.filter(m => getSchedule(m) === s.key);
+
     if (!items.length) return "";
 
     const isOpen = expandedSchedules.has(s.key);
@@ -190,6 +220,7 @@ function renderMedicines() {
           </span>
           <span class="arrow">⌄</span>
         </button>
+
         ${isOpen ? `
           <div class="schedule-content">
             <div class="product-grid">
@@ -204,6 +235,7 @@ function renderMedicines() {
 
 function babyIcon(category) {
   const c = category.toLowerCase();
+
   if (c.includes("diaper")) return "🧷";
   if (c.includes("cream")) return "🧴";
   if (c.includes("lotion")) return "🧴";
@@ -212,11 +244,13 @@ function babyIcon(category) {
   if (c.includes("soap")) return "🧼";
   if (c.includes("wipe")) return "🧻";
   if (c.includes("shampoo")) return "🧴";
+
   return "👶";
 }
 
 function babyEnquiry(name) {
-  const message = "Hello DRS Pharmacy, I want to enquire about " +
+  const message =
+    "Hello DRS Pharmacy, I want to enquire about " +
     name + ". Please share availability and price.";
 
   window.open(
@@ -237,8 +271,11 @@ function babyProductCard(m) {
       <h3>${name}</h3>
       <p class="generic">${brand} ${pack}</p>
       <div class="product-price">${money(m.selling_price)}</div>
-      <p class="stock-label">${qty > 0 ? "Available stock: " + qty : "Currently unavailable"}</p>
-      <button class="add-btn" type="button" data-baby-enquiry="${name}">
+      <p class="stock-label">
+        ${qty > 0 ? "Available stock: " + qty : "Currently unavailable"}
+      </p>
+      <button class="add-btn" type="button"
+        data-baby-enquiry="${name}">
         ENQUIRE ON WHATSAPP →
       </button>
     </article>`;
@@ -256,11 +293,13 @@ function renderBabyCare() {
 
   if (!babyProducts.length) {
     grid.innerHTML = "";
-    area.innerHTML = '<div class="empty">No Baby Care products currently listed.</div>';
+    area.innerHTML =
+      '<div class="empty">No Baby Care products currently listed.</div>';
     return;
   }
 
-  if (!selectedBabyCategory || !categories.includes(selectedBabyCategory)) {
+  if (!selectedBabyCategory ||
+      !categories.includes(selectedBabyCategory)) {
     selectedBabyCategory = categories[0];
   }
 
@@ -274,7 +313,8 @@ function renderBabyCare() {
         <div class="emoji">${babyIcon(category)}</div>
         <strong>${esc(category.toUpperCase())}</strong>
         <small>${count} products</small>
-        <button type="button" data-baby-category="${esc(category)}">EXPLORE</button>
+        <button type="button"
+          data-baby-category="${esc(category)}">EXPLORE</button>
       </div>`;
   }).join("");
 
@@ -293,12 +333,13 @@ function renderBabyProducts() {
       ${esc(selectedBabyCategory)}
     </h3>
     <div class="product-grid">
-      ${items.length ? items.map(babyProductCard).join("") :
-        '<div class="empty">No products in this category.</div>'}
+      ${items.length
+        ? items.map(babyProductCard).join("")
+        : '<div class="empty">No products in this category.</div>'}
     </div>`;
 }
 
-/* LOAD DATABASE */
+/* LOAD MEDICINES FROM WORKER API */
 
 async function loadMedicines() {
   const notice = el("catalogueNotice");
@@ -309,7 +350,6 @@ async function loadMedicines() {
   try {
     const response = await fetch(MEDICINE_API, {
       method: "GET",
-      credentials: "same-origin",
       headers: {"Accept":"application/json"}
     });
 
@@ -342,17 +382,20 @@ async function loadMedicines() {
     medicines = [];
     babyProducts = [];
 
-    notice.textContent = "Unable to connect to live medicine stock.";
+    notice.textContent =
+      "Unable to load medicines. Please check API connection.";
+
     el("medicineCount").textContent = "Catalogue unavailable";
 
     container.innerHTML = `
       <div class="empty">
         <strong>Medicine catalogue could not load.</strong><br>
-        Please check the public medicine API and database connection.<br>
-        Error: ${esc(error.message)}
+        Error: ${esc(error.message)}<br>
+        Please check the Worker API CORS settings.
       </div>`;
 
     renderBabyCare();
+    console.error("DRS Medicine API Error:", error);
   }
 }
 
@@ -360,6 +403,7 @@ async function loadMedicines() {
 
 function addToCart(id) {
   const m = medicines.find(x => String(x.id) === String(id));
+
   if (!m) return;
 
   const schedule = getSchedule(m);
@@ -371,6 +415,7 @@ function addToCart(id) {
   }
 
   const available = Number(m.quantity || 0);
+
   if (available <= 0) {
     alert("This medicine is currently out of stock.");
     return;
@@ -389,6 +434,7 @@ function addToCart(id) {
 
 function changeQty(id, delta) {
   const m = medicines.find(x => String(x.id) === String(id));
+
   if (!m) return;
 
   cart[id] = (cart[id] || 0) + delta;
@@ -412,6 +458,7 @@ function renderCart() {
 
   Object.keys(cart).forEach(id => {
     const m = medicines.find(x => String(x.id) === String(id));
+
     if (!m) return;
 
     const qty = cart[id];
@@ -448,7 +495,8 @@ function renderCart() {
   });
 
   if (!count) {
-    box.innerHTML = '<p class="small">Your cart is empty. Explore medicines to get started.</p>';
+    box.innerHTML =
+      '<p class="small">Your cart is empty. Explore medicines to get started.</p>';
   }
 
   el("cartCount").textContent = count;
@@ -486,13 +534,17 @@ function submitOrder(e) {
 
   const lines = Object.keys(cart).map(id => {
     const m = medicines.find(x => String(x.id) === String(id));
-    return m ? m.name + " x " + cart[id] + " = " +
-      money(Number(m.selling_price || 0) * cart[id]) : "";
+
+    return m
+      ? m.name + " x " + cart[id] + " = " +
+        money(Number(m.selling_price || 0) * cart[id])
+      : "";
   }).filter(Boolean).join("\n");
 
   const message =
     "Hello DRS Pharmacy, I want to request these medicines:\n" +
-    lines + "\nName: " + name +
+    lines +
+    "\nName: " + name +
     "\nMobile: " + phone +
     "\nAddress: " + address;
 
@@ -502,7 +554,7 @@ function submitOrder(e) {
   );
 }
 
-/* PRESCRIPTION */
+/* PRESCRIPTION ASSISTANCE */
 
 function setupPrescription() {
   const fileInput = el("prescriptionFile");
@@ -550,23 +602,31 @@ function setupPrescription() {
 
 function setupEvents() {
   el("search").addEventListener("input", () => {
-    if (!el("search").value.trim()) expandedSchedules.clear();
+    if (!el("search").value.trim()) {
+      expandedSchedules.clear();
+    }
+
     renderMedicines();
   });
 
   el("scheduleContainer").addEventListener("click", e => {
-    const button = e.target.closest("[data-schedule]");
-    if (button) {
-      toggleSchedule(button.dataset.schedule);
+    const scheduleButton = e.target.closest("[data-schedule]");
+
+    if (scheduleButton) {
+      toggleSchedule(scheduleButton.dataset.schedule);
       return;
     }
 
     const addButton = e.target.closest("[data-add-id]");
-    if (addButton) addToCart(addButton.dataset.addId);
+
+    if (addButton) {
+      addToCart(addButton.dataset.addId);
+    }
   });
 
   el("babyCategoryGrid").addEventListener("click", e => {
     const button = e.target.closest("[data-baby-category]");
+
     if (!button) return;
 
     selectedBabyCategory = button.dataset.babyCategory;
@@ -575,7 +635,10 @@ function setupEvents() {
 
   el("babyProductArea").addEventListener("click", e => {
     const button = e.target.closest("[data-baby-enquiry]");
-    if (button) babyEnquiry(button.dataset.babyEnquiry);
+
+    if (button) {
+      babyEnquiry(button.dataset.babyEnquiry);
+    }
   });
 
   el("openCartBtn").addEventListener("click", openCart);
@@ -586,7 +649,7 @@ function setupEvents() {
   setupPrescription();
 }
 
-/* START */
+/* INITIALISE */
 
 document.addEventListener("DOMContentLoaded", () => {
   setupEvents();
