@@ -4,126 +4,674 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082f3d">
 <title>DRS Pharmacy Admin</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;font-family:Arial;color:#17324d}
-header{background:#0b3545;color:white;padding:20px;font-size:22px;font-weight:bold}
-main{padding:18px;max-width:1000px;margin:auto}
-.card{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 2px 10px #0001}
-input,button{padding:13px;border-radius:8px;border:1px solid #ccd5df;width:100%;margin:7px 0;font-size:16px}
-button{background:#087e8b;color:white;border:0;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.stat{background:#e4f5f5;padding:16px;border-radius:10px}
+body{
+ margin:0;
+ background:#f1f5f9;
+ font-family:Arial,sans-serif;
+ color:#17324d
+}
+header{
+ background:#082f3d;
+ color:white;
+ padding:20px;
+ font-size:21px;
+ font-weight:bold
+}
+main{
+ padding:16px;
+ max-width:1100px;
+ margin:auto
+}
+.card{
+ background:white;
+ padding:18px;
+ border-radius:14px;
+ margin:14px 0;
+ box-shadow:0 2px 12px #0001
+}
+h2{margin-top:0;font-size:20px}
+input,button,select{
+ padding:13px;
+ border-radius:8px;
+ border:1px solid #ccd5df;
+ width:100%;
+ margin:7px 0;
+ font-size:15px
+}
+button{
+ background:#087e8b;
+ color:white;
+ border:0;
+ font-weight:bold;
+ cursor:pointer
+}
+button.secondary{background:#244b60}
+button.dark{background:#082f3d}
+button:disabled{opacity:.5}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+ gap:10px
+}
+.stat{
+ background:#e4f5f5;
+ padding:15px;
+ border-radius:10px
+}
 .small{font-size:13px;color:#607080}
+.upload-box{
+ border:2px dashed #079b83;
+ background:#f2fbf9;
+ border-radius:12px;
+ padding:20px;
+ text-align:center;
+ margin:12px 0
+}
+.upload-icon{font-size:38px}
+.upload-actions{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+ gap:8px
+}
+.upload-actions label{
+ display:block;
+ padding:14px 8px;
+ border-radius:9px;
+ background:#087e8b;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ font-size:14px
+}
+.upload-actions input{display:none}
+#filePreview{
+ width:100%;
+ max-height:400px;
+ object-fit:contain;
+ border-radius:10px;
+ margin-top:12px
+}
+.file-info{
+ background:#eef4f7;
+ border-radius:8px;
+ padding:12px;
+ margin-top:10px;
+ text-align:left;
+ overflow-wrap:anywhere
+}
+.status{
+ padding:12px;
+ background:#edf6f7;
+ border-radius:8px;
+ margin:10px 0;
+ font-size:14px
+}
+.warning{
+ background:#fff5df;
+ color:#79520b;
+ padding:12px;
+ border-radius:8px;
+ font-size:13px
+}
+.success{
+ background:#e8f7ed;
+ color:#176638;
+ padding:12px;
+ border-radius:8px
+}
+.hidden{display:none!important}
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:13px;
+ margin-top:10px
+}
+th,td{
+ border:1px solid #dce4e9;
+ padding:9px;
+ text-align:left
+}
+th{background:#edf4f6}
+.table-wrap{overflow-x:auto}
+.section-label{
+ font-size:12px;
+ color:#607080;
+ font-weight:bold;
+ text-transform:uppercase;
+ letter-spacing:.5px
+}
+@media(max-width:500px){
+ main{padding:10px}
+ .card{padding:14px}
+ header{font-size:17px}
+}
 </style>
 </head>
+
 <body>
+
 <header>DRS PATH LAB & PHARMACY — ADMIN</header>
+
 <main>
+
+<!-- LOGIN -->
 <div class="card" id="login">
-<h2>Admin Login</h2>
-<input id="username" placeholder="Username" autocomplete="username">
-<input id="password" type="password" placeholder="Password" autocomplete="current-password">
-<button onclick="login()">Login</button>
-<p id="message" class="small"></p>
+ <h2>Admin Login</h2>
+ <input id="username" placeholder="Username" autocomplete="username">
+ <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+ <button onclick="login()">Login</button>
+ <p id="message" class="small"></p>
 </div>
 
 <div id="panel" hidden>
+
+<!-- DASHBOARD -->
 <div class="card">
-<h2>Dashboard</h2>
-<div class="grid">
-<div class="stat">Today's Sales<h2 id="sales">—</h2></div>
-<div class="stat">Total Bills<h2 id="bills">—</h2></div>
-<div class="stat">Low Stock<h2 id="low">—</h2></div>
-<div class="stat">Expiry Alert<h2 id="expiry">—</h2></div>
-</div>
-<button onclick="dashboard()">Refresh Dashboard</button>
-<button onclick="logout()">Logout</button>
+ <h2>Dashboard</h2>
+ <div class="grid">
+  <div class="stat">Today's Sales<h2 id="sales">—</h2></div>
+  <div class="stat">Total Bills<h2 id="bills">—</h2></div>
+  <div class="stat">Low Stock<h2 id="low">—</h2></div>
+  <div class="stat">Expiry Alert<h2 id="expiry">—</h2></div>
+ </div>
+ <button onclick="dashboard()">Refresh Dashboard</button>
+ <button class="secondary" onclick="logout()">Logout</button>
 </div>
 
-<div class="card">
-<h2>Add Medicine</h2>
-<input id="mname" placeholder="Medicine Name">
-<input id="batch" placeholder="Batch Number">
-<input id="exp" type="date">
-<input id="price" type="number" placeholder="Selling Price">
-<input id="qty" type="number" placeholder="Quantity">
-<input id="reorder" type="number" placeholder="Reorder Level">
-<button onclick="addMedicine()">Save Medicine</button>
-<p id="medicineMsg" class="small"></p>
+<!-- PURCHASE INVOICE UPLOAD -->
+<div class="card" id="purchaseUpload">
+
+ <div class="section-label">Purchase Management</div>
+ <h2>Upload Supplier Invoice</h2>
+
+ <p class="small">
+ Upload your medicine purchase bill. The system will read invoice details
+ and prepare medicine entries for inventory.
+ </p>
+
+ <div class="upload-box">
+  <div class="upload-icon">📄</div>
+  <h3>Upload Purchase Bill</h3>
+  <p class="small">Select a bill photo or PDF from your phone or computer.</p>
+
+  <div class="upload-actions">
+
+   <label>
+    📷 Take Photo
+    <input
+     id="cameraFile"
+     type="file"
+     accept="image/*"
+     capture="environment"
+     onchange="selectInvoice(this)">
+   </label>
+
+   <label>
+    🖼️ Gallery
+    <input
+     id="galleryFile"
+     type="file"
+     accept="image/*"
+     onchange="selectInvoice(this)">
+   </label>
+
+   <label>
+    📑 Upload PDF
+    <input
+     id="pdfFile"
+     type="file"
+     accept="application/pdf,.pdf"
+     onchange="selectInvoice(this)">
+   </label>
+
+  </div>
+
+  <div id="fileDetails" class="file-info hidden"></div>
+
+  <img id="filePreview" class="hidden" alt="Invoice preview">
+
+  <div id="pdfPreview" class="status hidden">
+   📑 PDF selected. File is ready for invoice scanning.
+  </div>
+
+  <button id="scanButton" class="dark hidden" onclick="scanInvoice()">
+   Scan Invoice & Extract Details
+  </button>
+
+  <button class="secondary hidden" id="removeFile" onclick="clearInvoice()">
+   Remove Selected File
+  </button>
+ </div>
+
+ <div class="warning">
+  <strong>Important:</strong> Scanned invoice details should be reviewed
+  before saving. Inventory will only be updated after confirmation.
+ </div>
+
+ <div id="scanStatus" class="status hidden"></div>
+
+ <!-- OCR RESULT -->
+ <div id="invoiceReview" class="hidden">
+
+  <h3>Extracted Invoice Details</h3>
+
+  <input id="reviewSupplier" placeholder="Supplier Name">
+  <input id="reviewInvoiceNo" placeholder="Invoice Number">
+  <input id="reviewInvoiceDate" type="date">
+  <input id="reviewTotal" type="number" step="0.01" placeholder="Invoice Total">
+
+  <h3>Medicine Items</h3>
+
+  <p class="small">
+   Verify medicine name, batch, expiry, quantity, free quantity,
+   purchase rate, GST and MRP before confirming.
+  </p>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Medicine</th>
+      <th>Batch</th>
+      <th>Expiry</th>
+      <th>Qty</th>
+      <th>Free</th>
+      <th>Rate</th>
+      <th>GST%</th>
+      <th>MRP</th>
+     </tr>
+    </thead>
+    <tbody id="reviewItems">
+    </tbody>
+   </table>
+  </div>
+
+  <div class="warning">
+   Review all extracted details carefully. Do not confirm an invoice
+   if the medicine, batch, quantity or rate is incorrect.
+  </div>
+
+  <button onclick="confirmInvoice()" id="confirmInvoiceButton">
+   Confirm Invoice & Update Inventory
+  </button>
+
+  <p id="confirmStatus" class="small"></p>
+
+ </div>
+
 </div>
 
+<!-- ADD MEDICINE -->
 <div class="card">
-<h2>Medicine Stock</h2>
-<input id="search" placeholder="Search medicine" oninput="medicines()">
-<div id="stock"></div>
+ <h2>Add Medicine</h2>
+ <input id="mname" placeholder="Medicine Name">
+ <input id="batch" placeholder="Batch Number">
+ <input id="exp" type="date">
+ <input id="price" type="number" placeholder="Selling Price">
+ <input id="qty" type="number" placeholder="Quantity">
+ <input id="reorder" type="number" placeholder="Reorder Level">
+ <button onclick="addMedicine()">Save Medicine</button>
+ <p id="medicineMsg" class="small"></p>
 </div>
 
+<!-- MEDICINE STOCK -->
 <div class="card">
-<h2>Recent Invoices</h2>
-<button onclick="invoices()">Load Invoices</button>
-<div id="invoiceList"></div>
+ <h2>Medicine Stock</h2>
+ <input id="search" placeholder="Search medicine" oninput="medicines()">
+ <div id="stock"></div>
 </div>
+
+<!-- RECENT INVOICES -->
+<div class="card">
+ <h2>Recent Purchase Invoices</h2>
+ <button onclick="invoices()">Load Invoices</button>
+ <div id="invoiceList"></div>
+</div>
+
 </div>
 </main>
+
 <script>
+
+let selectedInvoiceFile = null;
+let extractedInvoiceData = null;
+
 async function api(path,options={}){
- const r=await fetch(path,{credentials:"same-origin",...options,
- headers:{"Content-Type":"application/json",...(options.headers||{})}});
+
+ const r=await fetch(path,{
+  credentials:"same-origin",
+  ...options,
+  headers:{
+   ...(options.body instanceof FormData ? {} : {"Content-Type":"application/json"}),
+   ...(options.headers||{})
+  }
+ });
+
  const data=await r.json();
+
  if(!r.ok)throw Error(data.error||"Request failed");
+
  return data;
 }
+
 async function login(){
+
  const message=document.getElementById("message");
+
  try{
- await api("/api/auth/login",{method:"POST",body:JSON.stringify({
- username:document.getElementById("username").value,
- password:document.getElementById("password").value
- })});
- document.getElementById("login").hidden=true;
- document.getElementById("panel").hidden=false;
- await dashboard();
- }catch(e){message.textContent=e.message;}
+
+  await api("/api/auth/login",{
+   method:"POST",
+   body:JSON.stringify({
+    username:document.getElementById("username").value,
+    password:document.getElementById("password").value
+   })
+  });
+
+  document.getElementById("login").hidden=true;
+  document.getElementById("panel").hidden=false;
+
+  await dashboard();
+
+ }catch(e){
+
+  message.textContent=e.message;
+
+ }
+
 }
+
 async function dashboard(){
+
  try{
- const d=await api("/api/dashboard");
- document.getElementById("sales").textContent="₹"+Number(d.sales.total).toFixed(2);
- document.getElementById("bills").textContent=d.sales.bills;
- document.getElementById("low").textContent=d.low;
- document.getElementById("expiry").textContent=d.exp;
- }catch(e){alert(e.message);}
+
+  const d=await api("/api/dashboard");
+
+  document.getElementById("sales").textContent=
+   "₹"+Number(d.sales.total).toFixed(2);
+
+  document.getElementById("bills").textContent=d.sales.bills;
+  document.getElementById("low").textContent=d.low;
+  document.getElementById("expiry").textContent=d.exp;
+
+ }catch(e){
+
+  alert(e.message);
+
+ }
+
 }
+
 async function addMedicine(){
+
  try{
- await api("/api/medicines",{method:"POST",body:JSON.stringify({
- name:mname.value,batch_no:batch.value,expiry:exp.value,
- selling_price:Number(price.value),quantity:Number(qty.value),
- reorder_level:Number(reorder.value)
- })});
- medicineMsg.textContent="Medicine saved successfully";
- medicines();
- }catch(e){medicineMsg.textContent=e.message;}
+
+  await api("/api/medicines",{
+   method:"POST",
+   body:JSON.stringify({
+    name:document.getElementById("mname").value,
+    batch_no:document.getElementById("batch").value,
+    expiry:document.getElementById("exp").value,
+    selling_price:Number(document.getElementById("price").value),
+    quantity:Number(document.getElementById("qty").value),
+    reorder_level:Number(document.getElementById("reorder").value)
+   })
+  });
+
+  document.getElementById("medicineMsg").textContent=
+   "Medicine saved successfully";
+
+  medicines();
+
+ }catch(e){
+
+  document.getElementById("medicineMsg").textContent=e.message;
+
+ }
+
 }
+
 async function medicines(){
+
  try{
- const d=await api("/api/medicines?q="+encodeURIComponent(search.value));
- stock.innerHTML=d.items.map(m=>`<p>${safe(m.name)} | Batch: ${safe(m.batch_no)} | Qty: ${m.quantity}</p>`).join("")||"No medicines";
- }catch(e){stock.textContent=e.message;}
+
+  const q=document.getElementById("search").value;
+
+  const d=await api("/api/medicines?q="+encodeURIComponent(q));
+
+  document.getElementById("stock").innerHTML=
+   d.items.map(m=>`
+    <p>
+     <strong>${safe(m.name)}</strong>
+     | Batch: ${safe(m.batch_no)}
+     | Qty: ${safe(m.quantity)}
+    </p>
+   `).join("")||"No medicines";
+
+ }catch(e){
+
+  document.getElementById("stock").textContent=e.message;
+
+ }
+
 }
+
 async function invoices(){
+
  try{
- const d=await api("/api/invoices");
- invoiceList.innerHTML=d.items.slice(0,30).map(x=>`<p>${safe(x.invoice_no)} | ${safe(x.customer_name)} | ₹${x.grand_total}</p>`).join("");
- }catch(e){invoiceList.textContent=e.message;}
+
+  const d=await api("/api/invoices");
+
+  document.getElementById("invoiceList").innerHTML=
+   d.items.slice(0,30).map(x=>`
+    <p>
+     <strong>${safe(x.invoice_no)}</strong>
+     | ${safe(x.customer_name)}
+     | ₹${safe(x.grand_total)}
+    </p>
+   `).join("")||"No invoices found";
+
+ }catch(e){
+
+  document.getElementById("invoiceList").textContent=e.message;
+
+ }
+
 }
+
+/* INVOICE FILE SELECTION */
+
+function selectInvoice(input){
+
+ const file=input.files && input.files[0];
+
+ if(!file)return;
+
+ const isImage=file.type.startsWith("image/");
+ const isPDF=file.type==="application/pdf" ||
+              file.name.toLowerCase().endsWith(".pdf");
+
+ if(!isImage && !isPDF){
+
+  alert("Please select an image or PDF file.");
+  input.value="";
+  return;
+
+ }
+
+ if(file.size>15*1024*1024){
+
+  alert("File size must be below 15 MB.");
+  input.value="";
+  return;
+
+ }
+
+ selectedInvoiceFile=file;
+ extractedInvoiceData=null;
+
+ document.getElementById("invoiceReview").classList.add("hidden");
+ document.getElementById("scanStatus").classList.add("hidden");
+ document.getElementById("confirmStatus").textContent="";
+
+ document.getElementById("fileDetails").classList.remove("hidden");
+ document.getElementById("fileDetails").innerHTML=
+  "<strong>Selected:</strong> "+safe(file.name)+
+  "<br><strong>Size:</strong> "+(file.size/1024/1024).toFixed(2)+" MB";
+
+ document.getElementById("scanButton").classList.remove("hidden");
+ document.getElementById("removeFile").classList.remove("hidden");
+
+ const preview=document.getElementById("filePreview");
+ const pdfPreview=document.getElementById("pdfPreview");
+
+ preview.classList.add("hidden");
+ pdfPreview.classList.add("hidden");
+
+ if(isImage){
+
+  preview.src=URL.createObjectURL(file);
+  preview.classList.remove("hidden");
+
+ }else{
+
+  pdfPreview.classList.remove("hidden");
+
+ }
+
+}
+
+/* CLEAR SELECTED FILE */
+
+function clearInvoice(){
+
+ selectedInvoiceFile=null;
+ extractedInvoiceData=null;
+
+ ["cameraFile","galleryFile","pdfFile"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ document.getElementById("fileDetails").classList.add("hidden");
+ document.getElementById("filePreview").classList.add("hidden");
+ document.getElementById("pdfPreview").classList.add("hidden");
+ document.getElementById("scanButton").classList.add("hidden");
+ document.getElementById("removeFile").classList.add("hidden");
+ document.getElementById("scanStatus").classList.add("hidden");
+ document.getElementById("invoiceReview").classList.add("hidden");
+
+}
+
+/* SCAN INVOICE - BACKEND CONNECTION TO BE ADDED */
+
+async function scanInvoice(){
+
+ if(!selectedInvoiceFile){
+
+  alert("Please select an invoice first.");
+  return;
+
+ }
+
+ const status=document.getElementById("scanStatus");
+
+ status.classList.remove("hidden");
+ status.textContent="Invoice scanning service will be connected with Worker API.";
+
+ /*
+  Next step:
+  Send selectedInvoiceFile to the Worker OCR endpoint.
+  Worker will extract invoice header and medicine line items.
+  The returned data will populate the review section.
+ */
+
+}
+
+/* DISPLAY OCR RESULT */
+
+function showInvoiceReview(data){
+
+ extractedInvoiceData=data;
+
+ document.getElementById("reviewSupplier").value=data.supplier_name||"";
+ document.getElementById("reviewInvoiceNo").value=data.invoice_no||"";
+ document.getElementById("reviewInvoiceDate").value=data.invoice_date||"";
+ document.getElementById("reviewTotal").value=data.invoice_total||"";
+
+ const items=document.getElementById("reviewItems");
+
+ items.innerHTML=(data.items||[]).map((item,index)=>`
+
+  <tr data-index="${index}">
+   <td>${safe(item.medicine_name)}</td>
+   <td>${safe(item.batch_no)}</td>
+   <td>${safe(item.expiry)}</td>
+   <td>${safe(item.quantity)}</td>
+   <td>${safe(item.free_quantity)}</td>
+   <td>${safe(item.purchase_rate)}</td>
+   <td>${safe(item.gst_percent)}</td>
+   <td>${safe(item.mrp)}</td>
+  </tr>
+
+ `).join("");
+
+ document.getElementById("invoiceReview").classList.remove("hidden");
+
+}
+
+/* CONFIRM INVOICE - BACKEND CONNECTION TO BE ADDED */
+
+async function confirmInvoice(){
+
+ if(!extractedInvoiceData){
+
+  alert("Please scan the invoice first.");
+  return;
+
+ }
+
+ document.getElementById("confirmStatus").textContent=
+  "Invoice saving service will be connected with Worker API.";
+
+ /*
+  Next step:
+  Submit reviewed invoice data to Worker.
+  Worker must prevent duplicate processing and update stock
+  only after successful database transaction.
+ */
+
+}
+
 async function logout(){
- try{await api("/api/auth/logout",{method:"POST"});}catch(e){}
+
+ try{
+
+  await api("/api/auth/logout",{method:"POST"});
+
+ }catch(e){}
+
  location.reload();
+
 }
-function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function safe(v){
+
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+
+}
+
 </script>
+
 </body>
 </html>
