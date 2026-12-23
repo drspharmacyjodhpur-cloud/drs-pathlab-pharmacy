@@ -2,9 +2,12 @@
 const json = (data, status=200) => new Response(JSON.stringify(data), {
   status,
   headers: {
-    "content-type":"application/json; charset=utf-8",
-    "cache-control":"no-store",
-    "access-control-allow-origin":"same-origin"
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
+    "access-control-allow-origin": "https://drspathlab.com",
+    "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization",
+    "vary": "Origin"
   }
 });
 
