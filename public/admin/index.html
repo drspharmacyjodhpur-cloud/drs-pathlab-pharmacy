@@ -1,127 +1,254 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DRS Pharmacy | Admin ERP</title>
+<meta name="theme-color" content="#102d4f">
+<title>DRS Pharmacy | Premium Admin ERP</title>
+
 <style>
 :root{
- --navy:#102d4f;--blue:#173f68;--teal:#078b91;
- --bg:#f1f5f9;--white:#fff;--muted:#718096;
- --line:#e4ebf1;--green:#168653;--red:#b33a3a;
+ --navy:#102d4f;
+ --blue:#17476d;
+ --teal:#078b91;
+ --mint:#e9f7f5;
+ --bg:#f1f5f9;
+ --white:#fff;
+ --muted:#718096;
+ --line:#e4ebf1;
+ --green:#168653;
+ --red:#b33a3a;
+ --shadow:0 8px 30px rgba(16,45,79,.07);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#20364d;font:15px Inter,Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:#20364d;
+ font:15px Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif
+}
 button,input,select{font:inherit}
-button{border:0;border-radius:10px;padding:12px 18px;background:var(--teal);color:white;font-weight:700;cursor:pointer}
-button:hover{filter:brightness(.95)}
-button:disabled{opacity:.5}
-input,select{width:100%;padding:13px;border:1px solid #d5e0e9;border-radius:10px;background:white;color:#20364d;outline:none}
-input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #078b9118}
-label{display:block;font-weight:700;margin:13px 0 7px;color:#334b62}
+button{
+ border:0;border-radius:11px;padding:13px 18px;
+ background:var(--teal);color:white;font-weight:750;
+ cursor:pointer;transition:.2s
+}
+button:hover{filter:brightness(.94);transform:translateY(-1px)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+input,select{
+ width:100%;padding:14px;border:1px solid #d5e0e9;
+ border-radius:12px;background:white;color:#20364d;
+ outline:none;min-height:49px
+}
+input:focus,select:focus{
+ border-color:var(--teal);
+ box-shadow:0 0 0 3px #078b9118
+}
+label{display:block;font-weight:750;margin:14px 0 7px;color:#334b62}
 h1,h2,h3,p{margin-top:0}
 .hidden{display:none!important}
 .note{color:var(--muted);font-size:13px;line-height:1.6}
-#msg{display:none;padding:14px 18px;border-radius:12px;margin:0 0 18px;font-weight:600}
-#msg.ok{display:block;background:#e4f6ec;color:#17643c}
-#msg.err{display:block;background:#fff0ef;color:#a12626}
 header{
  background:linear-gradient(120deg,#102d4f,#175879);
- color:white;padding:22px 28px;
- display:flex;align-items:center;justify-content:space-between;gap:15px;
+ color:white;padding:20px 28px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;position:sticky;top:0;z-index:30;
+ box-shadow:0 5px 20px #102d4f20
 }
 .brand{display:flex;align-items:center;gap:13px}
 .logo{
- width:48px;height:48px;border-radius:14px;
+ width:48px;height:48px;border-radius:15px;
  display:grid;place-items:center;background:#ffffff20;
- font-size:25px;font-weight:900
+ font-size:27px;font-weight:900
 }
-.brand h1{font-size:21px;margin:0}
-.brand p{font-size:12px;margin:5px 0 0;color:#c9dce9}
+.brand h1{font-size:20px;margin:0}
+.brand p{font-size:11px;margin:5px 0 0;color:#c9dce9;letter-spacing:1px}
 .header-right{font-size:12px;color:#d5e5ef}
-.layout{display:flex;min-height:calc(100vh - 92px)}
+.layout{display:flex;min-height:calc(100vh - 88px)}
 .sidebar{
- width:235px;flex-shrink:0;background:#fff;
- border-right:1px solid var(--line);padding:22px 14px;
+ width:235px;flex-shrink:0;background:white;
+ border-right:1px solid var(--line);
+ padding:22px 14px;position:sticky;top:88px;
+ height:calc(100vh - 88px);overflow-y:auto
 }
-.side-label{font-size:10px;letter-spacing:1.5px;color:#94a3b8;font-weight:800;padding:12px}
+.side-label{
+ font-size:10px;letter-spacing:1.5px;color:#94a3b8;
+ font-weight:850;padding:12px
+}
 .nav{
- display:flex;align-items:center;gap:12px;text-decoration:none;
- color:#52677c;padding:13px 14px;margin:4px 0;border-radius:11px;
- font-weight:650;font-size:14px;
+ display:flex;align-items:center;gap:12px;
+ text-decoration:none;color:#52677c;
+ padding:13px 14px;margin:4px 0;border-radius:11px;
+ font-weight:650;font-size:14px
 }
 .nav:hover,.nav.active{background:#eaf6f6;color:#087f83}
 .nav span{font-size:18px;width:22px;text-align:center}
-.content{flex:1;min-width:0;padding:26px;max-width:1500px;margin:auto;width:100%}
-.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.content{
+ flex:1;min-width:0;padding:26px;
+ max-width:1500px;margin:auto;width:100%
+}
+.page-heading{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;margin-bottom:22px
+}
 .page-heading h2{font-size:25px;color:var(--navy);margin:0}
 .page-heading p{margin:6px 0 0;color:var(--muted);font-size:13px}
 .card{
- background:white;border:1px solid #e9eff4;border-radius:17px;
- padding:22px;margin-bottom:20px;box-shadow:0 5px 20px #193b5b08;
+ background:white;border:1px solid #e9eff4;
+ border-radius:18px;padding:23px;margin-bottom:21px;
+ box-shadow:var(--shadow)
 }
 .card h2{font-size:19px;color:var(--navy);margin:0 0 8px}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.tag{display:inline-block;background:#e6f5f4;color:#087f83;padding:6px 11px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:.5px;margin-bottom:12px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
-.stat{background:white;border:1px solid #e7edf2;border-radius:15px;padding:19px;box-shadow:0 4px 15px #193b5b08}
-.stat-top{display:flex;align-items:center;justify-content:space-between;color:#718096;font-size:13px;font-weight:600}
-.stat-icon{width:38px;height:38px;border-radius:12px;background:#eaf5f7;display:grid;place-items:center;font-size:19px}
-.stat strong{display:block;font-size:26px;color:var(--navy);margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.card-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;margin-bottom:18px
+}
+.tag{
+ display:inline-block;background:#e6f5f4;color:#087f83;
+ padding:7px 13px;border-radius:30px;font-size:11px;
+ font-weight:850;letter-spacing:.7px;margin-bottom:12px
+}
+.stats{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:14px;margin-bottom:20px
+}
+.stat{
+ background:white;border:1px solid #e7edf2;
+ border-radius:16px;padding:19px;box-shadow:var(--shadow)
+}
+.stat-top{
+ display:flex;align-items:center;justify-content:space-between;
+ color:#718096;font-size:13px;font-weight:650
+}
+.stat-icon{
+ width:38px;height:38px;border-radius:12px;
+ background:#eaf5f7;display:grid;place-items:center;font-size:19px
+}
+.stat strong{
+ display:block;font-size:26px;color:var(--navy);margin-top:12px
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:4px 18px
+}
 .wide{width:100%;margin-top:18px}
 .secondary{background:var(--navy)}
 .danger{background:var(--red)}
+.outline{
+ background:white;color:var(--navy);
+ border:1px solid var(--line)
+}
 .small-btn{padding:9px 13px;font-size:13px}
 .wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;min-width:700px;background:white}
-th{text-align:left;background:#f5f8fb;color:#60758a;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+th{
+ text-align:left;background:#f5f8fb;color:#60758a;
+ font-size:12px;text-transform:uppercase;letter-spacing:.5px
+}
 td,th{padding:14px 13px;border-bottom:1px solid var(--line);font-size:13px}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:#f8fbfd}
 .search{max-width:430px;margin-bottom:15px}
-.section{scroll-margin-top:20px}
-#auth{max-width:850px;margin:45px auto}
+.section{scroll-margin-top:105px}
+#auth{max-width:850px;margin:45px auto;padding:15px}
 .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.auth-banner{background:linear-gradient(135deg,#102d4f,#087f83);color:white;border-radius:18px;padding:25px;margin-bottom:20px}
-.auth-banner h2{font-size:24px;margin-bottom:8px}
-.pill{display:inline-block;padding:5px 9px;background:#e9f5f3;color:#087f83;border-radius:20px;font-size:11px;font-weight:800}
-.mobile-nav{display:none}
+.auth-banner{
+ background:linear-gradient(135deg,#102d4f,#087f83);
+ color:white;border-radius:19px;padding:27px;margin-bottom:20px
+}
+.auth-banner h2{font-size:25px;margin-bottom:8px;color:white}
+.pill{
+ display:inline-block;padding:6px 10px;background:#e9f5f3;
+ color:#087f83;border-radius:20px;font-size:11px;font-weight:850
+}
 .footer{text-align:center;color:#94a3b8;font-size:12px;padding:20px}
+#authMsg,#appMsg{
+ display:none;padding:14px 18px;border-radius:12px;
+ margin:0 0 18px;font-weight:650
+}
+#authMsg.ok,#appMsg.ok{display:block;background:#e4f6ec;color:#17643c}
+#authMsg.err,#appMsg.err{display:block;background:#fff0ef;color:#a12626}
+
+/* PREMIUM AUTOCOMPLETE */
+.autocomplete{position:relative}
+.suggestions{
+ position:absolute;top:calc(100% + 7px);left:0;right:0;
+ z-index:50;background:white;border:1px solid #dce7ee;
+ border-radius:14px;box-shadow:0 12px 35px #102d4f20;
+ max-height:300px;overflow-y:auto;display:none
+}
+.suggestions.show{display:block}
+.suggestion{
+ width:100%;background:white;color:#20364d;
+ text-align:left;border-radius:0;padding:13px 15px;
+ border-bottom:1px solid #edf1f5;
+ display:block;transform:none
+}
+.suggestion:hover{background:#eef8f7;transform:none}
+.suggestion b{display:block;font-size:14px}
+.suggestion small{
+ display:block;color:#718096;margin-top:5px;
+ font-weight:500;font-size:12px
+}
+.suggestion.create{
+ color:#087f83;background:#f0faf8;font-weight:800
+}
+.selected-info{
+ margin-top:9px;padding:11px 13px;
+ background:#eaf7f4;color:#176b61;
+ border-radius:10px;font-size:12px;font-weight:650
+}
+.form-divider{
+ border:0;border-top:1px solid var(--line);margin:23px 0
+}
+.subpanel{
+ background:#f7fafc;border:1px solid var(--line);
+ border-radius:14px;padding:18px;margin-top:15px
+}
+.subpanel h3{font-size:16px;color:var(--navy);margin-bottom:5px}
+.badge-stock{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#e6f5ec;color:#17643c;font-size:11px;font-weight:800
+}
+.badge-low{background:#fff0df;color:#a45c00}
+.mobile-nav{display:none}
 @media(max-width:900px){
  .sidebar{width:195px}
  .content{padding:18px}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:650px){
- header{padding:15px 17px}
- .brand h1{font-size:16px}
- .brand p{font-size:10px}
+ header{padding:13px 15px}
+ .brand h1{font-size:15px}
+ .brand p{font-size:9px}
  .logo{width:40px;height:40px}
  .header-right{display:none}
  .layout{display:block}
  .sidebar{display:none}
- .content{padding:15px 12px 90px}
- .page-heading h2{font-size:22px}
+ .content{padding:15px 12px 105px}
+ .page-heading h2{font-size:21px}
  .card{padding:17px;border-radius:15px}
  .stats{gap:10px}
- .stat{padding:14px}
- .stat strong{font-size:22px}
+ .stat{padding:13px}
+ .stat strong{font-size:21px}
  .stat-top{font-size:11px}
- .stat-icon{width:32px;height:32px}
+ .stat-icon{width:31px;height:31px}
  .grid,.auth-grid{grid-template-columns:1fr}
  .mobile-nav{
-  display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;
-  background:white;border-top:1px solid var(--line);
-  justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+  display:flex;position:fixed;bottom:0;left:0;right:0;
+  z-index:40;background:white;border-top:1px solid var(--line);
+  justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));
   box-shadow:0 -5px 20px #193b5b10
  }
- .mobile-nav a{text-decoration:none;color:#64788b;font-size:10px;text-align:center;font-weight:700}
+ .mobile-nav a{
+  text-decoration:none;color:#64788b;
+  font-size:10px;text-align:center;font-weight:750;flex:1
+ }
  .mobile-nav span{display:block;font-size:19px;margin-bottom:3px}
+ input,select{font-size:16px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -129,7 +256,7 @@ tbody tr:hover{background:#f8fbfd}
   <div class="logo">✚</div>
   <div>
    <h1>DRS PATH LAB &amp; PHARMACY</h1>
-   <p>PHARMACY MANAGEMENT SYSTEM</p>
+   <p>PREMIUM PHARMACY MANAGEMENT SYSTEM</p>
   </div>
  </div>
  <div class="header-right">SECURE ADMIN ERP · ONLINE</div>
@@ -140,22 +267,27 @@ tbody tr:hover{background:#f8fbfd}
   <h2>Welcome to DRS Admin</h2>
   <p>Secure Pharmacy Management Portal</p>
  </div>
- <div id="msg"></div>
+ <div id="authMsg"></div>
  <div class="auth-grid">
   <div class="card">
    <span class="tag">INITIAL SETUP</span>
    <h2>First-time Admin Setup</h2>
    <p class="note">Only when no admin account exists. Enter the Worker BOOTSTRAP_SECRET.</p>
-   <label>Bootstrap Secret</label><input id="secret" type="password" autocomplete="off">
-   <label>Create Username</label><input id="newuser" autocomplete="username">
-   <label>Create Password</label><input id="newpass" type="password" autocomplete="new-password">
+   <label>Bootstrap Secret</label>
+   <input id="secret" type="password" autocomplete="off">
+   <label>Create Username</label>
+   <input id="newuser" autocomplete="username">
+   <label>Create Password</label>
+   <input id="newpass" type="password" autocomplete="new-password">
    <button class="wide" onclick="setup()">Create Admin Account</button>
   </div>
   <div class="card">
    <span class="tag">SECURE ACCESS</span>
    <h2>Admin Login</h2>
-   <label>Username</label><input id="user" autocomplete="username">
-   <label>Password</label><input id="pass" type="password" autocomplete="current-password">
+   <label>Username</label>
+   <input id="user" autocomplete="username">
+   <label>Password</label>
+   <input id="pass" type="password" autocomplete="current-password">
    <button class="wide secondary" onclick="login()">Login Securely</button>
    <p class="note">Authorised staff only. Never share your password.</p>
   </div>
@@ -163,138 +295,325 @@ tbody tr:hover{background:#f8fbfd}
 </main>
 
 <div id="app" class="layout hidden">
- <aside class="sidebar">
-  <div class="side-label">WORKSPACE</div>
-  <a class="nav active" href="#dashboard"><span>▦</span> Dashboard</a>
-  <a class="nav" href="#medicineForm"><span>💊</span> Add Medicine</a>
-  <a class="nav" href="#babyCareForm"><span>🍼</span> Baby Care</a>
-  <a class="nav" href="#stock"><span>▤</span> Inventory & Stock</a>
-  <div class="side-label">OPERATIONS</div>
-  <a class="nav" href="#purchase"><span>📦</span> Purchase Entry</a>
-  <a class="nav" href="#stock"><span>📊</span> Stock Overview</a>
-  <div class="side-label">ACCOUNT</div>
-  <a class="nav" href="#dashboard"><span>👤</span> <span id="sideWho">Admin</span></a>
-  <button class="danger wide" onclick="logout()">Logout</button>
-  <p class="note" style="padding:12px">DRS Pharmacy ERP<br>Secure Admin Panel</p>
- </aside>
 
- <section class="content">
-  <div id="msg"></div>
+<aside class="sidebar">
+ <div class="side-label">WORKSPACE</div>
+ <a class="nav active" href="#dashboard"><span>▦</span>Dashboard</a>
+ <a class="nav" href="#medicineForm"><span>💊</span>Add Medicine</a>
+ <a class="nav" href="#babyCareForm"><span>🍼</span>Baby Care</a>
+ <a class="nav" href="#stock"><span>▤</span>Inventory &amp; Stock</a>
+ <div class="side-label">OPERATIONS</div>
+ <a class="nav" href="#purchase"><span>📦</span>Purchase Entry</a>
+ <a class="nav" href="#supplierPanel"><span>🏢</span>Suppliers</a>
+ <div class="side-label">ACCOUNT</div>
+ <a class="nav" href="#dashboard"><span>👤</span><span id="sideWho">Admin</span></a>
+ <button class="danger wide" onclick="logout()">Logout</button>
+ <p class="note" style="padding:12px">DRS Pharmacy ERP<br>Secure Administration</p>
+</aside>
 
-  <section id="dashboard" class="section">
-   <div class="page-heading">
-    <div>
-     <h2>Dashboard Overview</h2>
-     <p>Welcome back, <b id="who"></b>. Here's your pharmacy overview.</p>
-    </div>
-    <button class="danger small-btn" onclick="logout()">Logout</button>
-   </div>
+<section class="content">
 
-   <div class="stats">
-    <div class="stat"><div class="stat-top">Today's Sales <span class="stat-icon">₹</span></div><strong id="sales">₹0.00</strong></div>
-    <div class="stat"><div class="stat-top">Total Bills <span class="stat-icon">🧾</span></div><strong id="bills">0</strong></div>
-    <div class="stat"><div class="stat-top">Low Stock <span class="stat-icon">📦</span></div><strong id="low">0</strong></div>
-    <div class="stat"><div class="stat-top">Expiry Alerts <span class="stat-icon">⏳</span></div><strong id="expiry">0</strong></div>
-   </div>
-   <div class="card">
-    <div class="card-head">
-     <div><h2>Business Overview</h2><p class="note">Live figures from your pharmacy database.</p></div>
-     <button class="secondary small-btn" onclick="dashboard()">↻ Refresh Dashboard</button>
-    </div>
-   </div>
-  </section>
+<div id="appMsg"></div>
 
-  <section id="medicineForm" class="card section">
-   <span class="tag">MEDICINE INVENTORY</span>
-   <div class="card-head"><div><h2>💊 Add Medicine / New Batch</h2><p class="note">Create a medicine batch in your inventory.</p></div><span class="pill">MEDICINES</span></div>
-   <div class="grid">
-    <div><label>Medicine Name *</label><input id="mname"></div>
-    <div><label>Generic Name</label><input id="generic"></div>
-    <div><label>Manufacturer</label><input id="manufacturer"></div>
-    <div><label>Batch Number *</label><input id="batch"></div>
-    <div><label>Expiry *</label><input id="exp" type="date"></div>
-    <div><label>HSN</label><input id="hsn"></div>
-    <div><label>GST %</label><input id="gst" type="number" value="0"></div>
-    <div><label>Purchase Price</label><input id="purchase" type="number" step="0.01"></div>
-    <div><label>Selling Price</label><input id="selling" type="number" step="0.01"></div>
-    <div><label>Opening Quantity</label><input id="qty" type="number" value="0"></div>
-    <div><label>Reorder Level</label><input id="reorder" type="number" value="0"></div>
-    <div><label>Barcode</label><input id="barcode"></div>
-    <div><label>Drug Schedule</label>
-     <select id="schedule">
-      <option value="">Not classified / Verify</option>
-      <option value="G">Schedule G</option><option value="H">Schedule H</option>
-      <option value="H1">Schedule H1</option><option value="X">Schedule X</option>
-     </select>
-    </div>
-    <div><label>Prescription Required?</label>
-     <select id="prescription"><option value="0">No</option><option value="1">Yes</option></select>
-    </div>
-   </div>
-   <button class="wide" onclick="addMedicine()">SAVE MEDICINE</button>
-  </section>
+<section id="dashboard" class="section">
+ <div class="page-heading">
+  <div>
+   <h2>Dashboard Overview</h2>
+   <p>Welcome back, <b id="who"></b>. Your pharmacy at a glance.</p>
+  </div>
+  <button class="danger small-btn" onclick="logout()">Logout</button>
+ </div>
 
-  <section id="babyCareForm" class="card section">
-   <span class="tag">BABY CARE COLLECTION</span>
-   <div class="card-head"><div><h2>🍼 Add Baby Care Product</h2><p class="note">Add diapers, powder, cream, lotion and oil.</p></div><span class="pill">BABY CARE</span></div>
-   <div class="grid">
-    <div><label>Product Name *</label><input id="babyName" placeholder="Product name"></div>
-    <div><label>Category *</label>
-     <select id="babyCategory">
-      <option value="DIAPER">Diapers</option><option value="POWDER">Powder</option>
-      <option value="CREAM">Cream</option><option value="LOTION">Lotion</option>
-      <option value="OIL">Oil</option>
-     </select>
-    </div>
-    <div><label>Brand / Manufacturer</label><input id="babyManufacturer"></div>
-    <div><label>Batch / Lot Number *</label><input id="babyBatch"></div>
-    <div><label>Expiry Date *</label><input id="babyExpiry" type="date"></div>
-    <div><label>Pack Size</label><input id="babyPack" placeholder="100 ml / 10 pcs"></div>
-    <div><label>HSN</label><input id="babyHSN"></div>
-    <div><label>GST %</label><input id="babyGST" type="number" value="0" step="0.01"></div>
-    <div><label>Purchase Price ₹ *</label><input id="babyPurchase" type="number" min="0" step="0.01"></div>
-    <div><label>Selling Price ₹ *</label><input id="babySelling" type="number" min="0" step="0.01"></div>
-    <div><label>Opening Stock *</label><input id="babyQty" type="number" min="0" value="0"></div>
-    <div><label>Reorder Level</label><input id="babyReorder" type="number" min="0" value="0"></div>
-    <div><label>Barcode</label><input id="babyBarcode"></div>
-   </div>
-   <button class="wide" onclick="addBabyCare()">SAVE BABY CARE PRODUCT</button>
-  </section>
+ <div class="stats">
+  <div class="stat">
+   <div class="stat-top">Today's Sales <span class="stat-icon">₹</span></div>
+   <strong id="sales">₹0.00</strong>
+  </div>
+  <div class="stat">
+   <div class="stat-top">Total Bills <span class="stat-icon">🧾</span></div>
+   <strong id="bills">0</strong>
+  </div>
+  <div class="stat">
+   <div class="stat-top">Low Stock <span class="stat-icon">📦</span></div>
+   <strong id="low">0</strong>
+  </div>
+  <div class="stat">
+   <div class="stat-top">Expiry Alerts <span class="stat-icon">⏳</span></div>
+   <strong id="expiry">0</strong>
+  </div>
+ </div>
 
-  <section id="stock" class="card section">
-   <div class="card-head">
-    <div><span class="tag">INVENTORY CONTROL</span><h2>Medicine &amp; Baby Care Stock</h2><p class="note">All saved batches and products.</p></div>
-    <button class="secondary small-btn" onclick="medicines()">↻ Refresh Stock</button>
+ <div class="card">
+  <div class="card-head">
+   <div>
+    <h2>Business Overview</h2>
+    <p class="note">Live figures from your pharmacy database.</p>
    </div>
-   <input class="search" id="search" oninput="medicines()" placeholder="Search product, batch or barcode...">
-   <div class="wrap">
-    <table>
-     <thead><tr><th>Product</th><th>Category</th><th>Batch</th><th>Expiry</th><th>Quantity</th><th>Sell Price</th></tr></thead>
-     <tbody id="rows"><tr><td colspan="6">Loading stock...</td></tr></tbody>
-    </table>
-   </div>
-  </section>
+   <button class="secondary small-btn" onclick="dashboard()">↻ Refresh Dashboard</button>
+  </div>
+ </div>
+</section>
 
-  <section id="purchase" class="card section">
-   <span class="tag">PURCHASE MANAGEMENT</span>
-   <div class="card-head"><div><h2>📦 Purchase Entry / Stock In</h2><p class="note">Record supplier purchases and stock receipts.</p></div></div>
-   <label>Supplier</label>
-   <select id="purchaseSupplier"><option value="">Select Supplier (Optional)</option></select>
-   <label>Supplier Invoice Number</label><input id="purchaseInvoice" placeholder="Enter invoice number">
-   <label>Purchase Date</label><input id="purchaseDate" type="date">
-   <label>Medicine / Product</label>
-   <select id="purchaseMedicine"><option value="">Loading products...</option></select>
-   <div class="grid">
-    <div><label>Quantity</label><input id="purchaseQty" type="number" min="1"></div>
-    <div><label>Purchase Price ₹</label><input id="purchasePrice" type="number" min="0" step="0.01"></div>
-    <div><label>GST %</label><input id="purchaseGST" type="number" value="0"></div>
-   </div>
-   <label>Notes</label><input id="purchaseNotes" placeholder="Optional notes">
-   <button class="wide" onclick="savePurchase()">SAVE PURCHASE &amp; UPDATE STOCK</button>
-  </section>
+<!-- MEDICINE INVENTORY -->
+<section id="medicineForm" class="card section">
+ <span class="tag">MEDICINE INVENTORY</span>
+ <div class="card-head">
+  <div>
+   <h2>💊 Add Medicine / New Batch</h2>
+   <p class="note">Search existing medicine or enter a completely new medicine name.</p>
+  </div>
+  <span class="pill">MEDICINES</span>
+ </div>
 
-  <div class="footer">DRS PATH LAB &amp; PHARMACY · Pharmacy ERP · Secure Administration</div>
- </section>
+ <div class="autocomplete">
+  <label>Medicine Name *</label>
+  <input id="mname" placeholder="Type at least 3 letters..." autocomplete="off">
+  <div id="medicineSuggestions" class="suggestions"></div>
+ </div>
+ <p class="note">Type 3 or more letters. Matching medicines will appear. You can also enter a new name manually.</p>
+ <div id="medicineSelected" class="selected-info hidden"></div>
+
+ <div class="grid">
+  <div><label>Generic Name</label><input id="generic"></div>
+  <div><label>Manufacturer</label><input id="manufacturer"></div>
+  <div><label>Batch Number *</label><input id="batch"></div>
+  <div><label>Expiry *</label><input id="exp" type="date"></div>
+  <div><label>HSN</label><input id="hsn"></div>
+  <div><label>GST %</label><input id="gst" type="number" value="0" min="0" max="100" step="0.01"></div>
+  <div><label>Purchase Price ₹</label><input id="purchase" type="number" min="0" step="0.01"></div>
+  <div><label>Selling Price ₹</label><input id="selling" type="number" min="0" step="0.01"></div>
+  <div><label>Opening Quantity</label><input id="qty" type="number" min="0" value="0"></div>
+  <div><label>Reorder Level</label><input id="reorder" type="number" min="0" value="0"></div>
+  <div><label>Pack Size</label><input id="medPack" placeholder="1x10 / 15 tablets"></div>
+  <div><label>Barcode</label><input id="barcode"></div>
+  <div>
+   <label>Drug Schedule</label>
+   <select id="schedule">
+    <option value="">Not classified / Verify</option>
+    <option value="G">Schedule G</option>
+    <option value="H">Schedule H</option>
+    <option value="H1">Schedule H1</option>
+    <option value="X">Schedule X</option>
+   </select>
+  </div>
+  <div>
+   <label>Prescription Required?</label>
+   <select id="prescription">
+    <option value="0">No</option>
+    <option value="1">Yes</option>
+   </select>
+  </div>
+ </div>
+ <button class="wide" onclick="addMedicine()">SAVE MEDICINE / NEW BATCH</button>
+</section>
+
+<!-- BABY CARE -->
+<section id="babyCareForm" class="card section">
+ <span class="tag">BABY CARE COLLECTION</span>
+ <div class="card-head">
+  <div>
+   <h2>🍼 Add Baby Care Product</h2>
+   <p class="note">Add diapers, powder, cream, lotion and oil.</p>
+  </div>
+  <span class="pill">BABY CARE</span>
+ </div>
+ <div class="grid">
+  <div><label>Product Name *</label><input id="babyName" placeholder="Product name"></div>
+  <div>
+   <label>Category *</label>
+   <select id="babyCategory">
+    <option value="DIAPER">Diapers</option>
+    <option value="POWDER">Powder</option>
+    <option value="CREAM">Cream</option>
+    <option value="LOTION">Lotion</option>
+    <option value="OIL">Oil</option>
+   </select>
+  </div>
+  <div><label>Brand / Manufacturer</label><input id="babyManufacturer"></div>
+  <div><label>Batch / Lot Number *</label><input id="babyBatch"></div>
+  <div><label>Expiry Date *</label><input id="babyExpiry" type="date"></div>
+  <div><label>Pack Size</label><input id="babyPack" placeholder="100 ml / 10 pcs"></div>
+  <div><label>HSN</label><input id="babyHSN"></div>
+  <div><label>GST %</label><input id="babyGST" type="number" value="0" min="0" max="100"></div>
+  <div><label>Purchase Price ₹ *</label><input id="babyPurchase" type="number" min="0" step="0.01"></div>
+  <div><label>Selling Price ₹ *</label><input id="babySelling" type="number" min="0" step="0.01"></div>
+  <div><label>Opening Stock *</label><input id="babyQty" type="number" min="0" value="0"></div>
+  <div><label>Reorder Level</label><input id="babyReorder" type="number" min="0" value="0"></div>
+  <div><label>Barcode</label><input id="babyBarcode"></div>
+ </div>
+ <button class="wide" onclick="addBabyCare()">SAVE BABY CARE PRODUCT</button>
+</section>
+
+<!-- STOCK -->
+<section id="stock" class="card section">
+ <div class="card-head">
+  <div>
+   <span class="tag">INVENTORY CONTROL</span>
+   <h2>Medicine &amp; Baby Care Stock</h2>
+   <p class="note">All saved batches and products.</p>
+  </div>
+  <button class="secondary small-btn" onclick="medicines()">↻ Refresh Stock</button>
+ </div>
+ <input class="search" id="search" placeholder="Search product, batch or barcode...">
+ <div class="wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>Product</th><th>Category</th><th>Batch</th>
+     <th>Expiry</th><th>Quantity</th><th>Sell Price</th>
+    </tr>
+   </thead>
+   <tbody id="rows">
+    <tr><td colspan="6">Loading stock...</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<!-- PURCHASE -->
+<section id="purchase" class="card section">
+ <span class="tag">PURCHASE MANAGEMENT</span>
+ <div class="card-head">
+  <div>
+   <h2>📦 Purchase Entry / Stock In</h2>
+   <p class="note">Search an existing product or create a new product batch during purchase.</p>
+  </div>
+ </div>
+
+ <label>Supplier</label>
+ <div class="grid">
+  <div>
+   <select id="purchaseSupplier">
+    <option value="">Select Supplier (Optional)</option>
+   </select>
+  </div>
+  <div>
+   <button class="outline wide" style="margin-top:0" onclick="toggleSupplierForm()">＋ Add New Supplier</button>
+  </div>
+ </div>
+
+ <div id="supplierForm" class="subpanel hidden">
+  <h3>＋ Register New Supplier</h3>
+  <p class="note">Save supplier details to your supplier database.</p>
+  <div class="grid">
+   <div><label>Supplier / Company Name *</label><input id="newSupplierName"></div>
+   <div><label>Phone Number</label><input id="newSupplierPhone" type="tel"></div>
+   <div><label>GSTIN</label><input id="newSupplierGSTIN"></div>
+   <div><label>Address</label><input id="newSupplierAddress"></div>
+  </div>
+  <button onclick="saveSupplier()">SAVE SUPPLIER</button>
+  <button class="outline" onclick="toggleSupplierForm()">Cancel</button>
+ </div>
+
+ <hr class="form-divider">
+
+ <div class="grid">
+  <div>
+   <label>Supplier Invoice Number</label>
+   <input id="purchaseInvoice" placeholder="Enter invoice number">
+  </div>
+  <div>
+   <label>Purchase Date</label>
+   <input id="purchaseDate" type="date">
+  </div>
+ </div>
+
+ <div class="autocomplete">
+  <label>Medicine / Product Search *</label>
+  <input id="purchaseMedicineSearch" placeholder="Type at least 3 letters..." autocomplete="off">
+  <div id="purchaseSuggestions" class="suggestions"></div>
+ </div>
+ <p class="note">Only matching products appear after typing 3 letters.</p>
+ <div id="purchaseSelected" class="selected-info hidden"></div>
+
+ <!-- NEW BATCH FORM -->
+ <div id="newPurchaseProduct" class="subpanel hidden">
+  <h3>＋ Create New Medicine / Product Batch</h3>
+  <p class="note">No matching product? Enter the new product details here.</p>
+
+  <div class="grid">
+   <div><label>Product Name *</label><input id="newPName"></div>
+   <div>
+    <label>Category</label>
+    <select id="newPCategory">
+     <option value="MEDICINE">Medicine</option>
+     <option value="BABY_CARE">Baby Care</option>
+    </select>
+   </div>
+   <div><label>Generic Name</label><input id="newPGeneric"></div>
+   <div><label>Manufacturer / Brand</label><input id="newPManufacturer"></div>
+   <div><label>Batch Number *</label><input id="newPBatch"></div>
+   <div><label>Expiry *</label><input id="newPExpiry" type="date"></div>
+   <div><label>HSN</label><input id="newPHSN"></div>
+   <div><label>Pack Size</label><input id="newPPack"></div>
+   <div><label>Selling Price ₹</label><input id="newPSelling" type="number" min="0" step="0.01"></div>
+   <div><label>Reorder Level</label><input id="newPReorder" type="number" min="0" value="0"></div>
+   <div>
+    <label>Drug Schedule</label>
+    <select id="newPSchedule">
+     <option value="">Not classified / Verify</option>
+     <option value="G">Schedule G</option>
+     <option value="H">Schedule H</option>
+     <option value="H1">Schedule H1</option>
+     <option value="X">Schedule X</option>
+    </select>
+   </div>
+   <div>
+    <label>Prescription Required?</label>
+    <select id="newPRx">
+     <option value="0">No</option>
+     <option value="1">Yes</option>
+    </select>
+   </div>
+  </div>
+ </div>
+
+ <div class="grid">
+  <div>
+   <label>Quantity *</label>
+   <input id="purchaseQty" type="number" min="1" placeholder="Enter quantity">
+  </div>
+  <div>
+   <label>Free Quantity</label>
+   <input id="purchaseFreeQty" type="number" min="0" value="0">
+  </div>
+  <div>
+   <label>Purchase Price ₹ *</label>
+   <input id="purchasePrice" type="number" min="0" step="0.01">
+  </div>
+  <div>
+   <label>GST %</label>
+   <input id="purchaseGST" type="number" min="0" max="100" value="0" step="0.01">
+  </div>
+ </div>
+
+ <label>Notes</label>
+ <input id="purchaseNotes" placeholder="Optional notes">
+ <button class="wide" onclick="savePurchase()">SAVE PURCHASE &amp; UPDATE STOCK</button>
+</section>
+
+<!-- SUPPLIERS -->
+<section id="supplierPanel" class="card section">
+ <div class="card-head">
+  <div>
+   <span class="tag">SUPPLIER MANAGEMENT</span>
+   <h2>🏢 Registered Suppliers</h2>
+   <p class="note">Your saved pharmacy suppliers.</p>
+  </div>
+  <button class="secondary small-btn" onclick="loadSuppliers()">↻ Refresh</button>
+ </div>
+ <div class="wrap">
+  <table>
+   <thead><tr><th>Supplier</th><th>Phone</th><th>GSTIN</th><th>Address</th></tr></thead>
+   <tbody id="supplierRows">
+    <tr><td colspan="4">Loading suppliers...</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<div class="footer">DRS PATH LAB &amp; PHARMACY · Premium Pharmacy ERP · Secure Administration</div>
+</section>
 </div>
 
 <nav class="mobile-nav hidden" id="mobileNav">
@@ -306,20 +625,32 @@ tbody tr:hover{background:#f8fbfd}
 </nav>
 
 <script>
-const $=x=>document.getElementById(x);
+const $=id=>document.getElementById(id);
+let medicineCache=[];
+let selectedPurchaseMedicine=null;
+let medicineSearchTimer=null;
+let purchaseSearchTimer=null;
 
 function msg(t,ok=false){
- $("msg").textContent=t;
- $("msg").className=ok?"ok":"err";
+ const target=$("app").classList.contains("hidden")?"authMsg":"appMsg";
+ const box=$(target);
+ box.textContent=t;
+ box.className=ok?"ok":"err";
+ box.style.display="block";
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 async function api(p,o={}){
  const r=await fetch(p,{
-  credentials:"same-origin",...o,
-  headers:{"Content-Type":"application/json",...(o.headers||{})}
+  credentials:"same-origin",
+  ...o,
+  headers:{
+   "Content-Type":"application/json",
+   ...(o.headers||{})
+  }
  });
- let d={};try{d=await r.json()}catch{}
+ let d={};
+ try{d=await r.json()}catch{}
  if(!r.ok)throw Error(d.error||"Request failed "+r.status);
  return d;
 }
@@ -334,10 +665,16 @@ function showApp(username){
 
 async function setup(){
  try{
-  const d=await api("/api/auth/setup",{method:"POST",body:JSON.stringify({
-   secret:$("secret").value,username:$("newuser").value.trim(),password:$("newpass").value
-  })});
-  $("secret").value="";$("newpass").value="";
+  const d=await api("/api/auth/setup",{
+   method:"POST",
+   body:JSON.stringify({
+    secret:$("secret").value,
+    username:$("newuser").value.trim(),
+    password:$("newpass").value
+   })
+  });
+  $("secret").value="";
+  $("newpass").value="";
   $("user").value=$("newuser").value;
   msg(d.message||"Admin created. Login now.",true);
  }catch(e){msg(e.message)}
@@ -345,10 +682,15 @@ async function setup(){
 
 async function login(){
  try{
-  const d=await api("/api/auth/login",{method:"POST",body:JSON.stringify({
-   username:$("user").value.trim(),password:$("pass").value
-  })});
-  showApp(d.user.username);$("pass").value="";
+  const d=await api("/api/auth/login",{
+   method:"POST",
+   body:JSON.stringify({
+    username:$("user").value.trim(),
+    password:$("pass").value
+   })
+  });
+  showApp(d.user.username);
+  $("pass").value="";
   msg("Login successful.",true);
   await refreshAll();
  }catch(e){msg(e.message)}
@@ -372,7 +714,9 @@ async function refreshAll(){
 }
 
 async function logout(){
- try{await api("/api/auth/logout",{method:"POST",body:"{}"})}catch(e){}
+ try{
+  await api("/api/auth/logout",{method:"POST",body:"{}"});
+ }catch(e){}
  $("app").classList.add("hidden");
  $("mobileNav").classList.add("hidden");
  $("auth").classList.remove("hidden");
@@ -383,6 +727,14 @@ function esc(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
+}
+
+function debounce(fn,delay){
+ let timer;
+ return function(...args){
+  clearTimeout(timer);
+  timer=setTimeout(()=>fn.apply(this,args),delay);
+ };
 }
 
 async function dashboard(){
@@ -399,110 +751,464 @@ async function medicines(){
  try{
   const d=await api("/api/medicines?q="+encodeURIComponent($("search").value||""));
   const items=d.items||[];
+  medicineCache=items;
+
   $("rows").innerHTML=items.map(m=>{
    const category=(m.category||"MEDICINE").toUpperCase();
-   const display=category==="BABY_CARE"?"Baby Care - "+(m.subcategory||""):"Medicine";
+   const display=category==="BABY_CARE"
+    ?"Baby Care - "+(m.subcategory||"")
+    :"Medicine";
+   const qty=Number(m.quantity||0);
    return `<tr>
-    <td><b>${esc(m.name)}</b></td><td>${esc(display)}</td>
-    <td>${esc(m.batch_no)}</td><td>${esc(m.expiry)}</td>
-    <td>${Number(m.quantity||0)}</td>
+    <td><b>${esc(m.name)}</b></td>
+    <td>${esc(display)}</td>
+    <td>${esc(m.batch_no)}</td>
+    <td>${esc(m.expiry)}</td>
+    <td><span class="badge-stock ${qty<=Number(m.reorder_level||0)?"badge-low":""}">${qty}</span></td>
     <td>₹${Number(m.selling_price||0).toFixed(2)}</td>
    </tr>`;
   }).join("")||'<tr><td colspan="6">No products found</td></tr>';
  }catch(e){msg(e.message)}
 }
 
+/* MEDICINE AUTOCOMPLETE: THREE LETTERS */
+async function searchMedicineName(){
+ const q=$("mname").value.trim();
+ const box=$("medicineSuggestions");
+ $("medicineSelected").classList.add("hidden");
+
+ if(q.length<3){
+  box.classList.remove("show");
+  box.innerHTML="";
+  return;
+ }
+
+ try{
+  const d=await api("/api/medicines?q="+encodeURIComponent(q));
+  const items=d.items||[];
+
+  box.innerHTML=items.slice(0,12).map(m=>`
+   <button type="button" class="suggestion"
+    onclick="chooseMedicine(${JSON.stringify(m.id)})">
+    <b>${esc(m.name)}</b>
+    <small>${esc(m.generic_name||"Generic not entered")} · Batch: ${esc(m.batch_no)} · Stock: ${Number(m.quantity||0)}</small>
+   </button>
+  `).join("");
+
+  box.innerHTML+=`
+   <button type="button" class="suggestion create"
+    onclick="useNewMedicineName()">
+    ＋ Use "${esc(q)}" as a new medicine name
+   </button>`;
+
+  box.classList.add("show");
+ }catch(e){box.classList.remove("show")}
+}
+
+function chooseMedicine(mid){
+ const m=medicineCache.find(x=>String(x.id)===String(mid));
+ if(!m)return;
+
+ $("mname").value=m.name||"";
+ $("generic").value=m.generic_name||"";
+ $("manufacturer").value=m.manufacturer||"";
+ $("medPack").value=m.pack||"";
+ $("medicineSuggestions").classList.remove("show");
+ $("medicineSelected").textContent=
+  "Existing medicine selected: "+m.name+". Enter the new batch number and expiry below.";
+ $("medicineSelected").classList.remove("hidden");
+}
+
+function useNewMedicineName(){
+ $("medicineSuggestions").classList.remove("show");
+ $("medicineSelected").textContent=
+  "New medicine name entered. Complete the batch and price details below.";
+ $("medicineSelected").classList.remove("hidden");
+}
+
 async function addMedicine(){
  const b={
-  name:$("mname").value.trim(),generic_name:$("generic").value,
-  manufacturer:$("manufacturer").value,batch_no:$("batch").value.trim(),
-  expiry:$("exp").value,hsn:$("hsn").value,gst_rate:$("gst").value,
-  purchase_price:$("purchase").value,selling_price:$("selling").value,
-  quantity:$("qty").value,reorder_level:$("reorder").value,
-  barcode:$("barcode").value,category:"MEDICINE",subcategory:"",
+  name:$("mname").value.trim(),
+  generic_name:$("generic").value,
+  manufacturer:$("manufacturer").value,
+  batch_no:$("batch").value.trim(),
+  expiry:$("exp").value,
+  hsn:$("hsn").value,
+  gst_rate:$("gst").value,
+  purchase_price:$("purchase").value,
+  selling_price:$("selling").value,
+  quantity:$("qty").value,
+  reorder_level:$("reorder").value,
+  barcode:$("barcode").value,
+  pack:$("medPack").value,
+  category:"MEDICINE",
+  subcategory:"",
   drug_schedule:$("schedule").value,
   requires_prescription:$("prescription").value
  };
- if(!b.name||!b.batch_no||!b.expiry){msg("Medicine name, batch and expiry are required.");return}
+
+ if(!b.name||!b.batch_no||!b.expiry){
+  msg("Medicine name, batch and expiry are required.");
+  return;
+ }
+ if(Number(b.gst_rate)<0||Number(b.gst_rate)>100||
+    Number(b.quantity)<0||Number(b.purchase_price)<0||
+    Number(b.selling_price)<0){
+  msg("Please enter valid price, quantity and GST.");
+  return;
+ }
+
  try{
-  await api("/api/medicines",{method:"POST",body:JSON.stringify(b)});
+  await api("/api/medicines",{
+   method:"POST",body:JSON.stringify(b)
+  });
   msg("Medicine saved successfully.",true);
-  ["mname","generic","manufacturer","batch","exp","hsn","gst","purchase","selling","qty","reorder","barcode"].forEach(x=>$(x).value="");
-  $("schedule").value="";$("prescription").value="0";
-  await medicines();await dashboard();await loadPurchaseMedicines();
+
+  [
+   "mname","generic","manufacturer","batch","exp","hsn",
+   "purchase","selling","qty","reorder","barcode","medPack"
+  ].forEach(x=>$(x).value="");
+
+  $("gst").value="0";
+  $("qty").value="0";
+  $("reorder").value="0";
+  $("schedule").value="";
+  $("prescription").value="0";
+  $("medicineSelected").classList.add("hidden");
+
+  await medicines();
+  await dashboard();
+  await loadPurchaseMedicines();
  }catch(e){msg(e.message)}
 }
 
 async function addBabyCare(){
  const b={
-  name:$("babyName").value.trim(),category:"BABY_CARE",
+  name:$("babyName").value.trim(),
+  category:"BABY_CARE",
   subcategory:$("babyCategory").value,
   manufacturer:$("babyManufacturer").value.trim(),
-  batch_no:$("babyBatch").value.trim(),expiry:$("babyExpiry").value,
-  pack:$("babyPack").value.trim(),hsn:$("babyHSN").value.trim(),
-  gst_rate:$("babyGST").value,purchase_price:$("babyPurchase").value,
-  selling_price:$("babySelling").value,quantity:$("babyQty").value,
-  reorder_level:$("babyReorder").value,barcode:$("babyBarcode").value.trim(),
-  drug_schedule:"",requires_prescription:0
+  batch_no:$("babyBatch").value.trim(),
+  expiry:$("babyExpiry").value,
+  pack:$("babyPack").value.trim(),
+  hsn:$("babyHSN").value.trim(),
+  gst_rate:$("babyGST").value,
+  purchase_price:$("babyPurchase").value,
+  selling_price:$("babySelling").value,
+  quantity:$("babyQty").value,
+  reorder_level:$("babyReorder").value,
+  barcode:$("babyBarcode").value.trim(),
+  drug_schedule:"",
+  requires_prescription:0
  };
- if(!b.name||!b.batch_no||!b.expiry){msg("Baby Care name, batch/lot number and expiry are required.");return}
- if(b.purchase_price===""||b.selling_price===""){msg("Purchase and selling prices are required.");return}
- if(Number(b.purchase_price)<0||Number(b.selling_price)<0||Number(b.quantity)<0||Number(b.reorder_level)<0||Number(b.gst_rate)<0||Number(b.gst_rate)>100){msg("Please enter valid price, quantity and GST.");return}
+
+ if(!b.name||!b.batch_no||!b.expiry){
+  msg("Baby Care name, batch/lot number and expiry are required.");
+  return;
+ }
+ if(b.purchase_price===""||b.selling_price===""){
+  msg("Purchase and selling prices are required.");
+  return;
+ }
+ if(Number(b.purchase_price)<0||Number(b.selling_price)<0||
+    Number(b.quantity)<0||Number(b.reorder_level)<0||
+    Number(b.gst_rate)<0||Number(b.gst_rate)>100){
+  msg("Please enter valid price, quantity and GST.");
+  return;
+ }
+
  try{
-  await api("/api/medicines",{method:"POST",body:JSON.stringify(b)});
+  await api("/api/medicines",{
+   method:"POST",body:JSON.stringify(b)
+  });
   msg("Baby Care product saved successfully.",true);
-  ["babyName","babyManufacturer","babyBatch","babyExpiry","babyPack","babyHSN","babyPurchase","babySelling","babyBarcode"].forEach(x=>$(x).value="");
-  $("babyGST").value="0";$("babyQty").value="0";$("babyReorder").value="0";$("babyCategory").value="DIAPER";
-  await medicines();await dashboard();await loadPurchaseMedicines();
+
+  [
+   "babyName","babyManufacturer","babyBatch","babyExpiry",
+   "babyPack","babyHSN","babyPurchase","babySelling","babyBarcode"
+  ].forEach(x=>$(x).value="");
+
+  $("babyGST").value="0";
+  $("babyQty").value="0";
+  $("babyReorder").value="0";
+  $("babyCategory").value="DIAPER";
+
+  await medicines();
+  await dashboard();
+  await loadPurchaseMedicines();
  }catch(e){msg(e.message)}
+}
+
+/* PURCHASE MEDICINE AUTOCOMPLETE */
+async function searchPurchaseMedicine(){
+ const q=$("purchaseMedicineSearch").value.trim();
+ const box=$("purchaseSuggestions");
+
+ selectedPurchaseMedicine=null;
+ $("purchaseSelected").classList.add("hidden");
+ $("newPurchaseProduct").classList.add("hidden");
+
+ if(q.length<3){
+  box.classList.remove("show");
+  box.innerHTML="";
+  return;
+ }
+
+ try{
+  const d=await api("/api/medicines?q="+encodeURIComponent(q));
+  const items=d.items||[];
+
+  box.innerHTML=items.slice(0,15).map(m=>`
+   <button type="button" class="suggestion"
+    onclick="choosePurchaseMedicine(${JSON.stringify(m.id)})">
+    <b>${esc(m.name)}</b>
+    <small>Batch: ${esc(m.batch_no)} · Expiry: ${esc(m.expiry)} · Stock: ${Number(m.quantity||0)}</small>
+   </button>
+  `).join("");
+
+  box.innerHTML+=`
+   <button type="button" class="suggestion create"
+    onclick="createPurchaseProduct()">
+    ＋ Create New Product / Batch: ${esc(q)}
+   </button>`;
+
+  box.classList.add("show");
+ }catch(e){box.classList.remove("show")}
+}
+
+function choosePurchaseMedicine(mid){
+ const m=medicineCache.find(x=>String(x.id)===String(mid));
+ if(!m)return;
+
+ selectedPurchaseMedicine=m;
+ $("purchaseMedicineSearch").value=m.name+" | "+m.batch_no;
+ $("purchaseSuggestions").classList.remove("show");
+ $("newPurchaseProduct").classList.add("hidden");
+
+ $("purchaseSelected").textContent=
+  m.name+" | Batch: "+m.batch_no+" | Available Stock: "+m.quantity;
+ $("purchaseSelected").classList.remove("hidden");
+
+ if(m.purchase_price!==undefined)
+  $("purchasePrice").value=m.purchase_price||"";
+ if(m.gst_rate!==undefined)
+  $("purchaseGST").value=m.gst_rate||0;
+}
+
+function createPurchaseProduct(){
+ const name=$("purchaseMedicineSearch").value.trim();
+
+ selectedPurchaseMedicine=null;
+ $("purchaseSuggestions").classList.remove("show");
+ $("newPurchaseProduct").classList.remove("hidden");
+ $("purchaseSelected").textContent="New product/batch entry selected.";
+ $("purchaseSelected").classList.remove("hidden");
+ $("newPName").value=name;
+ $("newPBatch").focus();
 }
 
 async function loadPurchaseMedicines(){
  try{
   const d=await api("/api/medicines");
-  $("purchaseMedicine").innerHTML='<option value="">Select Medicine / Product</option>'+
-   (d.items||[]).map(m=>`<option value="${esc(m.id)}">${esc(m.name)} | ${esc(m.batch_no)} | Stock: ${Number(m.quantity||0)}</option>`).join("");
+  medicineCache=d.items||[];
+ }catch(e){msg(e.message)}
+}
+
+/* SUPPLIER MANAGEMENT */
+function toggleSupplierForm(){
+ $("supplierForm").classList.toggle("hidden");
+}
+
+async function saveSupplier(){
+ const b={
+  name:$("newSupplierName").value.trim(),
+  phone:$("newSupplierPhone").value.trim(),
+  gstin:$("newSupplierGSTIN").value.trim(),
+  address:$("newSupplierAddress").value.trim()
+ };
+
+ if(!b.name){
+  msg("Supplier name is required.");
+  return;
+ }
+
+ try{
+  const d=await api("/api/suppliers",{
+   method:"POST",body:JSON.stringify(b)
+  });
+
+  $("supplierForm").classList.add("hidden");
+  [
+   "newSupplierName","newSupplierPhone",
+   "newSupplierGSTIN","newSupplierAddress"
+  ].forEach(x=>$(x).value="");
+
+  await loadSuppliers();
+
+  if(d.id)$("purchaseSupplier").value=d.id;
+  msg("New supplier saved successfully.",true);
  }catch(e){msg(e.message)}
 }
 
 async function loadSuppliers(){
  try{
   const d=await api("/api/suppliers");
-  $("purchaseSupplier").innerHTML='<option value="">Select Supplier (Optional)</option>'+
-   (d.items||[]).map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
- }catch(e){}
+  const items=d.items||[];
+
+  $("purchaseSupplier").innerHTML=
+   '<option value="">Select Supplier (Optional)</option>'+
+   items.map(s=>
+    `<option value="${esc(s.id)}">${esc(s.name)}</option>`
+   ).join("");
+
+  $("supplierRows").innerHTML=items.map(s=>`
+   <tr>
+    <td><b>${esc(s.name)}</b></td>
+    <td>${esc(s.phone||"-")}</td>
+    <td>${esc(s.gstin||"-")}</td>
+    <td>${esc(s.address||"-")}</td>
+   </tr>
+  `).join("")||'<tr><td colspan="4">No suppliers registered yet.</td></tr>';
+ }catch(e){msg(e.message)}
 }
 
+/* PURCHASE SAVE */
 async function savePurchase(){
- const medicineId=$("purchaseMedicine").value;
  const quantity=Number($("purchaseQty").value);
+ const freeQuantity=Number($("purchaseFreeQty").value||0);
  const price=Number($("purchasePrice").value);
  const gst=Number($("purchaseGST").value||0);
- if(!medicineId||quantity<=0||price<0||gst<0||gst>100){msg("Please enter valid product, quantity, price and GST.");return}
+
+ if(quantity<=0||price<0||gst<0||gst>100||freeQuantity<0){
+  msg("Please enter valid quantity, price and GST.");
+  return;
+ }
+
+ let item={};
+
+ if(selectedPurchaseMedicine){
+  item={
+   medicine_id:selectedPurchaseMedicine.id,
+   quantity,
+   free_quantity:freeQuantity,
+   purchase_price:price,
+   gst_rate:gst
+  };
+ }else{
+  const newName=$("newPName").value.trim();
+  const batch=$("newPBatch").value.trim();
+  const expiry=$("newPExpiry").value;
+
+  if($("newPurchaseProduct").classList.contains("hidden")){
+   msg("Please search and select a medicine, or create a new product.");
+   return;
+  }
+
+  if(!newName||!batch||!expiry){
+   msg("New product name, batch and expiry are required.");
+   return;
+  }
+
+  item={
+   name:newName,
+   generic_name:$("newPGeneric").value.trim(),
+   manufacturer:$("newPManufacturer").value.trim(),
+   batch_no:batch,
+   expiry,
+   hsn:$("newPHSN").value.trim(),
+   pack:$("newPPack").value.trim(),
+   category:$("newPCategory").value,
+   subcategory:"",
+   drug_schedule:$("newPSchedule").value,
+   requires_prescription:Number($("newPRx").value),
+   selling_price:Number($("newPSelling").value||0),
+   reorder_level:Number($("newPReorder").value||0),
+   quantity,
+   free_quantity:freeQuantity,
+   purchase_price:price,
+   gst_rate:gst
+  };
+ }
+
  const button=document.querySelector('button[onclick="savePurchase()"]');
  if(button)button.disabled=true;
+
  try{
-  const d=await api("/api/purchases",{method:"POST",body:JSON.stringify({
-   supplier_id:$("purchaseSupplier").value||null,
-   items:[{medicine_id:medicineId,quantity:quantity,purchase_price:price,gst_rate:gst}],
-   invoice_no:$("purchaseInvoice").value||"",
-   purchase_date:$("purchaseDate").value||new Date().toISOString().slice(0,10),
-   notes:$("purchaseNotes").value||""
-  })});
-  msg("Purchase saved! Total: ₹"+Number(d.total||0).toFixed(2)+".",true);
-  $("purchaseQty").value="";$("purchasePrice").value="";
-  $("purchaseNotes").value="";$("purchaseInvoice").value="";
-  await medicines();await dashboard();await loadPurchaseMedicines();
- }catch(e){msg(e.message)}
- finally{if(button)button.disabled=false}
+  const d=await api("/api/purchases",{
+   method:"POST",
+   body:JSON.stringify({
+    supplier_id:$("purchaseSupplier").value||null,
+    items:[item],
+    invoice_no:$("purchaseInvoice").value||"",
+    purchase_date:$("purchaseDate").value||new Date().toISOString().slice(0,10),
+    notes:$("purchaseNotes").value||""
+   })
+  });
+
+  msg(
+   "Purchase saved successfully! Total: ₹"+
+   Number(d.total||0).toFixed(2)+
+   ". Stock updated.",
+   true
+  );
+
+  $("purchaseQty").value="";
+  $("purchaseFreeQty").value="0";
+  $("purchasePrice").value="";
+  $("purchaseGST").value="0";
+  $("purchaseNotes").value="";
+  $("purchaseInvoice").value="";
+  $("purchaseMedicineSearch").value="";
+  $("purchaseSelected").classList.add("hidden");
+  $("newPurchaseProduct").classList.add("hidden");
+  selectedPurchaseMedicine=null;
+
+  [
+   "newPName","newPGeneric","newPManufacturer",
+   "newPBatch","newPExpiry","newPHSN","newPPack","newPSelling"
+  ].forEach(x=>$(x).value="");
+
+  await medicines();
+  await dashboard();
+  await loadPurchaseMedicines();
+ }catch(e){
+  msg(e.message);
+ }finally{
+  if(button)button.disabled=false;
+ }
 }
+
+/* EVENT LISTENERS */
+$("mname").addEventListener("input",()=>{
+ clearTimeout(medicineSearchTimer);
+ medicineSearchTimer=setTimeout(searchMedicineName,300);
+});
+
+$("purchaseMedicineSearch").addEventListener("input",()=>{
+ clearTimeout(purchaseSearchTimer);
+ purchaseSearchTimer=setTimeout(searchPurchaseMedicine,300);
+});
+
+$("search").addEventListener("input",debounce(medicines,300));
+
+document.addEventListener("click",e=>{
+ if(!e.target.closest("#mname")&&!e.target.closest("#medicineSuggestions")){
+  $("medicineSuggestions").classList.remove("show");
+ }
+ if(!e.target.closest("#purchaseMedicineSearch")&&!e.target.closest("#purchaseSuggestions")){
+  $("purchaseSuggestions").classList.remove("show");
+ }
+});
 
 document.querySelectorAll(".nav,.mobile-nav a").forEach(a=>{
  a.addEventListener("click",()=>{
   document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
-  document.querySelectorAll('.nav[href="'+a.getAttribute("href")+'"]').forEach(n=>n.classList.add("active"));
+  document.querySelectorAll('.nav[href="'+a.getAttribute("href")+'"]')
+   .forEach(n=>n.classList.add("active"));
  });
 });
+
+$("purchaseDate").value=new Date().toISOString().slice(0,10);
 
 check();
 </script>
