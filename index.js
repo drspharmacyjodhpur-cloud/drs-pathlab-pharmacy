@@ -948,6 +948,18 @@ const babyResult = await env.DB.prepare(`
 export default {
   async fetch(req,env) {
     const url=new URL(req.url);
+        if(req.method==="OPTIONS" && url.pathname.startsWith("/api/")) {
+      return new Response(null,{
+        status:204,
+        headers:{
+          "access-control-allow-origin":"https://drspathlab.com",
+          "access-control-allow-methods":"GET, POST, PUT, PATCH, DELETE, OPTIONS",
+          "access-control-allow-headers":"Content-Type, Authorization",
+          "access-control-max-age":"86400",
+          "vary":"Origin"
+        }
+      });
+    }
 
     if(url.pathname.startsWith("/api/")) {
       try {
