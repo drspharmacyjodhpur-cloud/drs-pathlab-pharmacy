@@ -3,112 +3,458 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082f3d">
 <title>DRS Pharmacy Admin</title>
+
 <style>
+:root{
+--navy:#082f3d;
+--teal:#079b83;
+--paper:#f2f7f5;
+--line:#dce9e3;
+--muted:#71858b;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f2f6fa;color:#183047;font-family:Arial,sans-serif}
-header{background:#073b63;color:white;padding:20px}
-header h2{margin:0;font-size:22px}
-header p{margin:6px 0 0;color:#c9e5f5}
-main{max-width:950px;margin:22px auto;padding:0 14px}
-.card{background:white;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 14px #17334a12}
-h3{margin-top:0;color:#07517b}
-input,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;font-size:15px}
-input{border:1px solid #cbd6df;background:white}
-button{border:0;background:#087e91;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#07517b}
-button.logout{background:#b83232}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat{background:#eaf5fa;padding:17px;border-radius:10px}
-.stat strong{display:block;font-size:25px;color:#07517b;margin-top:8px}
-.hidden{display:none}
-.note{font-size:13px;color:#637789;line-height:1.5}
-#message{padding:12px;border-radius:8px;margin:12px 0;display:none}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:10px;border-bottom:1px solid #e4ebf0;text-align:left}
+body{
+margin:0;background:var(--paper);color:#163b47;
+font-family:Arial,sans-serif;
+}
+header{
+background:var(--navy);color:white;padding:20px;
+}
+header h2{margin:0;font-size:21px}
+header p{margin:6px 0 0;color:#c5e5dc;font-size:12px}
+main{max-width:1100px;margin:22px auto;padding:0 14px}
+.card{
+background:white;border:1px solid var(--line);
+border-radius:15px;padding:20px;margin-bottom:17px;
+box-shadow:0 4px 15px #082f4008;
+}
+h3{margin-top:0;color:var(--navy)}
+input,select,button{
+width:100%;padding:13px;margin:6px 0;
+border-radius:9px;font-size:14px;
+}
+input,select{
+border:1px solid #d5e2dc;background:white;color:#163b47;
+}
+button{
+border:0;background:var(--teal);color:white;
+font-weight:bold;cursor:pointer;
+}
+button.secondary{background:var(--navy)}
+button.danger{background:#b83232}
+button.edit-btn{background:#e6f5ef;color:#08765f}
+button.cancel-btn{background:#e8eef0;color:#36535d}
+.hidden{display:none!important}
+.grid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+.stat{
+background:#eaf5ef;padding:17px;border-radius:11px;
+font-size:12px;
+}
+.stat strong{
+display:block;font-size:23px;color:var(--teal);margin-top:8px;
+}
+.field-label{
+display:block;font-size:12px;font-weight:bold;
+margin:13px 0 4px;color:#36545e;
+}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+#message{
+display:none;padding:13px;border-radius:9px;
+margin-bottom:14px;font-size:13px;
+}
 .tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px;font-size:12px}
+th,td{
+padding:12px 9px;border-bottom:1px solid var(--line);
+text-align:left;white-space:nowrap;
+}
+th{background:#edf6f1;color:var(--navy)}
+td button{width:auto;padding:9px 14px;font-size:11px}
+.form-grid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:5px 14px;
+}
+.form-grid>div{min-width:0}
+.section-heading{
+border-bottom:1px solid var(--line);
+padding-bottom:12px;margin-bottom:15px;
+}
+.status-tag{
+display:inline-block;padding:5px 9px;border-radius:15px;
+background:#e9f5ef;color:#08765f;font-size:10px;
+}
+@media(max-width:600px){
+main{padding:0 10px}
+.card{padding:15px}
+.grid{grid-template-columns:repeat(2,1fr)}
+.form-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <h2>DRS PATH LAB & PHARMACY</h2>
-<p>Pharmacy Management • Admin Panel</p>
+<p>ONLINE DRS · Pharmacy Management System</p>
 </header>
 
 <main>
+
 <div id="message"></div>
+
+<!-- LOGIN -->
 
 <section id="login" class="card">
 <h3>Admin Login</h3>
-<p class="note">Login with your registered administrator account.</p>
-<input id="username" placeholder="Admin username" autocomplete="username">
-<input id="password" type="password" placeholder="Password" autocomplete="current-password">
-<button onclick="login()">Login to Dashboard</button>
-<p class="note">If this is your first installation and no admin exists, use the setup section below.</p>
+<p class="note">Login with your administrator account.</p>
+
+<input id="username" placeholder="Admin username"
+autocomplete="username">
+
+<input id="password" type="password"
+placeholder="Password" autocomplete="current-password">
+
+<button id="loginBtn">LOGIN TO DASHBOARD</button>
 </section>
+
+<!-- FIRST ADMIN SETUP -->
 
 <section id="setup" class="card">
 <h3>First-time Admin Setup</h3>
-<p class="note">Use only if the database has no admin account. Your Worker must have the BOOTSTRAP_SECRET secret configured.</p>
+<p class="note">Only required when no administrator exists.</p>
+
 <input id="secret" type="password" placeholder="Bootstrap secret">
-<input id="newuser" placeholder="Create username (4–40 characters)">
-<input id="newpass" type="password" placeholder="Create password (minimum 12 characters)">
-<button class="secondary" onclick="setupAdmin()">Create First Admin</button>
+<input id="newuser" placeholder="Create username">
+<input id="newpass" type="password" placeholder="Create password (12 characters minimum)">
+
+<button class="secondary" id="setupBtn">CREATE ADMIN</button>
 </section>
 
+<!-- DASHBOARD -->
+
 <section id="dashboard" class="hidden">
+
 <div class="card">
 <h3>Welcome, <span id="adminname">Admin</span></h3>
-<button class="logout" onclick="logout()">Logout</button>
+<button class="danger" id="logoutBtn">LOGOUT</button>
 </div>
 
 <div class="card">
 <h3>Business Overview</h3>
+
 <div class="grid">
-<div class="stat">Today's Sales<strong id="sales">₹0</strong></div>
-<div class="stat">Bills Today<strong id="bills">0</strong></div>
-<div class="stat">Low Stock Medicines<strong id="low">0</strong></div>
-<div class="stat">Expiry Alerts (90 days)<strong id="expiry">0</strong></div>
-</div>
-<button class="secondary" onclick="loadDashboard()">Refresh Dashboard</button>
+<div class="stat">Today's Sales
+<strong id="sales">₹0</strong></div>
+
+<div class="stat">Bills Today
+<strong id="bills">0</strong></div>
+
+<div class="stat">Low Stock
+<strong id="low">0</strong></div>
+
+<div class="stat">Expiry Alerts
+<strong id="expiry">0</strong></div>
 </div>
 
+<button class="secondary" id="refreshDashboard">
+REFRESH DASHBOARD
+</button>
+</div>
+
+<!-- ADD MEDICINE -->
+
 <div class="card">
-<h3>Add Medicine / Batch</h3>
-<input id="medname" placeholder="Medicine name">
-<input id="generic" placeholder="Generic name">
-<input id="manufacturer" placeholder="Manufacturer">
+<div class="section-heading">
+<h3>Add Medicine / New Batch</h3>
+<p class="note">Enter the product and batch details.</p>
+</div>
+
+<div class="form-grid">
+
+<div>
+<label class="field-label">Medicine Name *</label>
+<input id="medname" placeholder="DOLO 650 TAB 15S">
+</div>
+
+<div>
+<label class="field-label">Generic Name</label>
+<input id="generic" placeholder="Paracetamol">
+</div>
+
+<div>
+<label class="field-label">Manufacturer</label>
+<input id="manufacturer" placeholder="Manufacturer name">
+</div>
+
+<div>
+<label class="field-label">Batch Number *</label>
 <input id="batch" placeholder="Batch number">
-<label>Expiry date</label>
-<input id="medexpiry" type="date">
-<input id="hsn" placeholder="HSN code">
-<input id="gst" type="number" placeholder="GST rate (%)">
-<input id="purchase" type="number" placeholder="Purchase price">
-<input id="selling" type="number" placeholder="Selling price">
-<input id="quantity" type="number" placeholder="Opening quantity">
-<input id="reorder" type="number" placeholder="Reorder level">
-<input id="barcode" placeholder="Barcode (optional)">
-<button onclick="addMedicine()">Save Medicine</button>
 </div>
 
+<div>
+<label class="field-label">Expiry Date *</label>
+<input id="medexpiry" type="date">
+</div>
+
+<div>
+<label class="field-label">Category</label>
+<select id="category">
+<option value="MEDICINE">Medicine</option>
+<option value="BABY_CARE">Baby Care</option>
+</select>
+</div>
+
+<div>
+<label class="field-label">Subcategory</label>
+<input id="subcategory" placeholder="Tablet / Syrup / Diapers">
+</div>
+
+<div>
+<label class="field-label">Drug Schedule</label>
+<select id="drugSchedule">
+<option value="">Not verified</option>
+<option value="OTC">OTC</option>
+<option value="G">Schedule G</option>
+<option value="H">Schedule H</option>
+<option value="H1">Schedule H1</option>
+<option value="X">Schedule X</option>
+</select>
+</div>
+
+<div>
+<label class="field-label">Prescription Required</label>
+<select id="prescription">
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+</div>
+
+<div>
+<label class="field-label">HSN Code</label>
+<input id="hsn" placeholder="HSN">
+</div>
+
+<div>
+<label class="field-label">GST Rate (%)</label>
+<input id="gst" type="number" min="0" max="100">
+</div>
+
+<div>
+<label class="field-label">Purchase Price</label>
+<input id="purchase" type="number" min="0" step="0.01">
+</div>
+
+<div>
+<label class="field-label">Selling Price *</label>
+<input id="selling" type="number" min="0" step="0.01">
+</div>
+
+<div>
+<label class="field-label">Opening Quantity</label>
+<input id="quantity" type="number" min="0">
+</div>
+
+<div>
+<label class="field-label">Reorder Level</label>
+<input id="reorder" type="number" min="0">
+</div>
+
+<div>
+<label class="field-label">Barcode</label>
+<input id="barcode" placeholder="Optional">
+</div>
+
+</div>
+
+<p class="note">
+Schedule classification must be verified by the pharmacist before dispensing.
+</p>
+
+<button id="addBtn">SAVE MEDICINE</button>
+</div>
+
+<!-- MEDICINE STOCK -->
+
 <div class="card">
-<h3>Medicine Stock</h3>
-<input id="search" placeholder="Search medicine or batch..." oninput="loadMedicines()">
-<button class="secondary" onclick="loadMedicines()">Refresh Stock</button>
+
+<div class="section-heading">
+<h3>Medicine Inventory Management</h3>
+<p class="note">
+Search any medicine and use EDIT to update its details.
+</p>
+</div>
+
+<input id="search" placeholder="Search medicine, generic name or batch...">
+
+<button class="secondary" id="refreshStock">
+REFRESH INVENTORY
+</button>
+
 <div class="tablewrap">
 <table>
-<thead><tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th>Qty</th><th>Price</th></tr></thead>
-<tbody id="medicines"></tbody>
+<thead>
+<tr>
+<th>Medicine</th>
+<th>Generic</th>
+<th>Batch</th>
+<th>Expiry</th>
+<th>Category</th>
+<th>Schedule</th>
+<th>Prescription</th>
+<th>Stock</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="medicines">
+<tr><td colspan="10">Loading...</td></tr>
+</tbody>
 </table>
 </div>
 </div>
+
+<!-- EDIT MEDICINE -->
+
+<div class="card hidden" id="editCard">
+
+<div class="section-heading">
+<h3>EDIT MEDICINE / BATCH</h3>
+<p class="note">
+Changes will be saved directly to DRS Pharmacy D1 database.
+</p>
+</div>
+
+<input type="hidden" id="editId">
+
+<div class="form-grid">
+
+<div>
+<label class="field-label">Medicine Name</label>
+<input id="e_name">
+</div>
+
+<div>
+<label class="field-label">Generic Name</label>
+<input id="e_generic">
+</div>
+
+<div>
+<label class="field-label">Manufacturer</label>
+<input id="e_manufacturer">
+</div>
+
+<div>
+<label class="field-label">Batch Number</label>
+<input id="e_batch">
+</div>
+
+<div>
+<label class="field-label">Expiry Date</label>
+<input id="e_expiry" type="date">
+</div>
+
+<div>
+<label class="field-label">Category</label>
+<select id="e_category">
+<option value="MEDICINE">Medicine</option>
+<option value="BABY_CARE">Baby Care</option>
+</select>
+</div>
+
+<div>
+<label class="field-label">Subcategory</label>
+<input id="e_subcategory">
+</div>
+
+<div>
+<label class="field-label">Pack Size</label>
+<input id="e_pack" placeholder="15 Tablets / 100 ml">
+</div>
+
+<div>
+<label class="field-label">MRP (₹)</label>
+<input id="e_mrp" type="number" min="0" step="0.01">
+</div>
+
+<div>
+<label class="field-label">Drug Schedule</label>
+<select id="e_schedule">
+<option value="">Not verified</option>
+<option value="OTC">OTC</option>
+<option value="G">Schedule G</option>
+<option value="H">Schedule H</option>
+<option value="H1">Schedule H1</option>
+<option value="X">Schedule X</option>
+</select>
+</div>
+
+<div>
+<label class="field-label">Prescription Required</label>
+<select id="e_prescription">
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+</div>
+
+<div>
+<label class="field-label">HSN</label>
+<input id="e_hsn">
+</div>
+
+<div>
+<label class="field-label">GST Rate (%)</label>
+<input id="e_gst" type="number" min="0" max="100">
+</div>
+
+<div>
+<label class="field-label">Purchase Price</label>
+<input id="e_purchase" type="number" min="0" step="0.01">
+</div>
+
+<div>
+<label class="field-label">Selling Price</label>
+<input id="e_selling" type="number" min="0" step="0.01">
+</div>
+
+<div>
+<label class="field-label">Available Stock</label>
+<input id="e_quantity" type="number" min="0">
+</div>
+
+<div>
+<label class="field-label">Reorder Level</label>
+<input id="e_reorder" type="number" min="0">
+</div>
+
+<div>
+<label class="field-label">Barcode</label>
+<input id="e_barcode">
+</div>
+
+</div>
+
+<button id="saveEditBtn">SAVE CHANGES TO DATABASE</button>
+<button class="cancel-btn" id="cancelEditBtn">CANCEL</button>
+
+</div>
+
 </section>
+
 </main>
 
 <script>
+"use strict";
+
 const $ = id => document.getElementById(id);
+
+let medicineCache = [];
 
 function message(text,ok=false){
  const box=$("message");
@@ -128,34 +474,57 @@ async function api(path,options={}){
    ...(options.headers||{})
   }
  });
+
  let data={};
  try{data=await response.json()}catch{}
- if(!response.ok)throw new Error(data.error||"Request failed ("+response.status+")");
+
+ if(!response.ok){
+  throw new Error(data.error||"Request failed: "+response.status);
+ }
+
  return data;
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function showDashboard(user){
+ $("login").classList.add("hidden");
+ $("setup").classList.add("hidden");
+ $("dashboard").classList.remove("hidden");
+
+ $("adminname").textContent=user?.username||"Admin";
 }
 
 async function login(){
  try{
-  const data=await api("/api/auth/login",{
+  const d=await api("/api/auth/login",{
    method:"POST",
    body:JSON.stringify({
     username:$("username").value.trim(),
     password:$("password").value
    })
   });
-  $("login").classList.add("hidden");
-  $("setup").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  $("adminname").textContent=data.user?.username||"Admin";
+
+  showDashboard(d.user);
   message("Login successful.",true);
+
   await loadDashboard();
   await loadMedicines();
+
  }catch(e){message(e.message)}
 }
 
 async function setupAdmin(){
  try{
-  const data=await api("/api/auth/setup",{
+  const d=await api("/api/auth/setup",{
    method:"POST",
    body:JSON.stringify({
     secret:$("secret").value,
@@ -163,22 +532,24 @@ async function setupAdmin(){
     password:$("newpass").value
    })
   });
-  message(data.message||"Admin created. Now login.",true);
+
+  message(d.message||"Admin created successfully.",true);
+
   $("secret").value="";
   $("newuser").value="";
   $("newpass").value="";
+
  }catch(e){message(e.message)}
 }
 
 async function checkSession(){
  try{
-  const data=await api("/api/me");
-  $("login").classList.add("hidden");
-  $("setup").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  $("adminname").textContent=data.user?.username||"Admin";
+  const d=await api("/api/me");
+  showDashboard(d.user);
+
   await loadDashboard();
   await loadMedicines();
+
  }catch(e){
   $("login").classList.remove("hidden");
   $("setup").classList.remove("hidden");
@@ -186,52 +557,88 @@ async function checkSession(){
 }
 
 async function logout(){
- try{await api("/api/auth/logout",{method:"POST",body:"{}"})}catch(e){}
+ try{
+  await api("/api/auth/logout",{
+   method:"POST",body:"{}"
+  });
+ }catch(e){}
+
  $("dashboard").classList.add("hidden");
  $("login").classList.remove("hidden");
  $("setup").classList.remove("hidden");
  $("password").value="";
- message("You have been logged out.",true);
+
+ message("Logged out successfully.",true);
 }
 
 async function loadDashboard(){
  try{
   const d=await api("/api/dashboard");
-  $("sales").textContent="₹"+Number(d.sales?.total||0).toFixed(2);
+
+  $("sales").textContent=
+   "₹"+Number(d.sales?.total||0).toFixed(2);
+
   $("bills").textContent=d.sales?.bills||0;
   $("low").textContent=d.low||0;
   $("expiry").textContent=d.exp||0;
+
  }catch(e){message(e.message)}
 }
+
+/* INVENTORY */
 
 async function loadMedicines(){
  try{
-  const q=encodeURIComponent($("search").value||"");
+  const q=encodeURIComponent($("search").value.trim());
+
   const d=await api("/api/medicines?q="+q);
-  $("medicines").innerHTML=(d.items||[]).map(m=>`
-   <tr>
-    <td>${escapeHTML(m.name)}</td>
-    <td>${escapeHTML(m.batch_no)}</td>
-    <td>${escapeHTML(m.expiry)}</td>
-    <td>${Number(m.quantity||0)}</td>
-    <td>₹${Number(m.selling_price||0).toFixed(2)}</td>
-   </tr>`).join("")||"<tr><td colspan='5'>No medicines found</td></tr>";
- }catch(e){message(e.message)}
+
+  medicineCache=d.items||[];
+
+  renderMedicines();
+
+ }catch(e){
+  message(e.message);
+ }
 }
 
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+function renderMedicines(){
+ const rows=medicineCache.map(m=>`
+  <tr>
+   <td><strong>${escapeHTML(m.name)}</strong></td>
+   <td>${escapeHTML(m.generic_name)}</td>
+   <td>${escapeHTML(m.batch_no)}</td>
+   <td>${escapeHTML(m.expiry)}</td>
+   <td>${escapeHTML(m.category||"MEDICINE")}</td>
+   <td>${escapeHTML(m.drug_schedule||"Not recorded")}</td>
+   <td>${Number(m.requires_prescription)===1?"Yes":"No"}</td>
+   <td>${Number(m.quantity||0)}</td>
+   <td>₹${Number(m.selling_price||0).toFixed(2)}</td>
+   <td>
+    <button class="edit-btn" data-edit="${escapeHTML(m.id)}">
+     EDIT
+    </button>
+   </td>
+  </tr>
+ `).join("");
+
+ $("medicines").innerHTML=rows||
+  '<tr><td colspan="10">No medicines found.</td></tr>';
 }
+
+/* ADD MEDICINE */
 
 async function addMedicine(){
- const body={
+ const b={
   name:$("medname").value.trim(),
   generic_name:$("generic").value.trim(),
   manufacturer:$("manufacturer").value.trim(),
   batch_no:$("batch").value.trim(),
   expiry:$("medexpiry").value,
+  category:$("category").value,
+  subcategory:$("subcategory").value.trim(),
+  drug_schedule:$("drugSchedule").value,
+  requires_prescription:Number($("prescription").value),
   hsn:$("hsn").value.trim(),
   gst_rate:$("gst").value,
   purchase_price:$("purchase").value,
@@ -240,17 +647,164 @@ async function addMedicine(){
   reorder_level:$("reorder").value,
   barcode:$("barcode").value.trim()
  };
+
+ if(!b.name||!b.batch_no||!b.expiry){
+  message("Medicine name, batch and expiry are required.");
+  return;
+ }
+
  try{
-  await api("/api/medicines",{method:"POST",body:JSON.stringify(body)});
-  message("Medicine saved successfully.",true);
-  ["medname","generic","manufacturer","batch","medexpiry","hsn","gst","purchase","selling","quantity","reorder","barcode"].forEach(id=>$(id).value="");
+  await api("/api/medicines",{
+   method:"POST",
+   body:JSON.stringify(b)
+  });
+
+  message("Medicine added successfully.",true);
+
+  [
+   "medname","generic","manufacturer","batch","medexpiry",
+   "subcategory","hsn","gst","purchase","selling",
+   "quantity","reorder","barcode"
+  ].forEach(x=>$(x).value="");
+
+  $("category").value="MEDICINE";
+  $("drugSchedule").value="";
+  $("prescription").value="0";
+
   await loadMedicines();
   await loadDashboard();
+
  }catch(e){message(e.message)}
 }
 
+/* EDIT MEDICINE */
+
+function editMedicine(id){
+ const m=medicineCache.find(x=>String(x.id)===String(id));
+
+ if(!m){
+  message("Medicine record not found.");
+  return;
+ }
+
+ $("editId").value=m.id;
+
+ const values={
+  e_name:m.name,
+  e_generic:m.generic_name,
+  e_manufacturer:m.manufacturer,
+  e_batch:m.batch_no,
+  e_expiry:m.expiry,
+  e_category:m.category||"MEDICINE",
+  e_subcategory:m.subcategory,
+  e_pack:m.pack,
+  e_mrp:m.mrp,
+  e_schedule:m.drug_schedule||"",
+  e_prescription:Number(m.requires_prescription||0),
+  e_hsn:m.hsn,
+  e_gst:m.gst_rate,
+  e_purchase:m.purchase_price,
+  e_selling:m.selling_price,
+  e_quantity:m.quantity,
+  e_reorder:m.reorder_level,
+  e_barcode:m.barcode
+ };
+
+ Object.entries(values).forEach(([key,value])=>{
+  if($(key))$(key).value=value??"";
+ });
+
+ $("editCard").classList.remove("hidden");
+
+ $("editCard").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+}
+
+async function saveEdit(){
+ const id=$("editId").value;
+
+ if(!id){
+  message("Invalid medicine ID.");
+  return;
+ }
+
+ const b={
+  name:$("e_name").value.trim(),
+  generic_name:$("e_generic").value.trim(),
+  manufacturer:$("e_manufacturer").value.trim(),
+  batch_no:$("e_batch").value.trim(),
+  expiry:$("e_expiry").value,
+  category:$("e_category").value,
+  subcategory:$("e_subcategory").value.trim(),
+  pack:$("e_pack").value.trim(),
+  mrp:$("e_mrp").value,
+  drug_schedule:$("e_schedule").value,
+  requires_prescription:Number($("e_prescription").value),
+  hsn:$("e_hsn").value.trim(),
+  gst_rate:$("e_gst").value,
+  purchase_price:$("e_purchase").value,
+  selling_price:$("e_selling").value,
+  quantity:$("e_quantity").value,
+  reorder_level:$("e_reorder").value,
+  barcode:$("e_barcode").value.trim()
+ };
+
+ if(!b.name||!b.batch_no||!b.expiry){
+  message("Name, batch and expiry are required.");
+  return;
+ }
+
+ try{
+  await api("/api/medicines/"+encodeURIComponent(id),{
+   method:"PATCH",
+   body:JSON.stringify(b)
+  });
+
+  message("Medicine updated successfully in D1 database.",true);
+
+  $("editCard").classList.add("hidden");
+
+  await loadMedicines();
+  await loadDashboard();
+
+ }catch(e){
+  message("Update failed: "+e.message);
+ }
+}
+
+/* EVENTS */
+
+$("loginBtn").addEventListener("click",login);
+$("setupBtn").addEventListener("click",setupAdmin);
+$("logoutBtn").addEventListener("click",logout);
+$("addBtn").addEventListener("click",addMedicine);
+$("saveEditBtn").addEventListener("click",saveEdit);
+
+$("refreshStock").addEventListener("click",loadMedicines);
+$("refreshDashboard").addEventListener("click",loadDashboard);
+
+$("cancelEditBtn").addEventListener("click",()=>{
+ $("editCard").classList.add("hidden");
+});
+
+$("search").addEventListener("input",()=>{
+ clearTimeout(window.drsSearchTimer);
+ window.drsSearchTimer=setTimeout(loadMedicines,350);
+});
+
+$("medicines").addEventListener("click",e=>{
+ const button=e.target.closest("[data-edit]");
+ if(button)editMedicine(button.dataset.edit);
+});
+
+$("password").addEventListener("keydown",e=>{
+ if(e.key==="Enter")login();
+});
+
 checkSession();
+
 </script>
 </body>
 </html>
-
