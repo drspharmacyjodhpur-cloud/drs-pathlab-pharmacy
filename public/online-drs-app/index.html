@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#082f3d">
-<meta name="description" content="ONLINE DRS - Your Pharmacy, Healthcare and Medicine Partner.">
+<meta name="description" content="DRS - Your Pharmacy, Healthcare and Medicine Partner.">
 <link rel="manifest" href="/online-drs-app/manifest.json">
  <title>DRS | Mobile App</title>
 
@@ -438,7 +438,7 @@ window.addEventListener("beforeinstallprompt",function(e){
  e.preventDefault();
  deferredInstallPrompt=e;
  installButton.hidden=false;
- installMessage.textContent="Install ONLINE DRS on your Android phone.";
+ installMessage.textContent="Install DRS on your Android phone.";
 });
 
 installButton.addEventListener("click",async function(){
@@ -456,7 +456,7 @@ if ("serviceWorker" in navigator) {
       "/online-drs-app/service-worker.js",
       { scope: "/online-drs-app/" }
     ).then(function (registration) {
-      console.log("ONLINE DRS App Ready:", registration.scope);
+      console.log("DRS App Ready:", registration.scope);
     }).catch(function (error) {
       console.error("App registration failed:", error);
     });
