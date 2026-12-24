@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#082f3d">
+<meta name="description" content="ONLINE DRS - Your Pharmacy, Healthcare and Medicine Partner.">
+<title>ONLINE DRS App</title>
+
+<style>
+:root{
+ --navy:#082f3d;
+ --deep:#052431;
+ --teal:#079b83;
+ --green:#16865d;
+ --mint:#e5f6ef;
+ --bg:#f4f8fa;
+ --ink:#20364b;
+ --muted:#7a8b99;
+ --white:#fff;
+ --line:#e7edf0;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif;
+ padding-bottom:85px;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+
+header{
+ background:white;
+ padding:14px 18px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:sticky;
+ top:0;
+ z-index:10;
+ border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:46px;height:46px;object-fit:contain}
+.brand strong{font-size:19px;color:var(--navy)}
+.brand small{
+ display:block;color:var(--teal);
+ font-size:9px;letter-spacing:1.5px;
+ margin-top:4px;font-weight:bold
+}
+.header-btn{
+ background:var(--mint);
+ color:var(--navy);
+ padding:10px 13px;
+ border-radius:12px;
+ font-size:12px;font-weight:bold
+}
+
+.container{padding:18px;max-width:650px;margin:auto}
+
+.hero{
+ background:linear-gradient(135deg,#082f3d,#087c75);
+ border-radius:22px;
+ color:white;
+ padding:27px 22px;
+ position:relative;
+ overflow:hidden;
+}
+.hero small{
+ color:#b9eee0;
+ letter-spacing:2px;
+ font-size:10px;font-weight:bold
+}
+.hero h1{
+ font-family:Georgia,serif;
+ font-size:34px;
+ line-height:1.15;
+ font-weight:normal;
+ margin:13px 0;
+}
+.hero p{
+ color:#d9eee9;
+ font-size:13px;
+ line-height:1.7;
+ max-width:340px;
+}
+.hero-btn{
+ display:inline-block;
+ background:white;
+ color:var(--navy);
+ border-radius:25px;
+ padding:13px 20px;
+ margin-top:10px;
+ font-size:12px;font-weight:bold
+}
+.hero-mark{
+ position:absolute;
+ right:10px;
+ bottom:8px;
+ font-size:110px;
+ color:#ffffff16;
+}
+
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:27px 0 15px;
+}
+.section-head h2{
+ margin:0;color:var(--navy);
+ font-size:19px
+}
+.section-head span{
+ font-size:11px;color:var(--teal);font-weight:bold
+}
+
+.search{
+ display:flex;
+ gap:8px;
+ margin-top:18px;
+}
+.search input{
+ flex:1;min-width:0;
+ border:1px solid var(--line);
+ background:white;
+ border-radius:12px;
+ padding:14px;
+ outline:none;
+ font-size:13px;
+}
+.search button{
+ background:var(--teal);
+ color:white;
+ padding:0 17px;
+ border-radius:12px;
+ font-weight:bold;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.service{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:17px;
+ padding:18px 14px;
+ min-height:125px;
+ box-shadow:0 4px 15px #082f3d08;
+}
+.service .emoji{font-size:27px;margin-bottom:12px}
+.service strong{
+ display:block;
+ font-size:14px;color:var(--navy)
+}
+.service small{
+ display:block;
+ font-size:10px;
+ color:var(--muted);
+ margin-top:7px;
+ line-height:1.5
+}
+
+.offer{
+ background:#e7f5ed;
+ border:1px solid #d6ebdf;
+ border-radius:17px;
+ padding:19px;
+ margin-top:15px;
+}
+.offer small{
+ color:var(--green);
+ font-size:10px;font-weight:bold;
+ letter-spacing:1px
+}
+.offer h3{
+ color:var(--navy);
+ font-size:19px;
+ margin:9px 0;
+}
+.offer p{
+ color:#60786e;
+ font-size:12px;line-height:1.6
+}
+.offer a{
+ display:inline-block;
+ color:var(--green);
+ font-size:11px;font-weight:bold;
+ margin-top:5px
+}
+
+.quick{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+}
+.quick a{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:15px 5px;
+ text-align:center;
+ font-size:11px;
+ font-weight:bold;
+ color:var(--navy)
+}
+.quick span{
+ display:block;
+ font-size:23px;
+ margin-bottom:8px
+}
+
+.app-download{
+ background:var(--navy);
+ color:white;
+ border-radius:18px;
+ padding:21px;
+ margin-top:26px;
+}
+.app-download h3{margin:0 0 8px;font-size:18px}
+.app-download p{
+ color:#d0e3e3;
+ font-size:12px;line-height:1.6
+}
+.app-download button{
+ background:white;
+ color:var(--navy);
+ padding:12px 17px;
+ border-radius:25px;
+ font-size:11px;font-weight:bold;
+ margin-top:5px
+}
+
+footer{
+ text-align:center;
+ padding:25px 15px;
+ font-size:10px;
+ color:var(--muted);
+ line-height:1.9
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;left:0;right:0;
+ background:white;
+ border-top:1px solid var(--line);
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+ z-index:20;
+}
+.bottom-nav a{
+ text-align:center;
+ font-size:10px;
+ color:#667b8b;
+ font-weight:bold;
+}
+.bottom-nav span{
+ display:block;
+ font-size:21px;
+ margin-bottom:4px
+}
+.bottom-nav a.active{color:var(--teal)}
+
+@media(min-width:600px){
+ .container{padding:25px}
+ .grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a class="brand" href="./">
+  <img src="/assets/drs-logo.png" alt="DRS Logo">
+  <div>
+   <strong>ONLINE DRS</strong>
+   <small>PHARMACY & HEALTHCARE</small>
+  </div>
+ </a>
+ <a class="header-btn" href="https://drspathlab.com/pharmacy/#shop">
+  🛒 Shop
+ </a>
+</header>
+
+<main class="container">
+
+ <section class="hero">
+  <small>WELCOME TO ONLINE DRS</small>
+  <h1>Your Health.<br>Our Priority.</h1>
+  <p>
+   Medicines, Pharmacy Essentials and Healthcare
+   Services — all in one place.
+  </p>
+  <a class="hero-btn" href="https://drspathlab.com/pharmacy/">
+   EXPLORE PHARMACY →
+  </a>
+  <div class="hero-mark">✚</div>
+ </section>
+
+ <form class="search" id="searchForm">
+  <input id="searchInput" type="search"
+   placeholder="Search medicines and healthcare...">
+  <button type="submit">SEARCH</button>
+ </form>
+
+ <div class="section-head">
+  <h2>Our Services</h2>
+  <span>ONLINE DRS</span>
+ </div>
+
+ <section class="grid">
+
+  <a class="service" href="https://drspathlab.com/pharmacy/">
+   <div class="emoji">💊</div>
+   <strong>Online Pharmacy</strong>
+   <small>Medicines and healthcare products</small>
+  </a>
+
+  <a class="service" href="https://drspathlab.com/booking/">
+   <div class="emoji">🧪</div>
+   <strong>Lab Tests</strong>
+   <small>Book diagnostic tests and packages</small>
+  </a>
+
+  <a class="service" href="https://drspathlab.com/pharmacy/#prescription">
+   <div class="emoji">📄</div>
+   <strong>Prescription</strong>
+   <small>Share your prescription with DRS</small>
+  </a>
+
+  <a class="service" href="https://drspathlab.com/pharmacy/#shop">
+   <div class="emoji">🛍️</div>
+   <strong>My Orders</strong>
+   <small>Open Pharmacy and send your order</small>
+  </a>
+
+  <a class="service" href="https://wa.me/919660073709">
+   <div class="emoji">💬</div>
+   <strong>Ask DRS</strong>
+   <small>Contact our pharmacy team</small>
+  </a>
+
+  <a class="service" href="https://drspathlab.com/pharmacy/#contact">
+   <div class="emoji">📍</div>
+   <strong>Contact Us</strong>
+   <small>Get in touch with DRS</small>
+  </a>
+
+ </section>
+
+ <div class="section-head">
+  <h2>DRS Offers & Updates</h2>
+ </div>
+
+ <section class="offer">
+  <small>ONLINE DRS · PHARMACY</small>
+  <h3>Healthcare Made Easier</h3>
+  <p>
+   Explore available medicines, healthcare products
+   and current offers in our Pharmacy.
+  </p>
+  <a href="https://drspathlab.com/pharmacy/">
+   VIEW PHARMACY & OFFERS →
+  </a>
+ </section>
+
+ <div class="section-head">
+  <h2>Quick Access</h2>
+ </div>
+
+ <section class="quick">
+  <a href="https://drspathlab.com/pharmacy/#shop">
+   <span>💊</span>Medicines
+  </a>
+  <a href="https://drspathlab.com/pharmacy/#prescription">
+   <span>📄</span>Prescription
+  </a>
+  <a href="https://wa.me/919660073709">
+   <span>☎️</span>WhatsApp
+  </a>
+ </section>
+
+ <section class="app-download">
+  <h3>Welcome to DRS</h3>
+  <p>
+   Your DRS Pharmacy and Healthcare services
+   are available through our mobile application.
+  </p>
+  <button type="button" id="installButton" hidden>
+   INSTALL ONLINE DRS
+  </button>
+  <p id="installMessage">
+   Use your browser's Add to Home Screen option to install
+   when available.
+  </p>
+ </section>
+
+</main>
+
+<footer>
+ <strong>ONLINE DRS · DRS PATH LAB & PHARMACY</strong><br>
+ 3/22 Sector 3 KBHB, Jodhpur, Rajasthan<br>
+ Phone: 9660073709<br>
+ <a href="https://drspathlab.com">www.drspathlab.com</a>
+</footer>
+
+<nav class="bottom-nav">
+ <a class="active" href="./"><span>⌂</span>Home</a>
+ <a href="https://drspathlab.com/pharmacy/"><span>💊</span>Pharmacy</a>
+ <a href="https://drspathlab.com/booking/"><span>🧪</span>Lab Tests</a>
+ <a href="https://wa.me/919660073709"><span>☎</span>Contact</a>
+</nav>
+
+<script>
+document.getElementById("searchForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const term=document.getElementById("searchInput").value.trim();
+ if(!term){
+  location.href="https://drspathlab.com/pharmacy/";
+  return;
+ }
+ location.href="https://drspathlab.com/pharmacy/?search="+encodeURIComponent(term);
+});
+
+let deferredInstallPrompt=null;
+const installButton=document.getElementById("installButton");
+const installMessage=document.getElementById("installMessage");
+
+window.addEventListener("beforeinstallprompt",function(e){
+ e.preventDefault();
+ deferredInstallPrompt=e;
+ installButton.hidden=false;
+ installMessage.textContent="Install ONLINE DRS on your Android phone.";
+});
+
+installButton.addEventListener("click",async function(){
+ if(!deferredInstallPrompt)return;
+ deferredInstallPrompt.prompt();
+ await deferredInstallPrompt.userChoice;
+ deferredInstallPrompt=null;
+ installButton.hidden=true;
+});
+</script>
+
+</body>
+</html>
