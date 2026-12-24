@@ -175,6 +175,25 @@ async function handle(req, env, origin) {
     }, 200, origin);
   }
 
+  /* PUBLIC ACTIVE OFFERS */
+
+  if (p === "/api/public/offers" && method === "GET") {
+    const r = await env.DB.prepare(`
+      SELECT id,title,description,offer_type,discount_value,
+      min_order_value,banner_image,link_url,starts_at,ends_at
+      FROM offers
+      WHERE is_active=1
+      AND (starts_at IS NULL OR starts_at='' OR datetime(starts_at)<=datetime('now'))
+      AND (ends_at IS NULL OR ends_at='' OR datetime(ends_at)>=datetime('now'))
+      ORDER BY created_at DESC
+    `).all();
+
+    return json({
+      ok:true,
+      items:r.results
+    },200,origin);
+  }
+
   /* PRESCRIPTION UPLOAD */
 
   if (p === "/api/prescriptions" && method === "POST") {
@@ -311,6 +330,128 @@ async function handle(req, env, origin) {
 
   if (!u) {
     return json({ error: "Login required" }, 401, origin);
+  }
+
+  /* ADMIN OFFERS MANAGEMENT */
+
+  if (p === "/api/offers" && method === "GET") {
+    const r = await env.DB.prepare(`
+      SELECT * FROM offers ORDER BY created_at DESC
+    `).all();
+
+    return json({ok:true,items:r.results},200,origin);
+  }
+
+  if (p === "/api/offers" && method === "POST") {
+    const b = await body(req);
+    const title = clean(b.title);
+    const type = clean(b.offer_type || "GENERAL").toUpperCase();
+    const discount = num(b.discount_value);
+    const minimum = num(b.min_order_value);
+
+    if (!title) return json({error:"Offer title required"},400,origin);
+
+    if (!["GENERAL","PERCENTAGE","FLAT","BANNER"].includes(type))
+      return json({error:"Invalid offer type"},400,origin);
+
+    if (discount < 0 || minimum < 0 ||
+        (type === "PERCENTAGE" && discount > 100))
+      return json({error:"Invalid discount"},400,origin);
+
+    const oid = id();
+
+    await env.DB.prepare(`
+      INSERT INTO offers(
+        id,title,description,offer_type,discount_value,
+        min_order_value,banner_image,link_url,
+        starts_at,ends_at,is_active,created_at,updated_at
+      ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
+    `).bind(
+      oid,title,clean(b.description),type,discount,minimum,
+      clean(b.banner_image),clean(b.link_url),
+      clean(b.starts_at)||null,clean(b.ends_at)||null,
+      b.is_active===0?0:1,now(),now()
+    ).run();
+
+    await audit(env,u,"offer.create","offer",oid,{title,type});
+    return json({ok:true,id:oid},201,origin);
+  }
+
+  if (p.startsWith("/api/offers/") && method === "PATCH") {
+    const oid = decodeURIComponent(p.split("/").pop());
+    const b = await body(req);
+
+    const allowed = [
+      "title","description","offer_type","discount_value",
+      "min_order_value","banner_image","link_url",
+      "starts_at","ends_at","is_active"
+    ];
+
+    const numeric = ["discount_value","min_order_value","is_active"];
+    const sets = [];
+    const vals = [];
+
+    for (const f of allowed) {
+      if (b[f] === undefined) continue;
+
+      if (f === "title" && !clean(b[f]))
+        return json({error:"Title required"},400,origin);
+
+      if (f === "offer_type" &&
+          !["GENERAL","PERCENTAGE","FLAT","BANNER"].includes(
+            String(b[f]).toUpperCase()
+          ))
+        return json({error:"Invalid offer type"},400,origin);
+
+      if (numeric.includes(f)) {
+        const value = num(b[f]);
+
+        if (value < 0 || (f === "is_active" && ![0,1].includes(value)))
+          return json({error:"Invalid value"},400,origin);
+
+        if (f === "discount_value" && value > 100 &&
+            String(b.offer_type || "").toUpperCase() === "PERCENTAGE")
+          return json({error:"Invalid percentage"},400,origin);
+
+        vals.push(value);
+      } else if (f === "offer_type") {
+        vals.push(String(b[f]).toUpperCase());
+      } else {
+        vals.push(clean(b[f]) || null);
+      }
+
+      sets.push(`${f}=?`);
+    }
+
+    if (!sets.length)
+      return json({error:"No changes provided"},400,origin);
+
+    sets.push("updated_at=?");
+    vals.push(now(),oid);
+
+    const result = await env.DB.prepare(
+      `UPDATE offers SET ${sets.join(",")} WHERE id=?`
+    ).bind(...vals).run();
+
+    if (!result.meta?.changes)
+      return json({error:"Offer not found"},404,origin);
+
+    await audit(env,u,"offer.update","offer",oid,b);
+    return json({ok:true},200,origin);
+  }
+
+  if (p.startsWith("/api/offers/") && method === "DELETE") {
+    const oid = decodeURIComponent(p.split("/").pop());
+
+    const result = await env.DB.prepare(
+      "DELETE FROM offers WHERE id=?"
+    ).bind(oid).run();
+
+    if (!result.meta?.changes)
+      return json({error:"Offer not found"},404,origin);
+
+    await audit(env,u,"offer.delete","offer",oid);
+    return json({ok:true},200,origin);
   }
 
   if (p === "/api/me") {
