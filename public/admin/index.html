@@ -301,6 +301,9 @@ tbody tr:hover{background:#f8fbfd}
  <a class="nav active" href="#dashboard"><span>▦</span>Dashboard</a>
  <a class="nav" href="#medicineForm"><span>💊</span>Add Medicine</a>
  <a class="nav" href="#babyCareForm"><span>🍼</span>Baby Care</a>
+ <a class="nav" href="#offers" onclick="loadOffers()">
+  <span>🎁</span>Offers Management
+</a>
  <a class="nav" href="#stock"><span>▤</span>Inventory &amp; Stock</a>
  <div class="side-label">OPERATIONS</div>
  <a class="nav" href="#purchase"><span>📦</span>Purchase Entry</a>
@@ -443,6 +446,121 @@ tbody tr:hover{background:#f8fbfd}
  </div>
  <button class="wide" onclick="addBabyCare()">SAVE BABY CARE PRODUCT</button>
 </section>
+ 
+<!-- OFFERS MANAGEMENT -->
+<section id="offers" class="card section">
+ <span class="tag">MARKETING MANAGEMENT</span>
+
+ <div class="card-head">
+  <div>
+   <h2>🎁 Offers Management</h2>
+   <p class="note">Create and manage ONLINE DRS promotional offers.</p>
+  </div>
+  <button class="secondary small-btn" onclick="loadOffers()">
+   ↻ Refresh Offers
+  </button>
+ </div>
+
+ <div class="subpanel" id="offerForm">
+  <h3 id="offerFormTitle">Create New Offer</h3>
+
+  <div class="grid">
+   <div>
+    <label>Offer Title *</label>
+    <input id="offerTitle" placeholder="Example: Special Medicine Offer">
+   </div>
+
+   <div>
+    <label>Offer Type</label>
+    <select id="offerType">
+     <option value="GENERAL">General Offer</option>
+     <option value="PERCENTAGE">Percentage Discount</option>
+     <option value="FLAT">Flat Discount</option>
+     <option value="BANNER">Promotional Banner</option>
+    </select>
+   </div>
+
+   <div>
+    <label>Discount Value</label>
+    <input id="offerDiscount" type="number" min="0" value="0">
+   </div>
+
+   <div>
+    <label>Minimum Order Value ₹</label>
+    <input id="offerMinimum" type="number" min="0" value="0">
+   </div>
+
+   <div>
+    <label>Start Date & Time</label>
+    <input id="offerStart" type="datetime-local">
+   </div>
+
+   <div>
+    <label>Expiry Date & Time</label>
+    <input id="offerEnd" type="datetime-local">
+   </div>
+
+   <div>
+    <label>Banner Image URL</label>
+    <input id="offerImage" type="url" placeholder="https://...">
+   </div>
+
+   <div>
+    <label>Offer Link</label>
+    <input id="offerLink" type="text" placeholder="#shop or https://...">
+   </div>
+
+   <div>
+    <label>Offer Status</label>
+    <select id="offerActive">
+     <option value="1">Active</option>
+     <option value="0">Inactive</option>
+    </select>
+   </div>
+  </div>
+
+  <label>Description</label>
+  <input id="offerDescription" placeholder="Enter offer details">
+
+  <button id="offerSaveBtn" class="wide" onclick="saveOffer()">
+   SAVE OFFER
+  </button>
+
+  <button type="button" class="outline wide"
+   onclick="resetOfferForm()">
+   CLEAR FORM
+  </button>
+ </div>
+
+ <hr class="form-divider">
+
+ <div class="card-head">
+  <div>
+   <h2>All Offers</h2>
+   <p class="note">Manage active and inactive offers.</p>
+  </div>
+ </div>
+
+ <div class="wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>Offer</th>
+     <th>Type</th>
+     <th>Discount</th>
+     <th>Minimum</th>
+     <th>Expiry</th>
+     <th>Status</th>
+     <th>Actions</th>
+    </tr>
+   </thead>
+   <tbody id="offerRows">
+    <tr><td colspan="7">Click Refresh Offers to load offers.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
 
 <!-- STOCK -->
 <section id="stock" class="card section">
@@ -1212,5 +1330,6 @@ $("purchaseDate").value=new Date().toISOString().slice(0,10);
 
 check();
 </script>
+ <script src="/admin/offers.js"></script>
 </body>
 </html>
