@@ -466,12 +466,20 @@ footer a{color:#a7ead8}
 #medicineArea[hidden],#catalogueChoices[hidden]{display:none!important}
 
 /* RESPONSIVE */
+
 @media(max-width:1000px){
  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .nav{gap:0;justify-content:flex-start;overflow-x:auto}
+ .nav{
+  gap:0;
+  justify-content:center;
+  flex-wrap:wrap;
+  overflow:visible;
+ }
  .category-menu{justify-content:flex-start}
  .offer-grid{grid-template-columns:repeat(2,1fr)}
  .mega-menu{width:min(700px,90vw)}
+}
+
 }
 @media(max-width:700px){
  header{min-height:65px;padding:8px 12px;gap:8px}
@@ -484,9 +492,21 @@ footer a{color:#a7ead8}
  .header-search button{height:31px;width:31px;top:4px;right:4px}
  .header-actions{gap:8px;font-size:10px}
  .header-actions .login-link{display:none}
- .nav{justify-content:flex-start;gap:0;padding:0 8px;overflow:visible}
- .nav-trigger,.nav-direct{padding:14px 10px;font-size:9px}
- .nav-item{position:static}
+ .
+.nav{
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:0 3px;
+ padding:0 6px;
+ overflow:visible;
+}
+
+.nav-trigger,.nav-direct{
+ padding:11px 9px;
+ font-size:9px;
+}
+
  .mega-menu{
   position:absolute;left:8px;right:8px;top:100%;width:auto;
   max-height:65vh;overflow:auto;padding:15px;
@@ -781,7 +801,7 @@ footer a{color:#a7ead8}
   </div>
  </div>
 
- <a class="nav-direct" href="/booking/">LAB TESTS</a>
+ 
  <a class="nav-direct" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20doctor%20consultation.">CONSULT DOCTORS</a>
  <a class="nav-direct" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20information%20about%20cancer%20care.">CANCER CARE</a>
 
