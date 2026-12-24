@@ -44,7 +44,7 @@ button{cursor:pointer;border:0}
 header{
  min-height:75px;background:#fff;display:flex;align-items:center;
  justify-content:space-between;padding:10px 4%;
- position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);
+ position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);
  box-shadow:0 4px 18px rgba(16,45,79,.045);gap:20px
 }
 .brand{display:flex;align-items:center;gap:11px;min-width:175px}
@@ -66,14 +66,52 @@ header{
 .header-actions{display:flex;align-items:center;gap:17px;font-size:12px;font-weight:800}
 .header-actions a{white-space:nowrap;color:var(--navy)}
 .header-actions .cart-link{color:var(--teal)}
+
+/* MAIN NAVIGATION + MEGA MENU */
 .nav{
- display:flex;align-items:center;justify-content:center;gap:27px;
- padding:14px 15px;background:#fff;border-bottom:1px solid var(--line);
- font-size:11px;font-weight:850;overflow-x:auto;white-space:nowrap
+ display:flex;align-items:center;justify-content:center;gap:5px;
+ padding:0 15px;background:#fff;border-bottom:1px solid var(--line);
+ font-size:11px;font-weight:850;position:relative;z-index:40
 }
-.nav a{color:#53677c}
-.nav a:hover{color:var(--teal)}
-.nav .nav-highlight{color:var(--teal)}
+.nav-item{position:relative}
+.nav-trigger{
+ display:flex;align-items:center;gap:7px;padding:17px 12px;
+ background:transparent;color:#53677c;font-size:11px;font-weight:850;
+ white-space:nowrap;border-bottom:3px solid transparent
+}
+.nav-trigger:hover,.nav-item.open>.nav-trigger{
+ color:var(--teal);border-bottom-color:var(--teal)
+}
+.nav-trigger .chevron{font-size:10px;transition:.2s}
+.nav-item.open .chevron{transform:rotate(180deg)}
+.mega-menu{
+ display:none;position:absolute;left:0;top:100%;width:min(780px,90vw);
+ background:#fff;border:1px solid var(--line);border-radius:0 0 15px 15px;
+ box-shadow:0 15px 35px #102d4f18;padding:22px;
+ white-space:normal;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px
+}
+.nav-item.open .mega-menu{display:grid}
+.mega-column h4{
+ margin:0 0 12px;color:var(--navy);font-size:12px;
+ padding-bottom:9px;border-bottom:1px solid var(--line)
+}
+.mega-column a{
+ display:block;padding:8px 0;color:#65778a;font-size:11px;
+ font-weight:600;line-height:1.4
+}
+.mega-column a:hover{color:var(--teal);padding-left:4px}
+.mega-column .mega-all{color:var(--teal);font-weight:900}
+.mega-feature{
+ background:linear-gradient(145deg,#e7f6ef,#eff5fa);
+ border-radius:12px;padding:15px;grid-column:1/-1;
+ color:var(--navy);font-size:11px;line-height:1.8
+}
+.mega-feature strong{font-size:13px;display:block;margin-bottom:4px}
+.nav-direct{
+ padding:17px 12px;color:#53677c;white-space:nowrap;
+ display:block;font-size:11px;font-weight:850
+}
+.nav-direct:hover{color:var(--teal)}
 
 /* LOCATION */
 .location-bar{
@@ -92,10 +130,10 @@ header{
 }
 #locationMessage{font-size:10px;color:var(--teal)}
 
-/* CATEGORY MENU */
+/* CATEGORY SHORTCUTS */
 .category-menu{
- display:flex;justify-content:center;gap:27px;align-items:center;
- padding:14px 12px;background:#fff;overflow-x:auto;white-space:nowrap;
+ display:flex;justify-content:center;gap:24px;align-items:center;
+ padding:13px 12px;background:#fff;overflow-x:auto;white-space:nowrap;
  border-bottom:1px solid var(--line);font-size:11px;color:#617387
 }
 .category-menu a:hover{color:var(--teal)}
@@ -181,6 +219,30 @@ header{
  display:grid;place-items:center;font-size:25px;margin:0 auto 12px}
 .category strong{font-size:12px;color:var(--navy)}
 .category small{display:block;color:var(--muted);font-size:10px;margin-top:7px}
+
+/* CATEGORY BROWSER */
+.subcategory-panel{
+ background:#fff;border:1px solid var(--line);border-radius:18px;
+ padding:20px;margin:20px 0;box-shadow:var(--soft-shadow)
+}
+.subcategory-heading{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;flex-wrap:wrap;margin-bottom:14px
+}
+.subcategory-heading strong{font-size:14px;color:var(--navy)}
+.subcategory-heading small{font-size:10px;color:var(--muted)}
+.subcategory-chips{display:flex;flex-wrap:wrap;gap:9px}
+.subcategory-chip{
+ padding:11px 15px;border:1px solid var(--line);border-radius:25px;
+ background:#f8fafb;color:#53677c;font-size:11px;font-weight:750;
+ transition:.2s
+}
+.subcategory-chip:hover,.subcategory-chip.active{
+ background:var(--mint);border-color:#9bd6c6;color:var(--teal)
+}
+.clear-filter{
+ background:transparent;color:#b65b51;font-size:10px;font-weight:850
+}
 
 /* SHOP SEARCH */
 .search{width:min(100%,390px);padding:14px 18px;border:1px solid #dce5eb;
@@ -269,6 +331,8 @@ header{
 .baby-item button{background:#e8f5ef;color:var(--navy);border-radius:25px;
  padding:10px 17px;font-size:10px;font-weight:850}
 .baby-products{margin-top:22px}
+.baby-search{width:100%;padding:13px 16px;border:1px solid var(--line);
+ border-radius:10px;background:white;font-size:12px;margin:12px 0 17px}
 
 /* PROMOTION */
 .promo{background:linear-gradient(115deg,#e2f4ed,#eff5f4);
@@ -313,16 +377,16 @@ footer strong{font-size:16px;color:white}
 footer a{color:#a7ead8}
 
 /* CART */
-.cart-fab{position:fixed;right:19px;bottom:20px;z-index:25;
+.cart-fab{position:fixed;right:19px;bottom:20px;z-index:60;
  background:linear-gradient(110deg,#079b83,#087c79);color:white;
  border-radius:35px;padding:14px 19px;box-shadow:0 8px 25px #082f4030;
  font-size:11px;font-weight:900}
 .cart-fab span{background:white;color:var(--teal);border-radius:50%;padding:4px 8px;margin-left:6px}
-.overlay{position:fixed;inset:0;background:#031c27a8;z-index:29;
+.overlay{position:fixed;inset:0;background:#031c27a8;z-index:69;
  opacity:0;visibility:hidden;transition:.25s}
 .overlay.open{opacity:1;visibility:visible}
 .drawer{position:fixed;right:-450px;top:0;width:min(440px,94vw);
- height:100%;background:white;z-index:30;padding:22px;overflow:auto;
+ height:100%;background:white;z-index:70;padding:22px;overflow:auto;
  transition:.3s;box-shadow:-12px 0 40px #0002}
 .drawer.open{right:0}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;
@@ -346,8 +410,10 @@ footer a{color:#a7ead8}
 /* RESPONSIVE */
 @media(max-width:1000px){
  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .nav{gap:18px}.category-menu{justify-content:flex-start}
+ .nav{gap:0;justify-content:flex-start;overflow-x:auto}
+ .category-menu{justify-content:flex-start}
  .offer-grid{grid-template-columns:repeat(2,1fr)}
+ .mega-menu{width:min(700px,90vw)}
 }
 @media(max-width:700px){
  header{min-height:65px;padding:8px 12px;gap:8px}
@@ -360,7 +426,18 @@ footer a{color:#a7ead8}
  .header-search button{height:31px;width:31px;top:4px;right:4px}
  .header-actions{gap:8px;font-size:10px}
  .header-actions .login-link{display:none}
- .nav{justify-content:flex-start;gap:22px;padding:12px 15px;font-size:10px}
+ .nav{justify-content:flex-start;gap:0;padding:0 8px;overflow:visible}
+ .nav-trigger,.nav-direct{padding:14px 10px;font-size:9px}
+ .nav-item{position:static}
+ .mega-menu{
+  position:absolute;left:8px;right:8px;top:100%;width:auto;
+  max-height:65vh;overflow:auto;padding:15px;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+  border-radius:0 0 14px 14px
+ }
+ .mega-column h4{font-size:11px}
+ .mega-column a{font-size:10px;padding:7px 0}
+ .mega-feature{font-size:10px}
  .location-bar{padding:11px 13px;gap:8px}
  .location-title{font-size:10px}
  .location-inputs{max-width:none;width:100%;flex:auto}
@@ -402,9 +479,11 @@ footer a{color:#a7ead8}
  .catalogue-choice strong{font-size:19px}
  .catalogue-choice small{font-size:9px}
  .choice-link{padding:10px 12px;font-size:9px}
+ .subcategory-panel{padding:14px}
+ .subcategory-chip{padding:9px 12px;font-size:10px}
  .cart-fab{bottom:75px;right:11px;padding:11px 15px}
  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:62px;
- background:white;border-top:1px solid var(--line);z-index:24;
+ background:white;border-top:1px solid var(--line);z-index:55;
  justify-content:space-around;align-items:center;box-shadow:0 -4px 20px #082f4009}
  .mobile-nav a{display:flex;flex-direction:column;align-items:center;
  gap:3px;font-size:9px;color:var(--muted);font-weight:850}
@@ -417,18 +496,17 @@ footer a{color:#a7ead8}
  .header-actions{font-size:9px}
  .hero h1{font-size:33px}
  .product-art{height:95px}
+ .nav-trigger,.nav-direct{padding:13px 8px;font-size:8px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- TOP ANNOUNCEMENT -->
 <div class="topline">
  ONLINE DRS · DRS PATH LAB &amp; PHARMACY · YOUR HEALTH, OUR PRIORITY · 9660073709
 </div>
 
-<!-- RUNNING ADVERTISEMENT -->
 <div class="offer-strip">
  <div class="offer-track">
   ✦ WELCOME TO ONLINE DRS ✦ MEDICINES · LAB TESTS · BABY CARE ✦
@@ -437,7 +515,7 @@ footer a{color:#a7ead8}
  </div>
 </div>
 
-<!-- MAIN HEADER -->
+<!-- HEADER -->
 <header>
  <a class="brand" href="/">
   <img src="/assets/drs-logo.png" alt="DRS Path Lab and Pharmacy Logo"
@@ -458,25 +536,200 @@ footer a{color:#a7ead8}
  <div class="header-actions">
   <a class="login-link" href="#contact">Login | Signup</a>
   <a href="#contact">Need Help?</a>
-  <a href="javascript:void(0)" class="cart-link" id="headerCartLink">
-   🛒 Cart
-  </a>
+  <a href="javascript:void(0)" class="cart-link" id="headerCartLink">🛒 Cart</a>
  </div>
 </header>
 
-<!-- MAIN NAVIGATION -->
-<nav class="nav">
- <a href="/">HOME</a>
- <a href="#shop" class="nav-highlight">MEDICINES</a>
- <a href="/booking/">LAB TESTS</a>
- <a href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20doctor%20consultation.">CONSULT DOCTORS</a>
- <a href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20information%20about%20cancer%20care.">CANCER CARE</a>
- <a href="#categories">HEALTHCARE</a>
- <a href="#contact">PARTNERSHIPS</a>
- <a href="#contact">CORPORATES</a>
+<!-- MAIN NAVIGATION WITH MEGA MENUS -->
+<nav class="nav" id="mainNavigation">
+
+ <div class="nav-item">
+  <a class="nav-direct" href="/">HOME</a>
+ </div>
+
+ <div class="nav-item">
+  <button class="nav-trigger" type="button" aria-expanded="false">
+   MEDICINES <span class="chevron">▼</span>
+  </button>
+  <div class="mega-menu">
+   <div class="mega-column">
+    <h4>Medicine Categories</h4>
+    <a href="#shop" data-query="All Medicines" data-open-medicines>All Medicines</a>
+    <a href="#shop" data-query="Prescription Medicines" data-open-medicines>Prescription Medicines</a>
+    <a href="#shop" data-query="OTC Medicines" data-open-medicines>OTC Medicines</a>
+    <a href="#shop" data-query="Generic Medicines" data-open-medicines>Generic Medicines</a>
+    <a href="#shop" data-query="Branded Medicines" data-open-medicines>Branded Medicines</a>
+   </div>
+   <div class="mega-column">
+    <h4>Health Conditions</h4>
+    <a href="#shop" data-query="Diabetes Care" data-open-medicines>Diabetes Care</a>
+    <a href="#shop" data-query="Heart Care" data-open-medicines>Heart Care</a>
+    <a href="#shop" data-query="Pain Relief" data-open-medicines>Pain Relief</a>
+    <a href="#shop" data-query="Cold and Cough" data-open-medicines>Cold &amp; Cough</a>
+    <a href="#shop" data-query="Digestive Health" data-open-medicines>Digestive Health</a>
+   </div>
+   <div class="mega-column">
+    <h4>More Medicines</h4>
+    <a href="#shop" data-query="Vitamins" data-open-medicines>Vitamins &amp; Supplements</a>
+    <a href="#shop" data-query="Skin Care" data-open-medicines>Skin Care</a>
+    <a href="#shop" data-query="Hair Care" data-open-medicines>Hair Care</a>
+    <a href="#shop" data-query="Eye Care" data-open-medicines>Eye Care</a>
+    <a href="#shop" data-query="Women Health" data-open-medicines>Women's Health</a>
+   </div>
+   <div class="mega-feature">
+    <strong>💊 ONLINE DRS Medicine Store</strong>
+    Search medicines, check current stock and request pharmacy assistance.
+    <a class="mega-all" href="#shop" data-open-medicines>EXPLORE ALL MEDICINES →</a>
+   </div>
+  </div>
+ </div>
+
+ <div class="nav-item">
+  <button class="nav-trigger" type="button" aria-expanded="false">
+   BABY CARE <span class="chevron">▼</span>
+  </button>
+  <div class="mega-menu">
+   <div class="mega-column">
+    <h4>Baby Essentials</h4>
+    <a href="#babycare" data-baby-query="Diapers" data-open-baby>Baby Diapers</a>
+    <a href="#babycare" data-baby-query="Baby Food" data-open-baby>Baby Food</a>
+    <a href="#babycare" data-baby-query="Baby Wipes" data-open-baby>Baby Wipes</a>
+    <a href="#babycare" data-baby-query="Baby Accessories" data-open-baby>Baby Accessories</a>
+   </div>
+   <div class="mega-column">
+    <h4>Baby Skin Care</h4>
+    <a href="#babycare" data-baby-query="Baby Powder" data-open-baby>Baby Powder</a>
+    <a href="#babycare" data-baby-query="Baby Cream" data-open-baby>Baby Cream</a>
+    <a href="#babycare" data-baby-query="Baby Lotion" data-open-baby>Baby Lotion</a>
+    <a href="#babycare" data-baby-query="Baby Oil" data-open-baby>Baby Oil</a>
+   </div>
+   <div class="mega-column">
+    <h4>Baby Hygiene</h4>
+    <a href="#babycare" data-baby-query="Baby Shampoo" data-open-baby>Baby Shampoo</a>
+    <a href="#babycare" data-baby-query="Baby Bath" data-open-baby>Baby Bath</a>
+    <a href="#babycare" data-baby-query="Baby Soap" data-open-baby>Baby Soap</a>
+    <a href="#babycare" data-baby-query="Baby Oral Care" data-open-baby>Baby Oral Care</a>
+   </div>
+   <div class="mega-feature">
+    <strong>🍼 Baby Care &amp; Essentials</strong>
+    Browse available baby products and enquire about brands and pack sizes.
+    <a class="mega-all" href="#babycare" data-open-baby>EXPLORE BABY CARE →</a>
+   </div>
+  </div>
+ </div>
+
+ <div class="nav-item">
+  <button class="nav-trigger" type="button" aria-expanded="false">
+   PERSONAL CARE <span class="chevron">▼</span>
+  </button>
+  <div class="mega-menu">
+   <div class="mega-column">
+    <h4>Skin &amp; Hair</h4>
+    <a href="#shop" data-query="Skin Care" data-open-medicines>Skin Care</a>
+    <a href="#shop" data-query="Face Wash" data-open-medicines>Face Wash</a>
+    <a href="#shop" data-query="Moisturizers" data-open-medicines>Moisturizers</a>
+    <a href="#shop" data-query="Hair Care" data-open-medicines>Hair Care</a>
+    <a href="#shop" data-query="Hair Oil" data-open-medicines>Hair Oil</a>
+   </div>
+   <div class="mega-column">
+    <h4>Daily Hygiene</h4>
+    <a href="#shop" data-query="Oral Care" data-open-medicines>Oral Care</a>
+    <a href="#shop" data-query="Toothpaste" data-open-medicines>Toothpaste</a>
+    <a href="#shop" data-query="Body Wash" data-open-medicines>Body Wash</a>
+    <a href="#shop" data-query="Deodorants" data-open-medicines>Deodorants</a>
+   </div>
+   <div class="mega-column">
+    <h4>Personal Wellness</h4>
+    <a href="#shop" data-query="Men Grooming" data-open-medicines>Men's Grooming</a>
+    <a href="#shop" data-query="Women Care" data-open-medicines>Women's Care</a>
+    <a href="#shop" data-query="Feminine Hygiene" data-open-medicines>Feminine Hygiene</a>
+   </div>
+  </div>
+ </div>
+
+ <div class="nav-item">
+  <button class="nav-trigger" type="button" aria-expanded="false">
+   VITAMINS <span class="chevron">▼</span>
+  </button>
+  <div class="mega-menu">
+   <div class="mega-column">
+    <h4>Vitamins</h4>
+    <a href="#shop" data-query="Multivitamins" data-open-medicines>Multivitamins</a>
+    <a href="#shop" data-query="Vitamin D" data-open-medicines>Vitamin D</a>
+    <a href="#shop" data-query="Vitamin B12" data-open-medicines>Vitamin B12</a>
+    <a href="#shop" data-query="Vitamin C" data-open-medicines>Vitamin C</a>
+   </div>
+   <div class="mega-column">
+    <h4>Nutrition</h4>
+    <a href="#shop" data-query="Protein Supplements" data-open-medicines>Protein Supplements</a>
+    <a href="#shop" data-query="Calcium" data-open-medicines>Calcium</a>
+    <a href="#shop" data-query="Iron Supplements" data-open-medicines>Iron Supplements</a>
+    <a href="#shop" data-query="Omega 3" data-open-medicines>Omega 3</a>
+   </div>
+   <div class="mega-column">
+    <h4>Wellness</h4>
+    <a href="#shop" data-query="Immunity" data-open-medicines>Immunity Support</a>
+    <a href="#shop" data-query="Nutrition" data-open-medicines>Daily Nutrition</a>
+    <a href="#shop" data-query="Electrolytes" data-open-medicines>Electrolytes</a>
+   </div>
+  </div>
+ </div>
+
+ <div class="nav-item">
+  <button class="nav-trigger" type="button" aria-expanded="false">
+   HEALTHCARE DEVICES <span class="chevron">▼</span>
+  </button>
+  <div class="mega-menu">
+   <div class="mega-column">
+    <h4>Monitoring Devices</h4>
+    <a href="#shop" data-query="BP Monitor" data-open-medicines>BP Monitor</a>
+    <a href="#shop" data-query="Glucometer" data-open-medicines>Glucometer</a>
+    <a href="#shop" data-query="Pulse Oximeter" data-open-medicines>Pulse Oximeter</a>
+    <a href="#shop" data-query="Thermometer" data-open-medicines>Thermometer</a>
+   </div>
+   <div class="mega-column">
+    <h4>Medical Equipment</h4>
+    <a href="#shop" data-query="Nebulizer" data-open-medicines>Nebulizer</a>
+    <a href="#shop" data-query="Weighing Scale" data-open-medicines>Weighing Scale</a>
+    <a href="#shop" data-query="Heating Pad" data-open-medicines>Heating Pad</a>
+    <a href="#shop" data-query="Medical Support" data-open-medicines>Medical Support</a>
+   </div>
+   <div class="mega-column">
+    <h4>Surgical Supplies</h4>
+    <a href="#shop" data-query="Bandage" data-open-medicines>Bandages &amp; Dressings</a>
+    <a href="#shop" data-query="Surgical Tape" data-open-medicines>Surgical Tapes</a>
+    <a href="#shop" data-query="Syringes" data-open-medicines>Needles &amp; Syringes</a>
+    <a href="#shop" data-query="Gloves" data-open-medicines>Medical Gloves</a>
+   </div>
+  </div>
+ </div>
+
+ <div class="nav-item">
+  <button class="nav-trigger" type="button" aria-expanded="false">
+   AYURVEDA <span class="chevron">▼</span>
+  </button>
+  <div class="mega-menu">
+   <div class="mega-column">
+    <h4>Ayurvedic Products</h4>
+    <a href="#shop" data-query="Ayurvedic Medicines" data-open-medicines>Ayurvedic Medicines</a>
+    <a href="#shop" data-query="Herbal Products" data-open-medicines>Herbal Products</a>
+    <a href="#shop" data-query="Ayurvedic Oil" data-open-medicines>Ayurvedic Oils</a>
+   </div>
+   <div class="mega-column">
+    <h4>Natural Wellness</h4>
+    <a href="#shop" data-query="Herbal Supplements" data-open-medicines>Herbal Supplements</a>
+    <a href="#shop" data-query="Digestive Wellness" data-open-medicines>Digestive Wellness</a>
+   </div>
+  </div>
+ </div>
+
+ <a class="nav-direct" href="/booking/">LAB TESTS</a>
+ <a class="nav-direct" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20doctor%20consultation.">CONSULT DOCTORS</a>
+ <a class="nav-direct" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20information%20about%20cancer%20care.">CANCER CARE</a>
+
 </nav>
 
-<!-- LOCATION SELECTOR -->
+<!-- LOCATION -->
 <div class="location-bar">
  <div class="location-title">📍 Deliver / Service Location</div>
  <div class="location-inputs">
@@ -493,11 +746,11 @@ footer a{color:#a7ead8}
  <a href="#offers">Health Offers</a>
  <a href="#categories">Winter Care</a>
  <a href="#categories">Vitamins &amp; Nutrition</a>
- <a href="#babycare">Baby Care</a>
+ <a href="#babycare" data-open-baby>Baby Care</a>
  <a href="#categories">Personal Care</a>
  <a href="#categories">Healthcare Devices</a>
  <a href="#categories">Fitness &amp; Health</a>
- <a href="#contact">Ayurveda</a>
+ <a href="#categories">Ayurveda</a>
  <a href="#contact">Homeopathy</a>
 </div>
 
@@ -512,7 +765,7 @@ footer a{color:#a7ead8}
     assistance. Explore the DRS online pharmacy experience.
    </p>
    <div class="hero-actions">
-    <a class="btn-light" href="#shop">EXPLORE MEDICINES →</a>
+    <a class="btn-light" href="#shop" data-open-medicines>EXPLORE MEDICINES →</a>
     <a class="btn-glass" href="https://wa.me/919660073709">WHATSAPP US</a>
    </div>
    <div class="hero-foot">PERSONAL ASSISTANCE · JODHPUR · DRS PHARMACY</div>
@@ -547,7 +800,6 @@ footer a{color:#a7ead8}
   <a href="https://wa.me/919660073709?text=Hello%20DRS%2C%20please%20share%20current%20offers."
    style="font-size:11px;color:var(--teal);font-weight:900">VIEW ALL OFFERS →</a>
  </div>
-
  <div class="offer-grid">
   <div class="offer-card">
    <div class="offer-logo">DRS</div>
@@ -557,7 +809,6 @@ footer a{color:#a7ead8}
     <a href="https://wa.me/919660073709">OFFER DETAILS →</a>
    </div>
   </div>
-
   <div class="offer-card">
    <div class="offer-logo green">💊</div>
    <div>
@@ -566,13 +817,12 @@ footer a{color:#a7ead8}
     <a href="#categories">EXPLORE PRODUCTS →</a>
    </div>
   </div>
-
   <div class="offer-card">
    <div class="offer-logo orange">🍼</div>
    <div>
     <h3>Baby Care Specials</h3>
     <p>Ask about baby care products, brands, sizes and current offers.</p>
-    <a href="#babycare">EXPLORE BABY CARE →</a>
+    <a href="#babycare" data-open-baby>EXPLORE BABY CARE →</a>
    </div>
   </div>
  </div>
@@ -587,42 +837,58 @@ footer a{color:#a7ead8}
  </div>
 
  <div class="category-grid">
-  <a class="category" href="#shop">
+  <a class="category" href="#shop" data-open-medicines data-query="All Medicines">
    <div class="category-icon">💊</div>
    <strong>Medicines</strong><small>Browse medicine catalogue</small>
   </a>
-  <a class="category" href="#babycare">
+  <a class="category" href="#babycare" data-open-baby>
    <div class="category-icon">🍼</div>
    <strong>Baby Care</strong><small>Baby products and essentials</small>
   </a>
-  <a class="category" href="#bestSellers">
+  <a class="category" href="#shop" data-open-medicines data-query="Vitamins">
    <div class="category-icon">🌿</div>
    <strong>Vitamins &amp; Nutrition</strong><small>Explore nutrition products</small>
   </a>
-  <a class="category" href="#bestSellers">
+  <a class="category" href="#shop" data-open-medicines data-query="Personal Care">
    <div class="category-icon">🧴</div>
    <strong>Personal Care</strong><small>Daily personal care</small>
   </a>
-  <a class="category" href="#bestSellers">
+  <a class="category" href="#shop" data-open-medicines data-query="Healthcare Devices">
    <div class="category-icon">🩺</div>
    <strong>Healthcare Devices</strong><small>Health monitoring essentials</small>
   </a>
-  <a class="category" href="#bestSellers">
+  <a class="category" href="#shop" data-open-medicines data-query="Winter Care">
    <div class="category-icon">❄️</div>
    <strong>Winter Care</strong><small>Seasonal healthcare essentials</small>
   </a>
-  <a class="category" href="#contact">
+  <a class="category" href="#shop" data-open-medicines data-query="Fitness Health">
    <div class="category-icon">🏃</div>
    <strong>Fitness &amp; Health</strong><small>Fitness and wellness products</small>
   </a>
-  <a class="category" href="#contact">
+  <a class="category" href="#shop" data-open-medicines data-query="Ayurveda">
    <div class="category-icon">🌱</div>
-   <strong>Ayurveda</strong><small>Ask about availability</small>
+   <strong>Ayurveda</strong><small>Ayurvedic products and essentials</small>
+  </a>
+  <a class="category" href="/booking/">
+   <div class="category-icon">🧪</div>
+   <strong>Lab Tests</strong><small>Book diagnostic tests</small>
+  </a>
+  <a class="category" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20doctor%20consultation.">
+   <div class="category-icon">👨‍⚕️</div>
+   <strong>Consult Doctors</strong><small>Request doctor consultation</small>
+  </a>
+  <a class="category" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20cancer%20care%20assistance.">
+   <div class="category-icon">🎗️</div>
+   <strong>Cancer Care</strong><small>Enquire about support</small>
+  </a>
+  <a class="category" href="#shop" data-open-medicines data-query="Homeopathy">
+   <div class="category-icon">🌼</div>
+   <strong>Homeopathy</strong><small>Homeopathic products</small>
   </a>
  </div>
 </section>
 
-<!-- BEST SELLERS / FEATURED CATEGORIES -->
+<!-- BEST SELLERS -->
 <section class="wrap" id="bestSellers">
  <div class="shop-heading">
   <div>
@@ -631,31 +897,30 @@ footer a{color:#a7ead8}
    <p class="section-sub">Browse the DRS catalogue for current stock and prices.</p>
   </div>
  </div>
-
  <div class="best-grid">
   <div class="best-card">
    <div class="best-icon">💊</div>
    <strong>Everyday Medicines</strong>
    <p>Find medicines in the DRS catalogue.</p>
-   <a href="#shop">SHOP MEDICINES →</a>
+   <a href="#shop" data-open-medicines>SHOP MEDICINES →</a>
   </div>
   <div class="best-card">
    <div class="best-icon">🧴</div>
    <strong>Personal Care</strong>
    <p>Explore personal care essentials.</p>
-   <a href="#categories">EXPLORE →</a>
+   <a href="#shop" data-open-medicines data-query="Personal Care">EXPLORE →</a>
   </div>
   <div class="best-card">
    <div class="best-icon">🍼</div>
    <strong>Baby Essentials</strong>
    <p>Browse baby care products.</p>
-   <a href="#babycare">EXPLORE →</a>
+   <a href="#babycare" data-open-baby>EXPLORE →</a>
   </div>
   <div class="best-card">
    <div class="best-icon">🩺</div>
    <strong>Health Devices</strong>
    <p>Ask about available healthcare devices.</p>
-   <a href="https://wa.me/919660073709">ENQUIRE →</a>
+   <a href="#shop" data-open-medicines data-query="Healthcare Devices">EXPLORE →</a>
   </div>
  </div>
 </section>
@@ -677,7 +942,6 @@ footer a{color:#a7ead8}
    <small>Search medicines, check stock and availability.</small>
    <span class="choice-link">EXPLORE MEDICINES →</span>
   </button>
-
   <button type="button" class="catalogue-choice" id="openBabyCare">
    <span class="choice-icon">🍼</span>
    <strong>Baby Care</strong>
@@ -686,7 +950,7 @@ footer a{color:#a7ead8}
   </button>
  </div>
 
- <!-- MEDICINES -->
+ <!-- MEDICINE CATALOGUE -->
  <div id="medicineArea" class="catalogue-view" hidden>
   <button type="button" class="back-catalogue" id="backFromMedicines">
    ← Back to ONLINE DRS
@@ -700,6 +964,33 @@ footer a{color:#a7ead8}
    </div>
    <input class="search" id="search" type="search"
     placeholder="⌕ Search medicine..." autocomplete="off">
+  </div>
+
+  <div class="subcategory-panel">
+   <div class="subcategory-heading">
+    <div>
+     <strong>Browse Medicine Subcategories</strong>
+     <small>Choose a category to search matching products.</small>
+    </div>
+    <button class="clear-filter" id="clearMedicineFilter" type="button">CLEAR FILTER ×</button>
+   </div>
+   <div class="subcategory-chips" id="medicineSubcategories">
+    <button class="subcategory-chip" data-query="All Medicines">All Medicines</button>
+    <button class="subcategory-chip" data-query="Prescription Medicines">Prescription Medicines</button>
+    <button class="subcategory-chip" data-query="OTC">OTC Medicines</button>
+    <button class="subcategory-chip" data-query="Generic">Generic Medicines</button>
+    <button class="subcategory-chip" data-query="Vitamins">Vitamins</button>
+    <button class="subcategory-chip" data-query="Diabetes">Diabetes Care</button>
+    <button class="subcategory-chip" data-query="Heart">Heart Care</button>
+    <button class="subcategory-chip" data-query="Pain Relief">Pain Relief</button>
+    <button class="subcategory-chip" data-query="Cold Cough">Cold &amp; Cough</button>
+    <button class="subcategory-chip" data-query="Digestive">Digestive Health</button>
+    <button class="subcategory-chip" data-query="Skin Care">Skin Care</button>
+    <button class="subcategory-chip" data-query="Hair Care">Hair Care</button>
+    <button class="subcategory-chip" data-query="Eye Care">Eye Care</button>
+    <button class="subcategory-chip" data-query="Women Health">Women's Health</button>
+    <button class="subcategory-chip" data-query="Ayurveda">Ayurveda</button>
+   </div>
   </div>
 
   <div class="notice" id="catalogueNotice">
@@ -722,12 +1013,27 @@ footer a{color:#a7ead8}
  <button type="button" class="back-catalogue" id="backFromBabyCare">
   ← Back to ONLINE DRS
  </button>
+
  <div class="baby-banner">
   <div class="section-label">LITTLE ONES · BIG CARE</div>
   <h2>Baby Care &amp; Essentials</h2>
   <p>Explore our Baby Care products, brands, pack sizes and availability.</p>
  </div>
- <div id="babyCategoryGrid" class="baby-grid"></div>
+
+ <div class="subcategory-panel">
+  <div class="subcategory-heading">
+   <div>
+    <strong>Baby Care Subcategories</strong>
+    <small>Select a category to filter available products.</small>
+   </div>
+   <button class="clear-filter" id="clearBabyFilter" type="button">CLEAR FILTER ×</button>
+  </div>
+  <div id="babyCategoryGrid" class="baby-grid"></div>
+ </div>
+
+ <input class="baby-search" type="search" id="babySearch"
+  placeholder="Search baby care products...">
+
  <div id="babyProductArea" class="baby-products">
   <div class="empty">Loading Baby Care products...</div>
  </div>
@@ -807,14 +1113,13 @@ footer a{color:#a7ead8}
  Medicine availability and supply are subject to confirmation and applicable prescription requirements.
 </footer>
 
-<!-- CART BUTTON -->
+<!-- CART -->
 <button class="cart-fab" type="button" id="openCartBtn">
  🛒 MY CART <span id="cartCount">0</span>
 </button>
 
 <div class="overlay" id="overlay"></div>
 
-<!-- CART DRAWER -->
 <aside class="drawer" id="drawer">
  <div class="drawer-head">
   <h2>Your Shopping Bag</h2>
@@ -839,56 +1144,240 @@ footer a{color:#a7ead8}
  </form>
 </aside>
 
-<!-- MOBILE NAVIGATION -->
+<!-- MOBILE NAV -->
 <nav class="mobile-nav">
  <a href="/"><span>⌂</span>Home</a>
- <a href="#shop"><span>💊</span>Shop</a>
+ <a href="#shop" data-open-medicines><span>💊</span>Shop</a>
  <a href="#prescription"><span>📄</span>Prescription</a>
  <a href="#contact"><span>☎</span>Contact</a>
 </nav>
 
-<!-- EXISTING JS FILES - KEEP THESE CONNECTIONS -->
+<!-- EXISTING JS CONNECTIONS: DO NOT REMOVE -->
 <script src="./medicines.js" defer></script>
 <script src="../assets/advertising.js" defer></script>
 
-<!-- CATALOGUE NAVIGATION -->
+<!-- CATEGORY NAVIGATION AND MEGA MENU -->
 <script>
 (function(){
  const choices=document.getElementById("catalogueChoices");
  const medicineArea=document.getElementById("medicineArea");
  const babyArea=document.getElementById("babycare");
+ const medicineSearch=document.getElementById("search");
+ const babySearch=document.getElementById("babySearch");
 
- const openMedicines=document.getElementById("openMedicines");
- const openBabyCare=document.getElementById("openBabyCare");
- const backFromMedicines=document.getElementById("backFromMedicines");
- const backFromBabyCare=document.getElementById("backFromBabyCare");
+ function closeMenus(except){
+  document.querySelectorAll(".nav-item.open").forEach(function(item){
+   if(item!==except){
+    item.classList.remove("open");
+    const trigger=item.querySelector(".nav-trigger");
+    if(trigger)trigger.setAttribute("aria-expanded","false");
+   }
+  });
+ }
+
+ document.querySelectorAll(".nav-trigger").forEach(function(trigger){
+  trigger.addEventListener("click",function(e){
+   e.preventDefault();
+   const item=trigger.closest(".nav-item");
+   const wasOpen=item.classList.contains("open");
+   closeMenus(item);
+   item.classList.toggle("open",!wasOpen);
+   trigger.setAttribute("aria-expanded",String(!wasOpen));
+  });
+ });
+
+ document.addEventListener("click",function(e){
+  if(!e.target.closest("#mainNavigation"))closeMenus();
+ });
+
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")closeMenus();
+ });
+
+ function scrollToShop(){
+  document.getElementById("shop").scrollIntoView({behavior:"smooth",block:"start"});
+ }
 
  function showChoices(){
   choices.hidden=false;
   medicineArea.hidden=true;
   babyArea.hidden=true;
-  document.getElementById("shop").scrollIntoView({behavior:"smooth",block:"start"});
+  scrollToShop();
  }
- function showMedicines(){
+
+ function showMedicines(query){
   choices.hidden=true;
   medicineArea.hidden=false;
   babyArea.hidden=true;
-  document.getElementById("shop").scrollIntoView({behavior:"smooth",block:"start"});
+
+  if(medicineSearch){
+   medicineSearch.value=(!query || query==="All Medicines")?"":query;
+   medicineSearch.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+
+  document.querySelectorAll(".subcategory-chip").forEach(function(chip){
+   chip.classList.toggle("active",!!query && chip.dataset.query===query);
+  });
+
+  closeMenus();
+  scrollToShop();
  }
- function showBabyCare(){
+
+ function showBabyCare(query){
   choices.hidden=true;
   medicineArea.hidden=true;
   babyArea.hidden=false;
+
+  if(babySearch){
+   babySearch.value=query||"";
+   babySearch.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+
+  closeMenus();
   babyArea.scrollIntoView({behavior:"smooth",block:"start"});
  }
 
- openMedicines.addEventListener("click",showMedicines);
- openBabyCare.addEventListener("click",showBabyCare);
- backFromMedicines.addEventListener("click",showChoices);
- backFromBabyCare.addEventListener("click",showChoices);
+ document.getElementById("openMedicines").addEventListener("click",function(){
+  showMedicines("");
+ });
 
- document.querySelectorAll('a[href="#shop"]').forEach(function(link){
-  link.addEventListener("click",function(){showChoices()});
+ document.getElementById("openBabyCare").addEventListener("click",function(){
+  showBabyCare("");
+ });
+
+ document.getElementById("backFromMedicines").addEventListener("click",showChoices);
+ document.getElementById("backFromBabyCare").addEventListener("click",showChoices);
+
+ document.addEventListener("click",function(e){
+  const medicineLink=e.target.closest("[data-open-medicines]");
+  if(medicineLink){
+   e.preventDefault();
+   showMedicines(medicineLink.dataset.query||"");
+   return;
+  }
+
+  const babyLink=e.target.closest("[data-open-baby]");
+  if(babyLink){
+   e.preventDefault();
+   showBabyCare(babyLink.dataset.babyQuery||"");
+  }
+ });
+
+ window.DRSShowMedicines=showMedicines;
+ window.DRSShowBabyCare=showBabyCare;
+ window.DRSShowChoices=showChoices;
+
+})();
+</script>
+
+<!-- MEDICINE SUBCATEGORY FILTER -->
+<script>
+(function(){
+ const search=document.getElementById("search");
+ const chips=document.querySelectorAll("#medicineSubcategories .subcategory-chip");
+ const clear=document.getElementById("clearMedicineFilter");
+
+ chips.forEach(function(chip){
+  chip.addEventListener("click",function(){
+   const query=chip.dataset.query||"";
+   search.value=query==="All Medicines"?"":query;
+   search.dispatchEvent(new Event("input",{bubbles:true}));
+
+   chips.forEach(function(c){c.classList.remove("active")});
+   chip.classList.add("active");
+  });
+ });
+
+ clear.addEventListener("click",function(){
+  search.value="";
+  search.dispatchEvent(new Event("input",{bubbles:true}));
+  chips.forEach(function(c){c.classList.remove("active")});
+ });
+})();
+</script>
+
+<!-- BABY CARE SUBCATEGORY FILTER -->
+<script>
+(function(){
+ const categories=[
+  {name:"All Baby Care",icon:"🍼",query:""},
+  {name:"Diapers",icon:"👶",query:"Diapers"},
+  {name:"Baby Food",icon:"🥣",query:"Baby Food"},
+  {name:"Baby Powder",icon:"🧴",query:"Baby Powder"},
+  {name:"Baby Cream",icon:"🧸",query:"Baby Cream"},
+  {name:"Baby Oil",icon:"🫒",query:"Baby Oil"},
+  {name:"Baby Shampoo",icon:"🧼",query:"Baby Shampoo"},
+  {name:"Baby Wipes",icon:"🧻",query:"Baby Wipes"},
+  {name:"Baby Accessories",icon:"🧸",query:"Baby Accessories"}
+ ];
+
+ const grid=document.getElementById("babyCategoryGrid");
+ const search=document.getElementById("babySearch");
+ const productArea=document.getElementById("babyProductArea");
+ let activeQuery="";
+
+ categories.forEach(function(category,index){
+  const card=document.createElement("div");
+  card.className="baby-item";
+  card.innerHTML=
+   '<div class="emoji">'+category.icon+'</div>'+
+   '<strong>'+category.name+'</strong>'+
+   '<small>Explore available products</small>'+
+   '<button type="button">VIEW PRODUCTS →</button>';
+
+  card.addEventListener("click",function(){
+   activeQuery=category.query;
+   search.value=category.query;
+   grid.querySelectorAll(".baby-item").forEach(function(item){
+    item.classList.remove("active");
+   });
+   card.classList.add("active");
+   filterBabyProducts();
+  });
+
+  if(index===0)card.classList.add("active");
+  grid.appendChild(card);
+ });
+
+ function filterBabyProducts(){
+  const query=(search.value||"").trim().toLowerCase();
+  const children=Array.from(productArea.children);
+  let visible=0;
+
+  children.forEach(function(item){
+   const text=(item.innerText||item.textContent||"").toLowerCase();
+   const match=!query || text.includes(query);
+   item.hidden=!match;
+   if(match && !item.classList.contains("empty"))visible++;
+  });
+
+  const existingEmpty=productArea.querySelector(".baby-filter-empty");
+  if(existingEmpty)existingEmpty.remove();
+
+  if(query && visible===0){
+   const empty=document.createElement("div");
+   empty.className="empty baby-filter-empty";
+   empty.textContent="No matching Baby Care products found. Please try another category or contact DRS Pharmacy.";
+   productArea.appendChild(empty);
+  }
+ }
+
+ search.addEventListener("input",filterBabyProducts);
+
+ const observer=new MutationObserver(function(){
+  filterBabyProducts();
+ });
+
+ observer.observe(productArea,{childList:true,subtree:true});
+
+ document.getElementById("clearBabyFilter").addEventListener("click",function(){
+  activeQuery="";
+  search.value="";
+  grid.querySelectorAll(".baby-item").forEach(function(item){
+   item.classList.remove("active");
+  });
+  grid.querySelector(".baby-item")?.classList.add("active");
+  filterBabyProducts();
  });
 
 })();
@@ -899,24 +1388,17 @@ footer a{color:#a7ead8}
 (function(){
  const form=document.getElementById("headerSearchForm");
  const headerSearch=document.getElementById("headerSearch");
- const medicineSearch=document.getElementById("search");
 
  form.addEventListener("submit",function(e){
   e.preventDefault();
   const term=headerSearch.value.trim();
+
   if(!term){
    document.getElementById("shop").scrollIntoView({behavior:"smooth"});
    return;
   }
 
-  document.getElementById("catalogueChoices").hidden=true;
-  document.getElementById("medicineArea").hidden=false;
-  document.getElementById("babycare").hidden=true;
-
-  medicineSearch.value=term;
-  medicineSearch.dispatchEvent(new Event("input",{bubbles:true}));
-
-  document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+  window.DRSShowMedicines(term);
  });
 })();
 </script>
@@ -968,7 +1450,10 @@ footer a{color:#a7ead8}
  }
 
  document.getElementById("openCartBtn").addEventListener("click",openCart);
- document.getElementById("headerCartLink").addEventListener("click",openCart);
+ document.getElementById("headerCartLink").addEventListener("click",function(e){
+  e.preventDefault();
+  openCart();
+ });
  document.getElementById("closeCartBtn").addEventListener("click",closeCart);
  overlay.addEventListener("click",closeCart);
 })();
@@ -1033,7 +1518,7 @@ footer a{color:#a7ead8}
    "Please guide me with the next steps.";
 
   window.open("https://wa.me/919660073709?text="+message,"_blank");
-  alert("WhatsApp opened. Please attach your prescription file in the chat.");
+  alert("WhatsApp opened. Please attach the prescription file in the chat.");
  });
 })();
 </script>
