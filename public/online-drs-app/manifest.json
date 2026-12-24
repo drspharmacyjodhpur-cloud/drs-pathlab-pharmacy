@@ -1,14 +1,14 @@
 
 {
   "id": "/online-drs-app/",
-  "name": "ONLINE DRS - Pharmacy",
-  "short_name": "ONLINE DRS",
-  "description": "DRS Pharmacy - Medicines and Healthcare",
+  "name": "DRS",
+  "short_name": "DRS",
+  "description": "DRS Pharmacy Mobile App",
   "start_url": "/online-drs-app/",
   "scope": "/online-drs-app/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f4f8fa",
+  "background_color": "#ffffff",
   "theme_color": "#082f3d",
   "icons": [
     {
@@ -21,7 +21,7 @@
       "src": "/online-drs-app/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
