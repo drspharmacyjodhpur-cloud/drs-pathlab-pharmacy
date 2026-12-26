@@ -68,45 +68,96 @@ header{
 .header-actions .cart-link{color:var(--teal)}
 
 
-/* MAIN NAVIGATION + MEGA MENU */
+/* PREMIUM AUTO-RUNNING NAVIGATION */
 .nav{
  display:flex;
- flex-wrap:wrap;
- align-items:center;
- justify-content:center;
- gap:0 5px;
- padding:0 12px;
+ flex-direction:column;
+ width:100%;
  background:#fff;
  border-bottom:1px solid var(--line);
- font-size:11px;
- font-weight:850;
  position:relative;
  z-index:40;
  overflow:visible;
+ font-size:11px;
+ font-weight:850;
 }
 
-.nav-item{position:relative;flex-shrink:0}
+.nav-lane{
+ width:100%;
+ overflow:hidden;
+ position:relative;
+ background:#fff;
+ border-bottom:1px solid #f0f3f6;
+}
+
+.nav-track{
+ display:flex;
+ align-items:center;
+ gap:5px;
+ width:max-content;
+ white-space:nowrap;
+ will-change:transform;
+ animation:navLeft 38s linear infinite;
+}
+
+.nav-lane-two .nav-track{
+ animation:navRight 42s linear infinite;
+}
+
+@keyframes navLeft{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
+}
+
+@keyframes navRight{
+ from{transform:translateX(-50%)}
+ to{transform:translateX(0)}
+}
+
+/* Touch, hover and open menu par pause */
+.nav-lane:hover .nav-track,
+.nav-lane:focus-within .nav-track,
+.nav.is-touching .nav-track,
+.nav:has(.nav-item.open) .nav-track{
+ animation-play-state:paused;
+}
+
+.nav:has(.nav-item.open) .nav-lane{
+ overflow:visible;
+}
+
+.nav-item{
+ position:relative;
+ flex-shrink:0;
+}
 
 .nav-trigger{
  display:flex;
  align-items:center;
  gap:7px;
- padding:13px 12px;
+ padding:15px 15px;
  background:transparent;
  color:#53677c;
  font-size:11px;
  font-weight:850;
  white-space:nowrap;
- border-bottom:3px solid transparent
+ border-bottom:3px solid transparent;
 }
 
-.nav-trigger:hover,.nav-item.open>.nav-trigger{
+.nav-trigger:hover,
+.nav-item.open>.nav-trigger{
  color:var(--teal);
- border-bottom-color:var(--teal)
+ border-bottom-color:var(--teal);
 }
 
-.nav-trigger .chevron{font-size:10px;transition:.2s}
-.nav-item.open .chevron{transform:rotate(180deg)}
+.nav-trigger .chevron{
+ font-size:10px;
+ transition:.2s;
+}
+
+.nav-item.open .chevron{
+ transform:rotate(180deg);
+}
 
 .mega-menu{
  display:none;
@@ -121,17 +172,20 @@ header{
  padding:22px;
  white-space:normal;
  grid-template-columns:repeat(3,minmax(0,1fr));
- gap:22px
+ gap:22px;
+ z-index:100;
 }
 
-.nav-item.open .mega-menu{display:grid}
+.nav-item.open .mega-menu{
+ display:grid;
+}
 
 .mega-column h4{
  margin:0 0 12px;
  color:var(--navy);
  font-size:12px;
  padding-bottom:9px;
- border-bottom:1px solid var(--line)
+ border-bottom:1px solid var(--line);
 }
 
 .mega-column a{
@@ -140,12 +194,18 @@ header{
  color:#65778a;
  font-size:11px;
  font-weight:600;
- line-height:1.4
+ line-height:1.4;
 }
 
-.mega-column a:hover{color:var(--teal);padding-left:4px}
+.mega-column a:hover{
+ color:var(--teal);
+ padding-left:4px;
+}
 
-.mega-column .mega-all{color:var(--teal);font-weight:900}
+.mega-column .mega-all{
+ color:var(--teal);
+ font-weight:900;
+}
 
 .mega-feature{
  background:linear-gradient(145deg,#e7f6ef,#eff5fa);
@@ -154,21 +214,60 @@ header{
  grid-column:1/-1;
  color:var(--navy);
  font-size:11px;
- line-height:1.8
+ line-height:1.8;
 }
 
-.mega-feature strong{font-size:13px;display:block;margin-bottom:4px}
+.mega-feature strong{
+ font-size:13px;
+ display:block;
+ margin-bottom:4px;
+}
 
 .nav-direct{
- padding:13px 12px;
+ display:block;
+ padding:15px 15px;
  color:#53677c;
  white-space:nowrap;
- display:block;
  font-size:11px;
- font-weight:850
+ font-weight:850;
 }
 
-.nav-direct:hover{color:var(--teal)}
+.nav-direct:hover{
+ color:var(--teal);
+}
+
+/* MOBILE NAVIGATION */
+@media(max-width:700px){
+ .nav-trigger,.nav-direct{
+  padding:13px 11px;
+  font-size:10px;
+ }
+
+ .mega-menu{
+  position:absolute;
+  left:0;
+  right:auto;
+  top:100%;
+  width:min(340px,90vw);
+  max-height:65vh;
+  overflow:auto;
+  padding:15px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  border-radius:0 0 14px 14px;
+ }
+
+ .mega-column h4{font-size:11px}
+ .mega-column a{font-size:10px;padding:7px 0}
+ .mega-feature{font-size:10px}
+}
+
+@media(max-width:360px){
+ .nav-trigger,.nav-direct{
+  padding:12px 9px;
+  font-size:9px;
+ }
+}
 
 
 /* LOCATION */
@@ -469,12 +568,7 @@ footer a{color:#a7ead8}
 
 @media(max-width:1000px){
  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .nav{
-  gap:0;
-  justify-content:center;
-  flex-wrap:wrap;
-  overflow:visible;
- }
+ 
  .category-menu{justify-content:flex-start}
  .offer-grid{grid-template-columns:repeat(2,1fr)}
  .mega-menu{width:min(700px,90vw)}
@@ -493,19 +587,9 @@ footer a{color:#a7ead8}
  .header-actions{gap:8px;font-size:10px}
  .header-actions .login-link{display:none}
  
-.nav{
- justify-content:center;
- align-items:center;
- flex-wrap:wrap;
- gap:0 3px;
- padding:0 6px;
- overflow:visible;
-}
 
-.nav-trigger,.nav-direct{
- padding:11px 9px;
- font-size:9px;
-}
+
+
 
  .mega-menu{
   position:absolute;left:8px;right:8px;top:100%;width:auto;
@@ -574,7 +658,7 @@ footer a{color:#a7ead8}
  .header-actions{font-size:9px}
  .hero h1{font-size:33px}
  .product-art{height:95px}
- .nav-trigger,.nav-direct{padding:13px 8px;font-size:8px}
+ 
 }
  /* MOBILE WIDTH FIX */
 html,body{
@@ -667,7 +751,8 @@ img{
 
 <!-- MAIN NAVIGATION WITH MEGA MENUS -->
 <nav class="nav" id="mainNavigation">
-
+<div class="nav-lane nav-lane-one">
+ <div class="nav-track">
  <div class="nav-item">
   <a class="nav-direct" href="/">HOME</a>
  </div>
@@ -799,7 +884,11 @@ img{
    </div>
   </div>
  </div>
+ </div>
+</div>
 
+<div class="nav-lane nav-lane-two">
+ <div class="nav-track">
  <div class="nav-item">
   <button class="nav-trigger" type="button" aria-expanded="false">
    HEALTHCARE DEVICES <span class="chevron">▼</span>
@@ -851,7 +940,8 @@ img{
  
  <a class="nav-direct" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20doctor%20consultation.">CONSULT DOCTORS</a>
  <a class="nav-direct" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20information%20about%20cancer%20care.">CANCER CARE</a>
-
+ </div>
+</div>
 </nav>
 
 <!-- LOCATION -->
@@ -1300,16 +1390,41 @@ img{
   });
  }
 
- document.querySelectorAll(".nav-trigger").forEach(function(trigger){
-  trigger.addEventListener("click",function(e){
-   e.preventDefault();
-   const item=trigger.closest(".nav-item");
-   const wasOpen=item.classList.contains("open");
-   closeMenus(item);
-   item.classList.toggle("open",!wasOpen);
-   trigger.setAttribute("aria-expanded",String(!wasOpen));
-  });
+  // Duplicate navigation for seamless running
+ const mainNavigation=document.getElementById("mainNavigation");
+
+ mainNavigation.querySelectorAll(".nav-track").forEach(function(track){
+  const original=track.innerHTML;
+  track.insertAdjacentHTML("beforeend",original);
  });
+
+ // Mega menu click handling for original and duplicate items
+ mainNavigation.addEventListener("click",function(e){
+  const trigger=e.target.closest(".nav-trigger");
+  if(!trigger)return;
+
+  e.preventDefault();
+
+  const item=trigger.closest(".nav-item");
+  const wasOpen=item.classList.contains("open");
+
+  closeMenus(item);
+
+  item.classList.toggle("open",!wasOpen);
+  trigger.setAttribute("aria-expanded",String(!wasOpen));
+ });
+
+ // Pause while user touches navigation
+ mainNavigation.addEventListener("pointerdown",function(){
+  mainNavigation.classList.add("is-touching");
+ });
+
+ function resumeNavigation(){
+  mainNavigation.classList.remove("is-touching");
+ }
+
+ mainNavigation.addEventListener("pointerup",resumeNavigation);
+ mainNavigation.addEventListener("pointercancel",resumeNavigation);
 
  document.addEventListener("click",function(e){
   if(!e.target.closest("#mainNavigation"))closeMenus();
