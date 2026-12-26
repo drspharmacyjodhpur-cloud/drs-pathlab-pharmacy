@@ -94,6 +94,39 @@ async function currentUser(req, env) {
   `).bind(await sha(token), now()).first();
 }
 
+function customerCookie(token) {
+  return `drs_customer_session=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000`;
+}
+
+async function currentCustomer(req, env) {
+  const token = (req.headers.get("Cookie") || "")
+    .split(";")
+    .map(x => x.trim())
+    .find(x => x.startsWith("drs_customer_session="))
+    ?.slice("drs_customer_session=".length);
+
+  if (!token) return null;
+
+  return await env.DB.prepare(`
+    SELECT c.id, c.name, c.phone, c.email, c.address
+    FROM customer_sessions s
+    JOIN customers c ON c.id=s.customer_id
+    WHERE s.token_hash=? AND s.expires_at>?
+  `).bind(await sha(token), now()).first();
+}
+
+async function createCustomerSession(customerId, env) {
+  const token = b64(crypto.getRandomValues(new Uint8Array(32)));
+  const expiry = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+
+  await env.DB.prepare(`
+    INSERT INTO customer_sessions(token_hash,customer_id,expires_at,created_at)
+    VALUES(?,?,?,?)
+  `).bind(await sha(token), customerId, expiry, now()).run();
+
+  return token;
+}
+
 async function handle(req, env, origin) {
   const url = new URL(req.url);
   const p = url.pathname;
@@ -320,6 +353,299 @@ async function handle(req, env, origin) {
         "access-control-allow-credentials": "true",
         "vary": "Origin",
         "set-cookie": "drs_session=; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=0"
+      }
+    });
+  }
+
+  /* CUSTOMER SIGNUP */
+
+  if (p === "/api/customer/signup" && method === "POST") {
+    const b = await body(req);
+    const name = clean(b.name);
+    const phone = clean(b.phone).replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+    const email = clean(b.email).toLowerCase();
+    const password = String(b.password || "");
+
+    if (!name || !/^[6-9]\d{9}$/.test(phone) ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        password.length < 8) {
+      return json({
+        error: "Name, valid mobile, email and password (minimum 8 characters) required"
+      }, 400, origin);
+    }
+
+    const existing = await env.DB.prepare(`
+      SELECT id FROM customers
+      WHERE phone=? OR lower(email)=?
+      LIMIT 1
+    `).bind(phone, email).first();
+
+    if (existing) {
+      return json({
+        error: "This mobile number or email is already registered"
+      }, 409, origin);
+    }
+
+    const customerId = id();
+    const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+    const passwordHash = await derive(password, salt);
+
+    await env.DB.prepare(`
+      INSERT INTO customers
+      (id,name,phone,email,password_hash,password_salt,address,created_at)
+      VALUES(?,?,?,?,?,?,?,?)
+    `).bind(
+      customerId, name, phone, email,
+      passwordHash, salt, clean(b.address), now()
+    ).run();
+
+    const token = await createCustomerSession(customerId, env);
+
+    return new Response(JSON.stringify({
+      ok: true,
+      message: "Customer account created",
+      customer: { id: customerId, name, phone, email }
+    }), {
+      status: 201,
+      headers: {
+        "content-type": "application/json",
+        "cache-control": "no-store",
+        "access-control-allow-origin": origin,
+        "access-control-allow-credentials": "true",
+        "set-cookie": customerCookie(token),
+        "vary": "Origin"
+      }
+    });
+  }
+
+  /* CUSTOMER LOGIN: MOBILE + PASSWORD */
+
+  if (p === "/api/customer/login" && method === "POST") {
+    const b = await body(req);
+    const phone = clean(b.phone).replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+    const password = String(b.password || "");
+
+    if (!/^[6-9]\d{9}$/.test(phone) || !password) {
+      return json({ error: "Valid mobile number and password required" }, 400, origin);
+    }
+
+    const customer = await env.DB.prepare(`
+      SELECT id,name,phone,email,password_hash,password_salt
+      FROM customers WHERE phone=? LIMIT 1
+    `).bind(phone).first();
+
+    if (!customer || !customer.password_hash || !customer.password_salt ||
+        await derive(password, customer.password_salt) !== customer.password_hash) {
+      return json({ error: "Invalid mobile number or password" }, 401, origin);
+    }
+
+    const token = await createCustomerSession(customer.id, env);
+
+    return new Response(JSON.stringify({
+      ok: true,
+      customer: {
+        id: customer.id,
+        name: customer.name,
+        phone: customer.phone,
+        email: customer.email
+      }
+    }), {
+      status: 200,
+      headers: {
+        "content-type": "application/json",
+        "cache-control": "no-store",
+        "access-control-allow-origin": origin,
+        "access-control-allow-credentials": "true",
+        "set-cookie": customerCookie(token),
+        "vary": "Origin"
+      }
+    });
+  }
+
+  /* CUSTOMER FORGOT PASSWORD: SEND OTP TO REGISTERED EMAIL */
+
+  if (p === "/api/customer/forgot-password" && method === "POST") {
+    const b = await body(req);
+    const email = clean(b.email).toLowerCase();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return json({ error: "Enter a valid email address" }, 400, origin);
+    }
+
+    const genericMessage = "If this email is registered, a password reset OTP will be sent.";
+
+    const customer = await env.DB.prepare(`
+      SELECT id,email FROM customers WHERE lower(email)=? LIMIT 1
+    `).bind(email).first();
+
+    if (!customer) {
+      return json({ ok: true, message: genericMessage }, 200, origin);
+    }
+
+    if (!env.RESEND_API_KEY || !env.MAIL_FROM) {
+      return json({
+        error: "Email service is not configured yet. Please configure RESEND_API_KEY and MAIL_FROM."
+      }, 503, origin);
+    }
+
+    const otp = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000)
+      .padStart(6, "0");
+
+    const otpId = id();
+    const expires = new Date(Date.now() + 10 * 60 * 1000).toISOString();
+
+    await env.DB.prepare(`
+      UPDATE password_reset_otps
+      SET used_at=?
+      WHERE email=? AND used_at IS NULL
+    `).bind(now(), email).run();
+
+    await env.DB.prepare(`
+      INSERT INTO password_reset_otps
+      (id,email,otp_hash,expires_at,attempts,used_at,created_at)
+      VALUES(?,?,?,?,0,NULL,?)
+    `).bind(
+      otpId, email, await sha(email + ":" + otp), expires, now()
+    ).run();
+
+    const mailResponse = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        from: env.MAIL_FROM,
+        to: [email],
+        subject: "DRS Customer Password Reset OTP",
+        html: `
+          <div style="font-family:Arial,sans-serif;max-width:500px;margin:auto">
+            <h2>DRS Customer Account</h2>
+            <p>Your password reset OTP is:</p>
+            <h1 style="letter-spacing:8px">${otp}</h1>
+            <p>This OTP expires in 10 minutes.</p>
+            <p>If you did not request this, please ignore this email.</p>
+          </div>
+        `
+      })
+    });
+
+    if (!mailResponse.ok) {
+      await env.DB.prepare(
+        "DELETE FROM password_reset_otps WHERE id=?"
+      ).bind(otpId).run();
+
+      console.error("DRS reset email failed:", await mailResponse.text());
+      return json({ error: "Email could not be sent. Please try again later." }, 502, origin);
+    }
+
+    return json({ ok: true, message: genericMessage }, 200, origin);
+  }
+
+  /* CUSTOMER RESET PASSWORD: VERIFY EMAIL OTP */
+
+  if (p === "/api/customer/reset-password" && method === "POST") {
+    const b = await body(req);
+    const email = clean(b.email).toLowerCase();
+    const otp = clean(b.otp);
+    const password = String(b.password || "");
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        !/^\d{6}$/.test(otp) || password.length < 8) {
+      return json({
+        error: "Valid email, 6-digit OTP and password (minimum 8 characters) required"
+      }, 400, origin);
+    }
+
+    const record = await env.DB.prepare(`
+      SELECT * FROM password_reset_otps
+      WHERE email=? AND used_at IS NULL AND expires_at>?
+      ORDER BY created_at DESC LIMIT 1
+    `).bind(email, now()).first();
+
+    if (!record || record.attempts >= 5) {
+      return json({ error: "OTP invalid or expired. Request a new OTP." }, 400, origin);
+    }
+
+    const submittedHash = await sha(email + ":" + otp);
+
+    if (submittedHash !== record.otp_hash) {
+      await env.DB.prepare(`
+        UPDATE password_reset_otps
+        SET attempts=attempts+1 WHERE id=?
+      `).bind(record.id).run();
+
+      return json({ error: "Incorrect OTP" }, 400, origin);
+    }
+
+    const customer = await env.DB.prepare(
+      "SELECT id FROM customers WHERE lower(email)=? LIMIT 1"
+    ).bind(email).first();
+
+    if (!customer) {
+      return json({ error: "Account not found" }, 404, origin);
+    }
+
+    const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+    const passwordHash = await derive(password, salt);
+
+    await env.DB.batch([
+      env.DB.prepare(`
+        UPDATE customers
+        SET password_hash=?,password_salt=?
+        WHERE id=?
+      `).bind(passwordHash, salt, customer.id),
+
+      env.DB.prepare(`
+        UPDATE password_reset_otps SET used_at=? WHERE id=?
+      `).bind(now(), record.id),
+
+      env.DB.prepare(`
+        DELETE FROM customer_sessions WHERE customer_id=?
+      `).bind(customer.id)
+    ]);
+
+    return json({
+      ok: true,
+      message: "Password reset successful. Please log in with your new password."
+    }, 200, origin);
+  }
+
+  /* CUSTOMER ACCOUNT DETAILS */
+
+  if (p === "/api/customer/me" && method === "GET") {
+    const customer = await currentCustomer(req, env);
+
+    if (!customer) {
+      return json({ error: "Customer login required" }, 401, origin);
+    }
+
+    return json({ ok: true, customer }, 200, origin);
+  }
+
+  /* CUSTOMER LOGOUT */
+
+  if (p === "/api/customer/logout" && method === "POST") {
+    const token = (req.headers.get("Cookie") || "")
+      .split(";")
+      .map(x => x.trim())
+      .find(x => x.startsWith("drs_customer_session="))
+      ?.slice("drs_customer_session=".length);
+
+    if (token) {
+      await env.DB.prepare(`
+        DELETE FROM customer_sessions WHERE token_hash=?
+      `).bind(await sha(token)).run();
+    }
+
+    return new Response(JSON.stringify({ ok: true }), {
+      headers: {
+        "content-type": "application/json",
+        "cache-control": "no-store",
+        "access-control-allow-origin": origin,
+        "access-control-allow-credentials": "true",
+        "set-cookie": "drs_customer_session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
+        "vary": "Origin"
       }
     });
   }
