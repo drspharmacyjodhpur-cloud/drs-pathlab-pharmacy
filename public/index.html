@@ -171,6 +171,247 @@ footer a:hover{color:#65dfbd}
 .whatsapp-float{position:fixed;right:17px;bottom:17px;z-index:110;background:#18a96c;color:#fff;padding:13px 18px;border-radius:40px;font-weight:900;font-size:12px;box-shadow:0 8px 25px #0002}
 .whatsapp-float:hover{background:#128b58}
 
+/* DRS CUSTOMER ACCOUNT */
+
+.account-btn {
+  background: #0b9f91;
+  border: 0;
+  white-space: nowrap;
+}
+
+.account-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(3, 35, 46, .72);
+  backdrop-filter: blur(7px);
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.account-modal.show {
+  display: flex;
+}
+
+.account-card {
+  width: 100%;
+  max-width: 430px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 22px;
+  padding: 27px;
+  box-shadow: 0 25px 80px #0004;
+  position: relative;
+}
+
+.account-close {
+  position: absolute;
+  right: 17px;
+  top: 15px;
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 50%;
+  background: #edf7f5;
+  color: var(--navy);
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.account-brand {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.account-brand img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.account-brand h2 {
+  font: 900 21px Manrope;
+  color: var(--navy);
+  margin-top: 8px;
+}
+
+.account-brand p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.account-form h3 {
+  font: 900 19px Manrope;
+  color: var(--navy);
+  margin-bottom: 7px;
+}
+
+.account-form .subtext {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.account-form label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 13px 0 6px;
+}
+
+.account-form input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dceae7;
+  border-radius: 10px;
+  outline: none;
+  font: 14px 'DM Sans';
+  color: var(--ink);
+  background: #fbfefd;
+}
+
+.account-form input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px #0b9f9115;
+}
+
+.account-submit {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #087e83, #0b9f91);
+  color: white;
+  font-weight: 900;
+  font-size: 13px;
+  cursor: pointer;
+  margin-top: 19px;
+}
+
+.account-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.account-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+
+.account-links button {
+  border: 0;
+  background: none;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.account-message {
+  display: none;
+  padding: 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 13px;
+}
+
+.account-message.success {
+  display: block;
+  background: #e8f8ef;
+  color: #087c4b;
+}
+
+.account-message.error {
+  display: block;
+  background: #fff0ef;
+  color: #bd3535;
+}
+
+.account-panel {
+  display: none;
+}
+
+.account-panel.active {
+  display: block;
+}
+
+.account-welcome {
+  background: linear-gradient(130deg,#e8f8f3,#eff8fc);
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 17px;
+}
+
+.account-welcome h3 {
+  color: var(--navy);
+  font: 900 19px Manrope;
+}
+
+.account-welcome p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.account-info {
+  border: 1px solid var(--line);
+  padding: 13px;
+  border-radius: 10px;
+  margin-bottom: 9px;
+}
+
+.account-info small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.account-info strong {
+  font-size: 13px;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+
+.account-logout {
+  width: 100%;
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid #f0cccc;
+  border-radius: 10px;
+  background: #fff5f5;
+  color: #bd3535;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media(max-width:760px) {
+  .nav-actions {
+    gap: 5px;
+  }
+
+  .account-btn,
+  .nav-actions > a {
+    padding: 10px 9px;
+    font-size: 10px;
+  }
+
+  .account-card {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+}
+
 /* RESPONSIVE */
 @media(max-width:950px){
  nav{gap:13px;font-size:11px}
@@ -291,6 +532,9 @@ footer a:hover{color:#65dfbd}
    <a class="nav-btn" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20assistance.">Enquiry Now <span>↗</span></a>
   </nav>
   <div class="nav-actions">
+   <button class="nav-btn account-btn" id="accountButton" type="button">
+      ♙ My Account
+   </button>
    <a class="nav-btn" href="/pharmacy/" aria-label="Open ONLINE DRS">ONLINE DRS</a>
    <button class="menu" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
   </div>
@@ -479,6 +723,224 @@ footer a:hover{color:#65dfbd}
 </section>
 </main>
 
+<!-- DRS CUSTOMER ACCOUNT MODAL -->
+
+<div class="account-modal" id="accountModal">
+
+  <div class="account-card">
+
+    <button class="account-close" id="accountClose" type="button">×</button>
+
+    <div class="account-brand">
+      <img src="/assets/drs-logo.png" alt="DRS Logo">
+      <h2>DRS CUSTOMER ACCOUNT</h2>
+      <p>Your Health, Our Priority.</p>
+    </div>
+
+    <!-- LOGIN -->
+
+    <div class="account-panel active" id="loginPanel">
+
+      <form class="account-form" id="customerLoginForm">
+
+        <h3>Welcome Back!</h3>
+        <p class="subtext">Login to your DRS customer account.</p>
+
+        <label>Mobile Number</label>
+        <input type="tel" id="loginPhone"
+          maxlength="10" inputmode="numeric"
+          placeholder="Enter registered mobile number" required>
+
+        <label>Password</label>
+        <input type="password" id="loginPassword"
+          minlength="8" placeholder="Enter password" required>
+
+        <button class="account-submit" type="submit">
+          LOGIN TO MY ACCOUNT
+        </button>
+
+        <div class="account-message" id="loginMessage"></div>
+
+      </form>
+
+      <div class="account-links">
+        <button type="button" data-panel="forgotPanel">
+          Forgot Password?
+        </button>
+
+        <button type="button" data-panel="signupPanel">
+          Create New Account
+        </button>
+      </div>
+
+    </div>
+
+    <!-- SIGNUP -->
+
+    <div class="account-panel" id="signupPanel">
+
+      <form class="account-form" id="customerSignupForm">
+
+        <h3>Create Your Account</h3>
+        <p class="subtext">
+          Register once to access your DRS customer account.
+        </p>
+
+        <label>Full Name</label>
+        <input type="text" id="signupName"
+          placeholder="Enter your full name" required>
+
+        <label>Mobile Number</label>
+        <input type="tel" id="signupPhone"
+          maxlength="10" inputmode="numeric"
+          placeholder="10 digit mobile number" required>
+
+        <label>Email Address</label>
+        <input type="email" id="signupEmail"
+          placeholder="Enter your email address" required>
+
+        <label>Create Password</label>
+        <input type="password" id="signupPassword"
+          minlength="8" placeholder="Minimum 8 characters" required>
+
+        <label>Address (Optional)</label>
+        <input type="text" id="signupAddress"
+          placeholder="Enter your address">
+
+        <button class="account-submit" type="submit">
+          CREATE MY ACCOUNT
+        </button>
+
+        <div class="account-message" id="signupMessage"></div>
+
+      </form>
+
+      <div class="account-links">
+        <button type="button" data-panel="loginPanel">
+          Already have an account? Login
+        </button>
+      </div>
+
+    </div>
+
+    <!-- FORGOT PASSWORD -->
+
+    <div class="account-panel" id="forgotPanel">
+
+      <form class="account-form" id="forgotForm">
+
+        <h3>Forgot Password?</h3>
+        <p class="subtext">
+          Enter your registered email. We will send you a password reset OTP.
+        </p>
+
+        <label>Registered Email</label>
+        <input type="email" id="forgotEmail"
+          placeholder="Enter registered email" required>
+
+        <button class="account-submit" type="submit">
+          SEND RESET OTP
+        </button>
+
+        <div class="account-message" id="forgotMessage"></div>
+
+      </form>
+
+      <div class="account-links">
+        <button type="button" data-panel="resetPanel">
+          I already have an OTP
+        </button>
+
+        <button type="button" data-panel="loginPanel">
+          Back to Login
+        </button>
+      </div>
+
+    </div>
+
+    <!-- RESET PASSWORD -->
+
+    <div class="account-panel" id="resetPanel">
+
+      <form class="account-form" id="resetForm">
+
+        <h3>Reset Your Password</h3>
+        <p class="subtext">
+          Enter the OTP received on your registered email.
+        </p>
+
+        <label>Email Address</label>
+        <input type="email" id="resetEmail"
+          placeholder="Registered email" required>
+
+        <label>6 Digit OTP</label>
+        <input type="text" id="resetOtp"
+          maxlength="6" inputmode="numeric"
+          placeholder="Enter OTP" required>
+
+        <label>New Password</label>
+        <input type="password" id="resetPassword"
+          minlength="8" placeholder="Create new password" required>
+
+        <button class="account-submit" type="submit">
+          RESET PASSWORD
+        </button>
+
+        <div class="account-message" id="resetMessage"></div>
+
+      </form>
+
+      <div class="account-links">
+        <button type="button" data-panel="forgotPanel">
+          Request New OTP
+        </button>
+
+        <button type="button" data-panel="loginPanel">
+          Back to Login
+        </button>
+      </div>
+
+    </div>
+
+    <!-- CUSTOMER ACCOUNT DASHBOARD -->
+
+    <div class="account-panel" id="dashboardPanel">
+
+      <div class="account-welcome">
+        <h3 id="customerWelcome">Welcome to DRS!</h3>
+        <p>Your customer account is active.</p>
+      </div>
+
+      <div class="account-info">
+        <small>FULL NAME</small>
+        <strong id="customerName">-</strong>
+      </div>
+
+      <div class="account-info">
+        <small>MOBILE NUMBER</small>
+        <strong id="customerPhone">-</strong>
+      </div>
+
+      <div class="account-info">
+        <small>EMAIL ADDRESS</small>
+        <strong id="customerEmail">-</strong>
+      </div>
+
+      <div class="account-info">
+        <small>ADDRESS</small>
+        <strong id="customerAddress">Not added</strong>
+      </div>
+
+      <button class="account-logout" id="customerLogout" type="button">
+        LOGOUT FROM ACCOUNT
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
 <footer>
  <div class="container">
   <div class="footer-grid">
@@ -493,23 +955,285 @@ footer a:hover{color:#65dfbd}
 <a class="whatsapp-float" href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20assistance." target="_blank" rel="noopener">WhatsApp Us</a>
 
 <script>
-(function(){
- const menuButton=document.getElementById('menuButton');
- const nav=document.getElementById('nav');
- if(!menuButton||!nav)return;
- menuButton.addEventListener('click',function(){
-  const isOpen=nav.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded',String(isOpen));
-  menuButton.textContent=isOpen?'×':'☰';
- });
- nav.querySelectorAll('a').forEach(function(link){
-  link.addEventListener('click',function(){
-   nav.classList.remove('open');
-   menuButton.setAttribute('aria-expanded','false');
-   menuButton.textContent='☰';
+
+(function () {
+
+  const modal = document.getElementById("accountModal");
+  const accountButton = document.getElementById("accountButton");
+  const closeButton = document.getElementById("accountClose");
+
+  const panels = document.querySelectorAll(".account-panel");
+
+  function showPanel(id) {
+    panels.forEach(panel => {
+      panel.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll(".account-message").forEach(el => {
+      el.className = "account-message";
+      el.textContent = "";
+    });
+  }
+
+  function message(id, text, success = false) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.className = "account-message " +
+      (success ? "success" : "error");
+  }
+
+  async function api(path, data = null) {
+    const options = {
+      method: data ? "POST" : "GET",
+      credentials: "same-origin",
+      headers: {}
+    };
+
+    if (data) {
+      options.headers["Content-Type"] = "application/json";
+      options.body = JSON.stringify(data);
+    }
+
+    const response = await fetch(path, options);
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Something went wrong.");
+    }
+
+    return result;
+  }
+
+  function openModal() {
+    modal.classList.add("show");
+    document.body.style.overflow = "hidden";
+
+    loadCustomer();
+  }
+
+  function closeModal() {
+    modal.classList.remove("show");
+    document.body.style.overflow = "";
+  }
+
+  async function loadCustomer() {
+    try {
+      const result = await api("/api/customer/me");
+
+      const c = result.customer;
+
+      document.getElementById("customerWelcome").textContent =
+        "Welcome, " + c.name + "!";
+
+      document.getElementById("customerName").textContent = c.name;
+      document.getElementById("customerPhone").textContent = c.phone;
+      document.getElementById("customerEmail").textContent = c.email;
+      document.getElementById("customerAddress").textContent =
+        c.address || "Not added";
+
+      accountButton.textContent = "♙ My Account";
+
+      showPanel("dashboardPanel");
+
+    } catch (error) {
+      accountButton.textContent = "♙ Login / Signup";
+      showPanel("loginPanel");
+    }
+  }
+
+  accountButton.addEventListener("click", openModal);
+  closeButton.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeModal();
   });
- });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeModal();
+  });
+
+  document.querySelectorAll("[data-panel]").forEach(button => {
+    button.addEventListener("click", function () {
+      showPanel(this.dataset.panel);
+    });
+  });
+
+  // CUSTOMER SIGNUP
+
+  document.getElementById("customerSignupForm")
+    .addEventListener("submit", async function (e) {
+
+      e.preventDefault();
+
+      const button = this.querySelector("button[type=submit]");
+      button.disabled = true;
+
+      try {
+        const result = await api("/api/customer/signup", {
+          name: document.getElementById("signupName").value.trim(),
+          phone: document.getElementById("signupPhone").value.trim(),
+          email: document.getElementById("signupEmail").value.trim(),
+          password: document.getElementById("signupPassword").value,
+          address: document.getElementById("signupAddress").value.trim()
+        });
+
+        message("signupMessage", result.message, true);
+
+        this.reset();
+
+        await loadCustomer();
+
+      } catch (error) {
+        message("signupMessage", error.message);
+      } finally {
+        button.disabled = false;
+      }
+
+    });
+
+  // CUSTOMER LOGIN
+
+  document.getElementById("customerLoginForm")
+    .addEventListener("submit", async function (e) {
+
+      e.preventDefault();
+
+      const button = this.querySelector("button[type=submit]");
+      button.disabled = true;
+
+      try {
+        await api("/api/customer/login", {
+          phone: document.getElementById("loginPhone").value.trim(),
+          password: document.getElementById("loginPassword").value
+        });
+
+        this.reset();
+
+        await loadCustomer();
+
+      } catch (error) {
+        message("loginMessage", error.message);
+      } finally {
+        button.disabled = false;
+      }
+
+    });
+
+  // FORGOT PASSWORD
+
+  document.getElementById("forgotForm")
+    .addEventListener("submit", async function (e) {
+
+      e.preventDefault();
+
+      const button = this.querySelector("button[type=submit]");
+      button.disabled = true;
+
+      const email = document.getElementById("forgotEmail").value.trim();
+
+      try {
+        const result = await api("/api/customer/forgot-password", {
+          email
+        });
+
+        document.getElementById("resetEmail").value = email;
+
+        message("forgotMessage", result.message, true);
+
+      } catch (error) {
+        message("forgotMessage", error.message);
+      } finally {
+        button.disabled = false;
+      }
+
+    });
+
+  // RESET PASSWORD
+
+  document.getElementById("resetForm")
+    .addEventListener("submit", async function (e) {
+
+      e.preventDefault();
+
+      const button = this.querySelector("button[type=submit]");
+      button.disabled = true;
+
+      try {
+        const result = await api("/api/customer/reset-password", {
+
+          email: document.getElementById("resetEmail").value.trim(),
+
+          otp: document.getElementById("resetOtp").value.trim(),
+
+          password: document.getElementById("resetPassword").value
+
+        });
+
+        message("resetMessage", result.message, true);
+
+        this.reset();
+
+        setTimeout(function () {
+          showPanel("loginPanel");
+        }, 1800);
+
+      } catch (error) {
+        message("resetMessage", error.message);
+      } finally {
+        button.disabled = false;
+      }
+
+    });
+
+  // CUSTOMER LOGOUT
+
+  document.getElementById("customerLogout")
+    .addEventListener("click", async function () {
+
+      try {
+        await api("/api/customer/logout", {});
+        showPanel("loginPanel");
+        accountButton.textContent = "♙ Login / Signup";
+      } catch (error) {
+        alert(error.message);
+      }
+
+    });
+
+  // MOBILE MENU
+
+  const menuButton = document.getElementById("menuButton");
+  const nav = document.getElementById("nav");
+
+  if (menuButton && nav) {
+
+    menuButton.addEventListener("click", function () {
+
+      const isOpen = nav.classList.toggle("open");
+
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "×" : "☰";
+
+    });
+
+    nav.querySelectorAll("a").forEach(function (link) {
+
+      link.addEventListener("click", function () {
+
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+
+      });
+
+    });
+
+  }
+
 })();
+
 </script>
 </body>
 </html>
