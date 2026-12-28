@@ -1,0 +1,884 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073b4c">
+<title>My Account | DRS Healthcare</title>
+<meta name="description" content="Your personal DRS Healthcare customer dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#073b4c;
+ --blue:#087e9b;
+ --teal:#0b9f91;
+ --green:#20b66b;
+ --mint:#e9f8f4;
+ --pale:#f5faf9;
+ --ink:#173b49;
+ --muted:#82949a;
+ --line:#e5eeec;
+ --white:#fff;
+ --shadow:0 12px 35px rgba(7,59,76,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:'DM Sans',sans-serif;
+ background:#f5f8f8;
+ color:var(--ink);
+ min-height:100vh;
+}
+button,a{font:inherit}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{
+ outline:3px solid #0b9f9160;
+ outline-offset:3px;
+}
+.topbar{
+ height:72px;
+ background:#fff;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 4%;
+ position:sticky;
+ top:0;
+ z-index:50;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
+.brand img{
+ width:43px;height:43px;object-fit:contain;
+}
+.brand strong{
+ font:900 17px Manrope;color:var(--navy);
+}
+.brand small{
+ display:block;color:var(--teal);
+ font-size:9px;font-weight:900;
+ letter-spacing:2px;margin-top:3px;
+}
+.top-actions{display:flex;align-items:center;gap:12px}
+.home-link{
+ padding:10px 16px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ font-size:12px;font-weight:800;
+}
+.home-link:hover{background:var(--mint)}
+.mobile-menu{
+ display:none;border:0;background:var(--mint);
+ width:40px;height:40px;border-radius:10px;
+ color:var(--navy);font-size:21px;
+}
+.layout{
+ max-width:1450px;
+ margin:auto;
+ padding:25px 3%;
+ display:grid;
+ grid-template-columns:245px minmax(0,1fr);
+ gap:25px;
+ align-items:start;
+}
+.sidebar{
+ background:#fff;
+ border:1px solid var(--line);
+ border-radius:19px;
+ padding:20px 13px;
+ position:sticky;
+ top:96px;
+}
+.user-card{
+ padding:15px 10px 22px;
+ border-bottom:1px solid var(--line);
+ margin-bottom:16px;
+}
+.avatar{
+ width:58px;height:58px;border-radius:18px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--teal),var(--navy));
+ color:#fff;font:900 22px Manrope;
+ margin-bottom:12px;
+}
+.user-card h3{
+ font:900 15px Manrope;color:var(--navy);
+ overflow-wrap:anywhere;
+}
+.user-card p{
+ color:var(--muted);font-size:11px;margin-top:5px;
+ overflow-wrap:anywhere;
+}
+.side-label{
+ padding:12px 12px 7px;
+ font-size:9px;font-weight:900;
+ color:#9aabad;letter-spacing:1.6px;
+}
+.nav-item{
+ display:flex;align-items:center;gap:12px;
+ padding:12px 13px;margin:3px 0;
+ border-radius:10px;
+ font-size:12px;font-weight:800;
+ color:#627982;
+ border:0;background:transparent;
+ width:100%;text-align:left;
+ transition:.2s;
+}
+.nav-item .nav-icon{
+ width:21px;text-align:center;font-size:17px;
+}
+.nav-item:hover,.nav-item.active{
+ background:var(--mint);color:var(--teal);
+}
+.nav-item.active{
+ box-shadow:inset 3px 0 var(--teal);
+}
+.sidebar-bottom{
+ border-top:1px solid var(--line);
+ margin-top:16px;padding-top:12px;
+}
+.logout-link{color:#c64c4c}
+.main{min-width:0}
+.mobile-user{
+ display:none;
+}
+.welcome-banner{
+ position:relative;overflow:hidden;
+ background:linear-gradient(115deg,#073b4c,#087e83 70%,#0b9f91);
+ color:#fff;border-radius:20px;
+ padding:30px 32px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:20px;
+ box-shadow:0 13px 35px #073b4c19;
+}
+.welcome-banner:after{
+ content:"+";position:absolute;
+ right:35px;top:-48px;
+ font:200px Manrope;
+ color:#ffffff0d;
+}
+.welcome-copy{position:relative;z-index:1}
+.welcome-copy small{
+ color:#9be9d5;font-size:10px;
+ letter-spacing:2px;font-weight:900;
+}
+.welcome-copy h1{
+ font:900 clamp(23px,3vw,32px) Manrope;
+ margin:10px 0 7px;
+}
+.welcome-copy p{
+ color:#d5e9e9;font-size:12px;line-height:1.7;
+}
+.banner-badge{
+ position:relative;z-index:1;
+ background:#ffffff17;
+ border:1px solid #ffffff35;
+ padding:14px 17px;border-radius:13px;
+ font-size:11px;font-weight:800;
+ white-space:nowrap;
+}
+.banner-badge span{display:block;color:#9be9d5;margin-top:5px}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;margin:28px 0 15px;
+}
+.section-title h2{
+ font:900 18px Manrope;color:var(--navy);
+}
+.section-title p{
+ font-size:10px;color:var(--muted);margin-top:4px;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:13px;margin-top:20px;
+}
+.stat-card{
+ background:#fff;border:1px solid var(--line);
+ border-radius:15px;padding:17px;
+ box-shadow:0 5px 20px #073b4c06;
+ min-width:0;
+}
+.stat-top{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:5px;
+}
+.stat-icon{
+ width:39px;height:39px;border-radius:12px;
+ display:grid;place-items:center;font-size:19px;
+ background:var(--mint);
+}
+.stat-number{
+ font:900 22px Manrope;color:var(--navy);
+ margin-top:14px;
+}
+.stat-name{font-size:10px;color:var(--muted);margin-top:4px}
+.stat-note{font-size:9px;color:var(--teal);margin-top:9px;font-weight:800}
+.service-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:13px;
+}
+.service-card{
+ background:#fff;border:1px solid var(--line);
+ border-radius:16px;padding:19px;
+ transition:.25s;min-width:0;
+}
+.service-card:hover{
+ transform:translateY(-4px);
+ box-shadow:var(--shadow);border-color:#b6dfd6;
+}
+.service-icon{
+ width:46px;height:46px;
+ border-radius:14px;background:var(--mint);
+ display:grid;place-items:center;font-size:22px;
+ margin-bottom:14px;
+}
+.service-card h3{
+ font:900 13px Manrope;color:var(--navy);
+ margin-bottom:7px;
+}
+.service-card p{
+ color:var(--muted);font-size:10px;line-height:1.7;
+ min-height:34px;
+}
+.service-card a{
+ display:inline-flex;align-items:center;gap:6px;
+ margin-top:13px;color:var(--teal);
+ font-size:10px;font-weight:900;
+}
+.activity-card{
+ background:#fff;border:1px solid var(--line);
+ border-radius:16px;padding:20px;
+}
+.empty-state{
+ text-align:center;padding:30px 12px;
+}
+.empty-icon{
+ width:65px;height:65px;margin:0 auto 13px;
+ border-radius:20px;background:var(--mint);
+ display:grid;place-items:center;font-size:28px;
+}
+.empty-state h3{
+ font:900 15px Manrope;color:var(--navy);
+ margin-bottom:7px;
+}
+.empty-state p{
+ font-size:11px;color:var(--muted);
+ line-height:1.8;max-width:370px;margin:auto;
+}
+.primary-btn{
+ display:inline-flex;align-items:center;
+ justify-content:center;gap:7px;
+ margin-top:17px;padding:12px 18px;
+ border:0;border-radius:10px;
+ color:#fff;background:var(--teal);
+ font-size:11px;font-weight:900;
+}
+.primary-btn:hover{background:var(--navy)}
+.profile-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:13px;
+}
+.profile-field{
+ border:1px solid var(--line);
+ background:#fff;border-radius:13px;padding:15px;
+ min-width:0;
+}
+.profile-field small{
+ display:block;font-size:9px;
+ color:var(--muted);font-weight:800;
+ letter-spacing:.5px;margin-bottom:7px;
+}
+.profile-field strong{
+ font-size:12px;color:var(--navy);
+ overflow-wrap:anywhere;
+}
+.notice{
+ margin-top:20px;padding:14px;
+ border-radius:12px;background:#fff8e9;
+ color:#856b35;font-size:10px;line-height:1.7;
+}
+.panel{display:none}
+.panel.active{display:block}
+.footer{
+ text-align:center;color:#9aa9ad;
+ font-size:10px;padding:25px 0 10px;
+}
+.toast{
+ display:none;position:fixed;bottom:22px;right:22px;
+ z-index:100;background:var(--navy);color:#fff;
+ padding:14px 19px;border-radius:12px;
+ font-size:12px;box-shadow:var(--shadow);
+}
+.toast.show{display:block}
+.loading{
+ text-align:center;padding:100px 15px;
+ color:var(--muted);font-size:13px;
+}
+.spinner{
+ width:35px;height:35px;border:3px solid #dcece8;
+ border-top-color:var(--teal);border-radius:50%;
+ animation:spin .8s linear infinite;margin:0 auto 15px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1050px){
+ .layout{grid-template-columns:215px minmax(0,1fr);gap:15px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .service-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+ .topbar{height:65px;padding:0 4%}
+ .brand img{width:38px;height:38px}
+ .brand strong{font-size:14px}
+ .brand small{font-size:8px}
+ .mobile-menu{display:block}
+ .home-link{padding:9px 11px;font-size:10px}
+ .layout{display:block;padding:14px 4%}
+ .sidebar{
+  display:none;position:fixed;z-index:80;
+  top:65px;left:0;bottom:0;width:275px;
+  border-radius:0 17px 17px 0;
+  overflow-y:auto;box-shadow:15px 0 35px #073b4c22;
+ }
+ .sidebar.open{display:block}
+ .welcome-banner{padding:23px 19px;border-radius:16px}
+ .welcome-copy h1{font-size:24px}
+ .welcome-copy p{font-size:10px}
+ .banner-badge{display:none}
+ .stats{gap:9px;margin-top:14px}
+ .stat-card{padding:13px}
+ .stat-icon{width:34px;height:34px;font-size:17px}
+ .stat-number{font-size:20px;margin-top:11px}
+ .stat-name{font-size:9px}
+ .stat-note{font-size:8px}
+ .section-title{margin:23px 0 12px}
+ .section-title h2{font-size:16px}
+ .service-grid{gap:9px}
+ .service-card{padding:14px}
+ .service-icon{width:39px;height:39px;font-size:19px}
+ .service-card h3{font-size:11px}
+ .service-card p{font-size:9px;min-height:42px}
+ .service-card a{font-size:9px}
+ .profile-grid{grid-template-columns:1fr}
+ .activity-card{padding:12px}
+ .empty-state{padding:25px 8px}
+ .footer{padding:20px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="brand">
+  <img src="/assets/drs-logo.png" alt="DRS Logo">
+  <div>
+   <strong>DRS PATH LAB</strong>
+   <small>AND PHARMACY</small>
+  </div>
+ </div>
+ <div class="top-actions">
+  <a class="home-link" href="/">⌂ Back to Website</a>
+  <button class="mobile-menu" id="menuButton" type="button" aria-label="Open menu">☰</button>
+ </div>
+</header>
+
+<div class="layout" id="dashboardLayout" style="display:none">
+
+<aside class="sidebar" id="sidebar">
+
+ <div class="user-card">
+  <div class="avatar" id="userAvatar">D</div>
+  <h3 id="sideName">DRS Customer</h3>
+  <p id="sideEmail">Loading account...</p>
+ </div>
+
+ <div class="side-label">MAIN MENU</div>
+
+ <button class="nav-item active" data-section="overview">
+  <span class="nav-icon">⌂</span> Dashboard
+ </button>
+
+ <button class="nav-item" data-section="profile">
+  <span class="nav-icon">♙</span> My Profile
+ </button>
+
+ <div class="side-label">MY HEALTHCARE</div>
+
+ <button class="nav-item" data-section="orders">
+  <span class="nav-icon">💊</span> Pharmacy Orders
+ </button>
+
+ <button class="nav-item" data-section="bookings">
+  <span class="nav-icon">🧪</span> Lab Test Bookings
+ </button>
+
+ <button class="nav-item" data-section="reports">
+  <span class="nav-icon">📄</span> Medical Reports
+ </button>
+
+ <button class="nav-item" data-section="prescriptions">
+  <span class="nav-icon">📋</span> Prescriptions
+ </button>
+
+ <div class="side-label">ACCOUNT</div>
+
+ <button class="nav-item" data-section="payments">
+  <span class="nav-icon">₹</span> Payments & Bills
+ </button>
+
+ <button class="nav-item" data-section="history">
+  <span class="nav-icon">◷</span> My History
+ </button>
+
+ <button class="nav-item" data-section="settings">
+  <span class="nav-icon">⚙</span> Settings
+ </button>
+
+ <div class="sidebar-bottom">
+  <button class="nav-item logout-link" id="logoutButton" type="button">
+   <span class="nav-icon">↪</span> Logout
+  </button>
+ </div>
+
+</aside>
+
+<main class="main">
+
+ <div id="loadingScreen" class="loading">
+  <div class="spinner"></div>
+  Verifying your DRS customer account...
+ </div>
+
+ <div id="dashboardContent" style="display:none">
+
+  <!-- OVERVIEW -->
+
+  <section class="panel active" id="overview">
+
+   <div class="welcome-banner">
+    <div class="welcome-copy">
+     <small>DRS CUSTOMER PORTAL</small>
+     <h1 id="welcomeName">Welcome to DRS!</h1>
+     <p>Your healthcare journey, all in one place.<br>
+     Manage your pharmacy and laboratory services.</p>
+    </div>
+    <div class="banner-badge">
+     ✓ Account Active
+     <span>Your Health, Our Priority.</span>
+    </div>
+   </div>
+
+   <div class="stats">
+    <div class="stat-card">
+     <div class="stat-top">
+      <span class="stat-icon">💊</span>
+      <span style="font-size:9px;color:#0b9f91">DRS</span>
+     </div>
+     <div class="stat-number">—</div>
+     <div class="stat-name">Pharmacy Orders</div>
+     <div class="stat-note">Order history</div>
+    </div>
+
+    <div class="stat-card">
+     <div class="stat-top">
+      <span class="stat-icon">🧪</span>
+      <span style="font-size:9px;color:#0b9f91">DRS</span>
+     </div>
+     <div class="stat-number">—</div>
+     <div class="stat-name">Lab Bookings</div>
+     <div class="stat-note">Test appointments</div>
+    </div>
+
+    <div class="stat-card">
+     <div class="stat-top">
+      <span class="stat-icon">📄</span>
+      <span style="font-size:9px;color:#0b9f91">DRS</span>
+     </div>
+     <div class="stat-number">—</div>
+     <div class="stat-name">Medical Reports</div>
+     <div class="stat-note">Your test reports</div>
+    </div>
+
+    <div class="stat-card">
+     <div class="stat-top">
+      <span class="stat-icon">₹</span>
+      <span style="font-size:9px;color:#0b9f91">DRS</span>
+     </div>
+     <div class="stat-number">—</div>
+     <div class="stat-name">Payments</div>
+     <div class="stat-note">Billing records</div>
+    </div>
+   </div>
+
+   <div class="section-title">
+    <div>
+     <h2>Explore DRS Services</h2>
+     <p>Access your healthcare services quickly.</p>
+    </div>
+   </div>
+
+   <div class="service-grid">
+
+    <div class="service-card">
+     <div class="service-icon">💊</div>
+     <h3>ONLINE DRS PHARMACY</h3>
+     <p>Explore medicines, upload prescriptions and access pharmacy assistance.</p>
+     <a href="/pharmacy/">VISIT PHARMACY →</a>
+    </div>
+
+    <div class="service-card">
+     <div class="service-icon">🧪</div>
+     <h3>DRS LAB TESTS</h3>
+     <p>Explore diagnostic tests and available laboratory services.</p>
+     <a href="/test/">EXPLORE LAB TESTS →</a>
+    </div>
+
+    <div class="service-card">
+     <div class="service-icon">📋</div>
+     <h3>MY PRESCRIPTIONS</h3>
+     <p>Access your prescription section and pharmacy assistance.</p>
+     <a href="/pharmacy/">OPEN SECTION →</a>
+    </div>
+
+   </div>
+
+   <div class="section-title">
+    <div>
+     <h2>Recent Activity</h2>
+     <p>Your latest DRS account activity.</p>
+    </div>
+   </div>
+
+   <div class="activity-card">
+    <div class="empty-state">
+     <div class="empty-icon">📊</div>
+     <h3>Your activity will appear here</h3>
+     <p>Once your orders, bookings and reports are connected to your account, you will be able to view your complete activity here.</p>
+    </div>
+   </div>
+
+  </section>
+
+  <!-- PROFILE -->
+
+  <section class="panel" id="profile">
+   <div class="section-title">
+    <div>
+     <h2>My Profile</h2>
+     <p>Your registered DRS customer information.</p>
+    </div>
+   </div>
+
+   <div class="activity-card">
+    <div class="profile-grid">
+     <div class="profile-field">
+      <small>FULL NAME</small>
+      <strong id="profileName">—</strong>
+     </div>
+     <div class="profile-field">
+      <small>MOBILE NUMBER</small>
+      <strong id="profilePhone">—</strong>
+     </div>
+     <div class="profile-field">
+      <small>EMAIL ADDRESS</small>
+      <strong id="profileEmail">—</strong>
+     </div>
+     <div class="profile-field">
+      <small>ADDRESS</small>
+      <strong id="profileAddress">Not added</strong>
+     </div>
+    </div>
+    <div class="notice">
+     Your registered information is displayed here. Profile editing will be enabled after the secure profile-update API is connected.
+    </div>
+   </div>
+  </section>
+
+  <!-- ORDERS -->
+
+  <section class="panel" id="orders">
+   <div class="section-title">
+    <div>
+     <h2>Pharmacy Orders</h2>
+     <p>Your ONLINE DRS medicine orders.</p>
+    </div>
+   </div>
+   <div class="activity-card">
+    <div class="empty-state">
+     <div class="empty-icon">💊</div>
+     <h3>Your medicine orders will appear here</h3>
+     <p>Order tracking, order status and previous purchases will be displayed after pharmacy order integration.</p>
+     <a class="primary-btn" href="/pharmacy/">EXPLORE ONLINE DRS →</a>
+    </div>
+   </div>
+  </section>
+
+  <!-- BOOKINGS -->
+
+  <section class="panel" id="bookings">
+   <div class="section-title">
+    <div>
+     <h2>Lab Test Bookings</h2>
+     <p>Your DRS diagnostic appointments.</p>
+    </div>
+   </div>
+   <div class="activity-card">
+    <div class="empty-state">
+     <div class="empty-icon">🧪</div>
+     <h3>No booking records to display yet</h3>
+     <p>Your test appointments, collection details and booking status will appear here after lab booking integration.</p>
+     <a class="primary-btn" href="/test/">EXPLORE LAB TESTS →</a>
+    </div>
+   </div>
+  </section>
+
+  <!-- REPORTS -->
+
+  <section class="panel" id="reports">
+   <div class="section-title">
+    <div>
+     <h2>Medical Reports</h2>
+     <p>Your diagnostic report centre.</p>
+    </div>
+   </div>
+   <div class="activity-card">
+    <div class="empty-state">
+     <div class="empty-icon">📄</div>
+     <h3>Your reports will appear here</h3>
+     <p>Verified lab reports will be available here after secure report storage and customer-access integration.</p>
+    </div>
+   </div>
+  </section>
+
+  <!-- PRESCRIPTIONS -->
+
+  <section class="panel" id="prescriptions">
+   <div class="section-title">
+    <div>
+     <h2>My Prescriptions</h2>
+     <p>Your prescription management section.</p>
+    </div>
+   </div>
+   <div class="activity-card">
+    <div class="empty-state">
+     <div class="empty-icon">📋</div>
+     <h3>Prescription records</h3>
+     <p>Uploaded prescriptions and their verification status will appear here after secure prescription storage is connected.</p>
+     <a class="primary-btn" href="/pharmacy/">VISIT PHARMACY →</a>
+    </div>
+   </div>
+  </section>
+
+  <!-- PAYMENTS -->
+
+  <section class="panel" id="payments">
+   <div class="section-title">
+    <div>
+     <h2>Payments & Bills</h2>
+     <p>Your DRS billing information.</p>
+    </div>
+   </div>
+   <div class="activity-card">
+    <div class="empty-state">
+     <div class="empty-icon">₹</div>
+     <h3>Payment history</h3>
+     <p>Invoices, receipts, payment status and billing history will appear here after payment integration.</p>
+    </div>
+   </div>
+  </section>
+
+  <!-- HISTORY -->
+
+  <section class="panel" id="history">
+   <div class="section-title">
+    <div>
+     <h2>My History</h2>
+     <p>Your complete DRS service history.</p>
+    </div>
+   </div>
+   <div class="activity-card">
+    <div class="empty-state">
+     <div class="empty-icon">◷</div>
+     <h3>Your healthcare history</h3>
+     <p>Pharmacy purchases, lab appointments, reports and service records will be consolidated here when the respective APIs are connected.</p>
+    </div>
+   </div>
+  </section>
+
+  <!-- SETTINGS -->
+
+  <section class="panel" id="settings">
+   <div class="section-title">
+    <div>
+     <h2>Account Settings</h2>
+     <p>Manage your DRS customer account.</p>
+    </div>
+   </div>
+   <div class="activity-card">
+    <div class="profile-grid">
+     <div class="profile-field">
+      <small>ACCOUNT STATUS</small>
+      <strong style="color:#159766">Active</strong>
+     </div>
+     <div class="profile-field">
+      <small>ACCOUNT TYPE</small>
+      <strong>DRS Customer</strong>
+     </div>
+    </div>
+    <div class="notice">
+     Password management and profile changes will be available through secure account APIs.
+    </div>
+    <button class="primary-btn" id="settingsLogout" type="button" style="background:#bd4545">
+     LOGOUT FROM ACCOUNT
+    </button>
+   </div>
+  </section>
+
+ </div>
+
+ <footer class="footer">
+  © 2026 DRS PATH LAB & PHARMACY · Your Health, Our Priority.
+ </footer>
+
+</main>
+</div>
+
+<div id="errorScreen" class="loading" style="display:none">
+ <div class="empty-icon">🔒</div>
+ <h3 style="color:#073b4c;margin-bottom:8px">Login Required</h3>
+ <p style="font-size:12px;line-height:1.8">
+  Please login to access your DRS customer account.
+ </p>
+ <a href="/" class="primary-btn">GO TO DRS WEBSITE</a>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+
+ const layout = document.getElementById("dashboardLayout");
+ const loading = document.getElementById("loadingScreen");
+ const content = document.getElementById("dashboardContent");
+ const errorScreen = document.getElementById("errorScreen");
+
+ async function api(path,data=null){
+   const options={
+     method:data ? "POST" : "GET",
+     credentials:"same-origin",
+     headers:{}
+   };
+
+   if(data){
+     options.headers["Content-Type"]="application/json";
+     options.body=JSON.stringify(data);
+   }
+
+   const response=await fetch(path,options);
+   const result=await response.json();
+
+   if(!response.ok){
+     throw new Error(result.error || "Request failed.");
+   }
+   return result;
+ }
+
+ function showToast(text){
+   const toast=document.getElementById("toast");
+   toast.textContent=text;
+   toast.classList.add("show");
+   setTimeout(()=>toast.classList.remove("show"),3000);
+ }
+
+ function openSection(id){
+   document.querySelectorAll(".panel").forEach(panel=>{
+     panel.classList.remove("active");
+   });
+
+   document.querySelectorAll(".nav-item[data-section]").forEach(item=>{
+     item.classList.toggle("active",item.dataset.section===id);
+   });
+
+   const selected=document.getElementById(id);
+   if(selected) selected.classList.add("active");
+
+   document.getElementById("sidebar").classList.remove("open");
+   window.scrollTo({top:0,behavior:"smooth"});
+ }
+
+ document.querySelectorAll(".nav-item[data-section]").forEach(item=>{
+   item.addEventListener("click",()=>{
+     openSection(item.dataset.section);
+   });
+ });
+
+ const menuButton=document.getElementById("menuButton");
+ menuButton.addEventListener("click",()=>{
+   document.getElementById("sidebar").classList.toggle("open");
+ });
+
+ async function logout(){
+   if(!confirm("Are you sure you want to logout from DRS?")) return;
+
+   try{
+     await api("/api/customer/logout",{});
+     window.location.replace("/");
+   }catch(error){
+     showToast(error.message || "Logout failed. Please try again.");
+   }
+ }
+
+ document.getElementById("logoutButton").addEventListener("click",logout);
+ document.getElementById("settingsLogout").addEventListener("click",logout);
+
+ async function loadDashboard(){
+   try{
+     const result=await api("/api/customer/me");
+
+     if(!result.customer){
+       throw new Error("Login required");
+     }
+
+     const c=result.customer;
+     const name=c.name || "DRS Customer";
+     const email=c.email || "Email not added";
+     const phone=c.phone || "Not added";
+     const address=c.address || "Not added";
+     const initial=name.trim().charAt(0).toUpperCase() || "D";
+
+     document.getElementById("welcomeName").textContent="Welcome, "+name+"!";
+     document.getElementById("sideName").textContent=name;
+     document.getElementById("sideEmail").textContent=email;
+     document.getElementById("userAvatar").textContent=initial;
+
+     document.getElementById("profileName").textContent=name;
+     document.getElementById("profilePhone").textContent=phone;
+     document.getElementById("profileEmail").textContent=email;
+     document.getElementById("profileAddress").textContent=address;
+
+     loading.style.display="none";
+     errorScreen.style.display="none";
+     layout.style.display="grid";
+     content.style.display="block";
+
+   }catch(error){
+     loading.style.display="none";
+     layout.style.display="none";
+     errorScreen.style.display="block";
+   }
+ }
+
+ loadDashboard();
+
+})();
+</script>
+
+</body>
+</html>
