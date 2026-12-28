@@ -957,42 +957,71 @@ footer a:hover{color:#65dfbd}
     return result;
   }
 
-  function openModal() {
-    modal.classList.add("show");
-    document.body.style.overflow = "hidden";
+  
+async function openModal() {
+  try {
+    const result = await api("/api/customer/me");
 
-    loadCustomer();
+    if (result.customer) {
+      window.location.href = "/my-account/";
+      return;
+    }
+  } catch (error) {
+    // Customer is not logged in. Show login popup.
   }
+
+  modal.classList.add("show");
+  document.body.style.overflow = "hidden";
+  showPanel("loginPanel");
+}
+
 
   function closeModal() {
     modal.classList.remove("show");
     document.body.style.overflow = "";
   }
 
-  async function loadCustomer() {
-    try {
-      const result = await api("/api/customer/me");
+  
+async function loadCustomer(redirectToDashboard = false) {
+  try {
+    const result = await api("/api/customer/me");
 
-      const c = result.customer;
+    if (!result.customer) {
+      throw new Error("Customer session not found.");
+    }
 
-      document.getElementById("customerWelcome").textContent =
-        "Welcome, " + c.name + "!";
+    const c = result.customer;
 
-      document.getElementById("customerName").textContent = c.name;
-      document.getElementById("customerPhone").textContent = c.phone;
-      document.getElementById("customerEmail").textContent = c.email;
-      document.getElementById("customerAddress").textContent =
-        c.address || "Not added";
+    document.getElementById("customerWelcome").textContent =
+      "Welcome, " + c.name + "!";
 
-      accountButton.textContent = "♙ My Account";
+    document.getElementById("customerName").textContent = c.name;
+    document.getElementById("customerPhone").textContent = c.phone;
+    document.getElementById("customerEmail").textContent = c.email;
+    document.getElementById("customerAddress").textContent =
+      c.address || "Not added";
 
-      showPanel("dashboardPanel");
+    accountButton.textContent = "♙ My Account";
 
-    } catch (error) {
-      accountButton.textContent = "♙ Login / Signup";
+    if (redirectToDashboard) {
+      closeModal();
+      window.location.href = "/my-account/";
+      return;
+    }
+
+    showPanel("dashboardPanel");
+
+  } catch (error) {
+    if (redirectToDashboard) {
+      message("loginMessage", error.message);
+    } else {
       showPanel("loginPanel");
     }
+
+    accountButton.textContent = "♙ Login / Signup";
   }
+}
+
 
   accountButton.addEventListener("click", openModal);
   closeButton.addEventListener("click", closeModal);
@@ -1034,7 +1063,7 @@ footer a:hover{color:#65dfbd}
 
         this.reset();
 
-        await loadCustomer();
+        await loadCustomer(true);
 
       } catch (error) {
         message("signupMessage", error.message);
@@ -1062,7 +1091,7 @@ footer a:hover{color:#65dfbd}
 
         this.reset();
 
-        await loadCustomer();
+        await loadCustomer(true);
 
       } catch (error) {
         message("loginMessage", error.message);
