@@ -370,6 +370,56 @@ button:focus-visible,a:focus-visible{
  .empty-state{padding:25px 8px}
  .footer{padding:20px 0}
 }
+ 
+/* DRS FINAL MOBILE WIDTH FIX */
+
+@media (max-width:720px) {
+  #dashboardLayout {
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    padding:16px 15px !important;
+    margin:0 auto !important;
+  }
+
+  #dashboardLayout .main {
+    width:100% !important;
+    min-width:0 !important;
+  }
+
+  #dashboardLayout .welcome-banner,
+  #dashboardLayout .stats,
+  #dashboardLayout .service-grid,
+  #dashboardLayout .activity-card {
+    width:100% !important;
+    max-width:100% !important;
+  }
+
+  #dashboardLayout .service-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+
+  #dashboardLayout .service-card {
+    width:100% !important;
+    min-width:0 !important;
+  }
+
+  #dashboardLayout .profile-grid {
+    grid-template-columns:1fr !important;
+  }
+
+  #dashboardLayout .footer {
+    width:100%;
+    text-align:center;
+  }
+}
+
+@media(max-width:380px) {
+  #dashboardLayout .service-grid {
+    grid-template-columns:1fr !important;
+  }
+}
+
 </style>
 </head>
 
