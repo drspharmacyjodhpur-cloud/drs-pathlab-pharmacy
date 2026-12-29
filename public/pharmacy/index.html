@@ -1095,7 +1095,132 @@ img{
  }
 
 }
+/* DRS LUXURY NAVIGATION */
 
+.nav{
+ background:linear-gradient(135deg,#092940,#123D50) !important;
+ border-bottom:3px solid #07978D !important;
+ box-shadow:0 5px 18px rgba(9,41,64,.13) !important;
+ overflow:visible !important;
+}
+
+.nav-lane{
+ background:transparent !important;
+ border:0 !important;
+ overflow:visible !important;
+}
+
+.nav-lane-two{
+ display:none !important;
+}
+
+.nav-track{
+ animation:none !important;
+ transform:none !important;
+ width:100% !important;
+ justify-content:center !important;
+ align-items:center !important;
+ gap:5px !important;
+ padding:5px 10px !important;
+ box-sizing:border-box !important;
+}
+
+.nav-lane-one .nav-track > .nav-item:nth-of-type(n+6){
+ display:none !important;
+}
+
+.nav-trigger,
+.nav-direct{
+ color:#E5F1F3 !important;
+ font-size:11px !important;
+ font-weight:850 !important;
+ padding:15px 12px !important;
+ border:0 !important;
+ border-radius:8px !important;
+ transition:all .25s ease !important;
+}
+
+.nav-trigger:hover,
+.nav-item.open > .nav-trigger,
+.nav-direct:hover{
+ color:#A5E8D9 !important;
+ background:rgba(255,255,255,.09) !important;
+}
+
+.nav-item.open > .nav-trigger{
+ box-shadow:inset 0 -3px #18B4A5 !important;
+}
+
+.nav-lane-one .nav-track > .nav-item:nth-of-type(5) .mega-menu{
+ grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+}
+
+.mega-menu{
+ background:#FFFFFF !important;
+ border:1px solid #DCE9EB !important;
+ border-top:3px solid #07978D !important;
+ border-radius:0 0 16px 16px !important;
+ box-shadow:0 18px 40px rgba(9,41,64,.18) !important;
+ padding:22px !important;
+}
+
+.mega-column h4{
+ color:#092940 !important;
+ border-bottom:1px solid #DCE9EB !important;
+ font-size:12px !important;
+}
+
+.mega-column a{
+ color:#536A7C !important;
+ font-size:11px !important;
+ padding:9px 0 !important;
+}
+
+.mega-column a:hover{
+ color:#078F86 !important;
+ padding-left:5px !important;
+}
+
+@media(max-width:700px){
+
+ .nav-track{
+  justify-content:flex-start !important;
+  width:max-content !important;
+  min-width:100% !important;
+  flex-wrap:nowrap !important;
+  overflow:visible !important;
+ }
+
+ .nav-lane-one{
+  overflow-x:auto !important;
+  overflow-y:visible !important;
+  scrollbar-width:none !important;
+ }
+
+ .nav-lane-one::-webkit-scrollbar{
+  display:none !important;
+ }
+
+ .nav-trigger,
+ .nav-direct{
+  font-size:10px !important;
+  padding:14px 9px !important;
+ }
+
+ .nav-lane-one .nav-track > .nav-item:nth-of-type(5) .mega-menu{
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+ }
+
+ .mega-menu{
+  left:12px !important;
+  right:12px !important;
+  transform:none !important;
+  width:calc(100vw - 24px) !important;
+  max-height:65vh !important;
+  overflow-y:auto !important;
+ }
+
+}
 </style>
 </head>
 
@@ -1248,7 +1373,7 @@ img{
 
  <div class="nav-item">
   <button class="nav-trigger" type="button" aria-expanded="false">
-   VITAMINS <span class="chevron">▼</span>
+   MORE <span class="chevron">▼</span>
   </button>
   <div class="mega-menu">
    <div class="mega-column">
@@ -1271,6 +1396,25 @@ img{
     <a href="#shop" data-query="Nutrition" data-open-medicines>Daily Nutrition</a>
     <a href="#shop" data-query="Electrolytes" data-open-medicines>Electrolytes</a>
    </div>
+   <div class="mega-column">
+ <h4>More Healthcare Services</h4>
+
+ <a href="#shop" data-query="Healthcare Devices" data-open-medicines>
+  Healthcare Devices
+ </a>
+
+ <a href="#shop" data-query="Ayurvedic Medicines" data-open-medicines>
+  Ayurveda & Herbal
+ </a>
+
+ <a href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20doctor%20consultation.">
+  Consult Doctors
+ </a>
+
+ <a href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20need%20information%20about%20cancer%20care.">
+  Cancer Care
+ </a>
+</div>
   </div>
  </div>
  </div>
