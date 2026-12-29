@@ -1022,6 +1022,80 @@ img{
 
 }
 
+/* DRS FINAL PREMIUM MOBILE HEADER */
+
+@media screen and (max-width:700px){
+
+ header{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto !important;
+  align-items:center !important;
+  gap:12px !important;
+  width:100% !important;
+  padding:12px 14px !important;
+  min-height:auto !important;
+ }
+
+ header .brand{
+  grid-column:1 !important;
+  grid-row:1 !important;
+  min-width:0 !important;
+  gap:8px !important;
+ }
+
+ header .brand img{
+  width:40px !important;
+  height:40px !important;
+ }
+
+ header .brand strong{
+  font-size:15px !important;
+  white-space:nowrap !important;
+ }
+
+ header .brand small{
+  font-size:7px !important;
+ }
+
+ header .header-actions{
+  grid-column:2 !important;
+  grid-row:1 !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  font-size:10px !important;
+ }
+
+ header .header-actions .login-link{
+  display:none !important;
+ }
+
+ header .header-search{
+  grid-column:1 / -1 !important;
+  grid-row:2 !important;
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  margin:0 !important;
+ }
+
+ header .header-search input{
+  width:100% !important;
+  height:45px !important;
+  font-size:12px !important;
+  padding-left:14px !important;
+ }
+
+ header .header-search button{
+  width:36px !important;
+  height:35px !important;
+  top:5px !important;
+  right:5px !important;
+ }
+
+}
+
 </style>
 </head>
 
