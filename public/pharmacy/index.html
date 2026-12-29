@@ -303,36 +303,252 @@ header{
 }
 .category-menu a:hover{color:var(--teal)}
 
-/* HERO */
-.hero-wrap{max-width:1380px;margin:23px auto;padding:0 20px}
+
+/* DRS LUXURY HERO 2.0 */
+.hero-wrap{
+  max-width:1380px;
+  margin:30px auto;
+  padding:0 24px;
+}
+
 .hero{
- min-height:350px;border-radius:24px;
- background:linear-gradient(112deg,#092b45,#075963 68%,#078b78);
- position:relative;overflow:hidden;display:flex;align-items:center;
- padding:45px 7%;color:white;box-shadow:var(--shadow)
+  min-height:490px;
+  border-radius:28px;
+  background:
+    radial-gradient(circle at 80% 25%,#168d8170,transparent 32%),
+    linear-gradient(120deg,#071f37 0%,#103e53 55%,#087f78 100%);
+  position:relative;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  padding:55px 6%;
+  color:white;
+  box-shadow:0 22px 55px rgba(8,36,59,.17);
 }
+
 .hero:before{
- content:"";position:absolute;width:400px;height:400px;
- border:1px solid #ffffff27;border-radius:50%;right:7%;top:0;
- box-shadow:0 0 0 38px #ffffff09,0 0 0 82px #ffffff06
+  content:"";
+  position:absolute;
+  width:480px;
+  height:480px;
+  border:1px solid #ffffff20;
+  border-radius:50%;
+  right:5%;
+  top:0;
+  box-shadow:0 0 0 45px #ffffff08,
+             0 0 0 90px #ffffff05;
 }
+
 .hero:after{
- content:"✚";position:absolute;right:15%;top:50%;
- transform:translateY(-50%);font-size:210px;color:#ffffff13
+  content:"✚";
+  position:absolute;
+  right:12%;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:260px;
+  color:#ffffff0c;
+  pointer-events:none;
 }
-.hero-copy{max-width:620px;position:relative;z-index:2}
-.eyebrow{color:#a7ead8;font-size:11px;font-weight:850;letter-spacing:2.5px}
-.hero h1{font-family:Georgia,serif;font-size:51px;line-height:1.08;
- font-weight:normal;margin:17px 0}
-.hero p{font-size:14px;color:#d3e9e3;line-height:1.9;max-width:490px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
+
+.hero-copy{
+  max-width:590px;
+  position:relative;
+  z-index:3;
+}
+
+.eyebrow{
+  color:#a7ead8;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:clamp(42px,5vw,66px);
+  line-height:1.08;
+  font-weight:normal;
+  margin:20px 0;
+  color:#fff;
+}
+
+.hero p{
+  font-size:14px;
+  color:#d5e9e5;
+  line-height:1.9;
+  max-width:480px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:27px;
+}
+
 .btn-light,.btn-glass{
- padding:14px 22px;border-radius:30px;font-size:11px;
- font-weight:850;display:inline-block
+  padding:16px 25px;
+  border-radius:40px;
+  font-size:11px;
+  font-weight:900;
+  display:inline-block;
+  transition:.25s;
 }
-.btn-light{background:white;color:var(--navy)}
-.btn-glass{border:1px solid #ffffff80;color:white;background:#ffffff10}
-.hero-foot{margin-top:21px;color:#b8ded4;font-size:10px;letter-spacing:.8px}
+
+.btn-light{
+  background:#fff;
+  color:var(--navy);
+}
+
+.btn-light:hover{
+  background:#a7ead8;
+  transform:translateY(-3px);
+}
+
+.btn-glass{
+  border:1px solid #ffffff80;
+  color:white;
+  background:#ffffff0c;
+}
+
+.btn-glass:hover{
+  background:#ffffff20;
+}
+
+.hero-foot{
+  margin-top:25px;
+  color:#b8ded4;
+  font-size:10px;
+  letter-spacing:1.3px;
+  font-weight:750;
+}
+
+/* PREMIUM PHARMACY VISUAL */
+.hero-visual{
+  position:relative;
+  z-index:3;
+  min-height:330px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.hero-visual-card{
+  width:min(100%,360px);
+  min-height:290px;
+  padding:25px;
+  border:1px solid #ffffff40;
+  border-radius:25px;
+  background:linear-gradient(145deg,#ffffff24,#ffffff0a);
+  backdrop-filter:blur(12px);
+  box-shadow:0 20px 45px #001c2b35;
+  transform:rotate(2deg);
+}
+
+.hero-visual-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#d9fff2;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:900;
+}
+
+.hero-product-art{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  padding:35px 0;
+  font-size:65px;
+}
+
+.hero-product-art span:nth-child(2){
+  font-size:82px;
+}
+
+.hero-visual-bottom{
+  border-top:1px solid #ffffff35;
+  padding-top:17px;
+  color:white;
+}
+
+.hero-visual-bottom strong{
+  display:block;
+  font-size:17px;
+}
+
+.hero-visual-bottom small{
+  display:block;
+  margin-top:7px;
+  color:#bde4da;
+  font-size:11px;
+}
+
+/* MOBILE HERO */
+@media(max-width:700px){
+  .hero-wrap{
+    padding:0 13px;
+    margin:17px auto;
+  }
+
+  .hero{
+    min-height:auto;
+    grid-template-columns:1fr;
+    padding:32px 23px;
+    border-radius:22px;
+    gap:12px;
+  }
+
+  .hero h1{
+    font-size:42px;
+    margin:16px 0;
+  }
+
+  .hero p{
+    font-size:12px;
+    line-height:1.8;
+  }
+
+  .hero:before{
+    right:-160px;
+    top:100px;
+  }
+
+  .hero:after{
+    right:0;
+    top:72%;
+    font-size:145px;
+  }
+
+  .hero-visual{
+    min-height:220px;
+    padding:5px 0;
+  }
+
+  .hero-visual-card{
+    width:100%;
+    min-height:195px;
+    padding:19px;
+    transform:none;
+  }
+
+  .hero-product-art{
+    padding:17px 0;
+    font-size:48px;
+  }
+
+  .hero-product-art span:nth-child(2){
+    font-size:60px;
+  }
+
+  .btn-light,.btn-glass{
+    padding:14px 17px;
+    font-size:10px;
+  }
+}
 
 /* COMMON SECTIONS */
 .wrap{max-width:1160px;margin:45px auto;padding:0 20px}
@@ -990,24 +1206,73 @@ img{
  <a href="#contact">Homeopathy</a>
 </div>
 
-<!-- HERO -->
+
+<!-- DRS LUXURY HERO 2.0 -->
 <div class="hero-wrap">
  <section class="hero">
+
   <div class="hero-copy">
-   <div class="eyebrow">WELCOME TO ONLINE DRS</div>
-   <h1>Your health.<br>Our priority.</h1>
-   <p>
-    Discover medicines, healthcare essentials, baby care and pharmacy
-    assistance. Explore the DRS online pharmacy experience.
-   </p>
-   <div class="hero-actions">
-    <a class="btn-light" href="#shop" data-open-medicines>EXPLORE MEDICINES →</a>
-    <a class="btn-glass" href="https://wa.me/919660073709">WHATSAPP US</a>
+
+   <div class="eyebrow">
+    WELCOME TO ONLINE DRS · JODHPUR
    </div>
-   <div class="hero-foot">PERSONAL ASSISTANCE · JODHPUR · DRS PHARMACY</div>
+
+   <h1>
+    Your health.<br>
+    Our priority.
+   </h1>
+
+   <p>
+    Discover a premium healthcare experience with
+    medicines, baby care, personal care and everyday
+    healthcare essentials. Quality care, with personal
+    assistance from DRS Pharmacy.
+   </p>
+
+   <div class="hero-actions">
+    <a class="btn-light" href="#shop" data-open-medicines>
+     EXPLORE MEDICINES →
+    </a>
+
+    <a class="btn-glass"
+       href="https://wa.me/919660073709">
+     WHATSAPP DRS →
+    </a>
+   </div>
+
+   <div class="hero-foot">
+    TRUST · CARE · CONVENIENCE
+   </div>
+
   </div>
+
+  <div class="hero-visual">
+
+   <div class="hero-visual-card">
+
+    <div class="hero-visual-top">
+     <span>ONLINE DRS</span>
+     <span>✦ PREMIUM CARE</span>
+    </div>
+
+    <div class="hero-product-art">
+     <span>💊</span>
+     <span>🧴</span>
+     <span>🩺</span>
+    </div>
+
+    <div class="hero-visual-bottom">
+     <strong>Healthcare, made personal.</strong>
+     <small>DRS PATH LAB &amp; PHARMACY</small>
+    </div>
+
+   </div>
+
+  </div>
+
  </section>
 </div>
+
 
 <!-- BENEFITS -->
 <div class="benefits">
