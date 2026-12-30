@@ -4,481 +4,504 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#082f3d">
+<meta name="theme-color" content="#087ca8">
 
-<title>Medicines Online | ONLINE DRS Pharmacy</title>
-
-<meta name="description" content="Browse medicines, brands and healthcare products at ONLINE DRS Pharmacy Jodhpur.">
+<title>Online Medicines | ONLINE DRS Pharmacy</title>
+<meta name="description" content="Shop medicines and healthcare products from ONLINE DRS Pharmacy, Jodhpur.">
 
 <style>
-:root {
+:root{
+  --blue:#087eaf;
   --navy:#092f43;
-  --teal:#079b88;
-  --mint:#eaf6f1;
-  --ink:#17384d;
-  --muted:#718397;
-  --line:#e3eaf0;
-  --bg:#f5f8fb;
+  --teal:#13bfa9;
+  --ink:#172f3d;
+  --muted:#81909a;
+  --line:#e7edf1;
+  --bg:#f5f7f9;
+  --pink:#e50083;
 }
 
-* {box-sizing:border-box}
+*{box-sizing:border-box}
 
-body {
+body{
   margin:0;
   font-family:Arial,sans-serif;
   color:var(--ink);
-  background:var(--bg);
+  background:white;
 }
 
-a {text-decoration:none;color:inherit}
-button,input {font:inherit}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
 
-.top-strip {
+.top-strip{
   background:var(--navy);
   color:white;
   text-align:center;
-  padding:11px;
-  font-size:12px;
-  letter-spacing:1px;
+  padding:9px;
+  font-size:11px;
   font-weight:700;
 }
 
-.header {
+.header{
   background:white;
-  padding:20px 5%;
+  padding:15px 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:20px;
   border-bottom:1px solid var(--line);
 }
 
-.brand {
+.brand{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:10px;
 }
 
-.brand-icon {font-size:35px}
-
-.brand h2 {
-  margin:0;
-  font-size:24px;
-  color:var(--navy);
-}
-
-.brand small {
+.brand-icon{
   color:var(--teal);
-  letter-spacing:2px;
-  font-weight:800;
-  font-size:10px;
+  font-size:35px;
 }
 
-.header-actions {
+.brand h2{
+  margin:0;
+  color:var(--navy);
+  font-size:22px;
+}
+
+.brand small{
+  color:var(--teal);
+  font-weight:800;
+  letter-spacing:1.5px;
+  font-size:9px;
+}
+
+.header-actions{
   display:flex;
-  gap:20px;
+  gap:18px;
   align-items:center;
+  font-size:13px;
   font-weight:700;
 }
 
-.header-actions a:last-child {color:var(--teal)}
-
-.navigation {
+.navigation{
+  display:flex;
+  gap:30px;
+  overflow-x:auto;
+  white-space:nowrap;
   background:var(--navy);
   color:white;
   padding:0 5%;
-  display:flex;
-  align-items:center;
-  gap:32px;
-  overflow-x:auto;
-  white-space:nowrap;
 }
 
-.navigation a {
-  padding:19px 5px;
-  font-size:13px;
+.navigation a{
+  padding:17px 3px;
+  font-size:12px;
   font-weight:800;
 }
 
-.navigation a.active {
+.navigation .active{
   color:#9ce6d8;
-  border-bottom:4px solid var(--teal);
+  border-bottom:3px solid var(--teal);
 }
 
-.hero {
-  margin:25px auto;
-  width:92%;
-  border-radius:22px;
-  padding:40px;
-  background:linear-gradient(120deg,#082b40,#086d6b);
+.hero{
+  width:94%;
+  margin:22px auto;
+  padding:30px;
+  border-radius:20px;
   color:white;
+  background:linear-gradient(120deg,#07547a,#079b88);
   display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:30px;
+  grid-template-columns:1.2fr .8fr;
+  gap:20px;
   align-items:center;
-  overflow:hidden;
 }
 
-.eyebrow {
-  color:#9ce6d8;
-  letter-spacing:3px;
-  font-size:12px;
-  font-weight:900;
+.eyebrow{
+  color:#a9eee1;
+  font-weight:800;
+  font-size:11px;
+  letter-spacing:2px;
 }
 
-.hero h1 {
-  font-family:Georgia,serif;
-  font-size:clamp(35px,5vw,60px);
-  font-weight:normal;
-  line-height:1.12;
-  margin:18px 0;
+.hero h1{
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.13;
+  margin:15px 0;
 }
 
-.hero p {
-  color:#d4e9e8;
-  line-height:1.8;
+.hero p{
+  color:#e0f3f0;
+  line-height:1.7;
+  font-size:14px;
+}
+
+.hero-art{
+  background:#ffffff18;
+  border:1px solid #ffffff35;
+  border-radius:20px;
+  text-align:center;
+  padding:35px 10px;
+  font-size:65px;
+}
+
+.hero-search{
+  display:flex;
+  background:white;
+  border-radius:10px;
+  padding:5px;
+  margin-top:20px;
   max-width:520px;
 }
 
-.hero-search {
-  background:white;
-  padding:7px;
-  border-radius:13px;
-  display:flex;
-  margin-top:25px;
-  max-width:540px;
-}
-
-.hero-search input {
-  width:100%;
+.hero-search input{
+  flex:1;
   min-width:0;
+  padding:13px;
   border:0;
   outline:0;
-  padding:14px;
 }
 
-.hero-search button {
+.hero-search button{
+  border:0;
+  border-radius:8px;
   background:var(--teal);
   color:white;
-  border:0;
-  border-radius:10px;
-  padding:0 22px;
   font-weight:800;
-  cursor:pointer;
+  padding:0 18px;
 }
 
-.hero-art {
-  text-align:center;
-  font-size:90px;
-  background:#ffffff15;
-  padding:40px 15px;
-  border:1px solid #ffffff35;
-  border-radius:25px;
+.section{
+  width:94%;
+  margin:30px auto;
 }
 
-.section {
-  width:92%;
-  margin:35px auto;
-}
-
-.section-heading {
+.section-heading{
   display:flex;
+  align-items:center;
   justify-content:space-between;
-  align-items:end;
-  gap:15px;
-  margin-bottom:20px;
+  margin-bottom:17px;
 }
 
-.section-heading h2 {
+.section-heading h2{
+  margin:5px 0;
+  font-size:23px;
   color:var(--navy);
-  font-size:25px;
-  margin:5px 0;
 }
 
-.section-heading p {
+.section-heading p{
   color:var(--muted);
-  margin:5px 0;
-  font-size:13px;
+  font-size:12px;
 }
 
-.section-label {
+.section-label{
   color:var(--teal);
-  font-size:11px;
-  letter-spacing:2px;
+  font-size:10px;
   font-weight:900;
+  letter-spacing:2px;
 }
 
-.category-grid {
+.category-grid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:15px;
+  gap:12px;
 }
 
-.category {
+.category{
   background:white;
   border:1px solid var(--line);
-  border-radius:17px;
-  padding:23px 15px;
-  cursor:pointer;
-  transition:.2s;
+  border-radius:14px;
+  padding:17px 8px;
   text-align:center;
-}
-
-.category:hover {
-  border-color:var(--teal);
-  transform:translateY(-3px);
-  box-shadow:0 8px 25px #092f4310;
-}
-
-.category .emoji {
-  font-size:35px;
-  margin-bottom:12px;
-}
-
-.category strong {
-  display:block;
-  font-size:13px;
-}
-
-.category small {
-  display:block;
-  color:var(--muted);
-  margin-top:7px;
-  font-size:11px;
-}
-
-.catalogue {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:25px;
-}
-
-#catalogueNotice {
-  background:var(--mint);
-  padding:15px;
-  border-radius:10px;
-  color:#477466;
-  font-size:12px;
-  line-height:1.7;
-  margin-bottom:15px;
-}
-
-#medicineCount {
-  color:var(--muted);
-  font-size:13px;
-  margin:15px 0;
-}
-
-#scheduleContainer {
-  margin-top:15px;
-}
-
-#scheduleContainer .schedule-section {
-  margin:15px 0;
-  border:1px solid var(--line);
-  border-radius:14px;
-  overflow:hidden;
-}
-
-#scheduleContainer .schedule-toggle {
-  width:100%;
-  padding:18px;
-  border:0;
-  background:#fff;
-  display:flex;
-  justify-content:space-between;
-  text-align:left;
   cursor:pointer;
-  color:var(--navy);
 }
 
-#scheduleContainer .schedule-toggle small {
+.category .emoji{
+  font-size:30px;
+  margin-bottom:9px;
+}
+
+.category strong{
+  display:block;
+  font-size:13px;
+}
+
+.category small{
   display:block;
   color:var(--muted);
-  margin-top:8px;
-  line-height:1.5;
+  font-size:10px;
+  margin-top:6px;
 }
 
-#scheduleContainer .schedule-content {
-  padding:15px;
-  background:#f8fafb;
+.category.active{
+  border:2px solid var(--teal);
+  background:#effbf8;
 }
 
-#scheduleContainer .product-grid {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-}
+/* MEDICINE STORE */
 
-#scheduleContainer .drs-product-card {
+.catalogue{
   background:white;
   border:1px solid var(--line);
-  border-radius:14px;
-  padding:12px;
-  min-width:0;
+  border-radius:16px;
+  padding:15px;
 }
 
-#scheduleContainer .product-art {
-  height:135px;
-  background:#eff6f3;
+#catalogueNotice{
+  background:#eff9f7;
+  color:#287d6d;
+  padding:12px;
+  border-radius:9px;
+  font-size:12px;
+  line-height:1.6;
+}
+
+#medicineCount{
+  color:var(--muted);
+  font-size:12px;
+  margin:12px 0;
+}
+
+/* Hide old schedule headings, retain the actual products */
+#scheduleContainer .schedule-section{
+  border:0;
+  border-radius:0;
+  margin:22px 0;
+  overflow:visible;
+  background:transparent;
+}
+
+#scheduleContainer .schedule-toggle{
+  display:none;
+}
+
+#scheduleContainer .schedule-content{
+  display:block!important;
+  padding:0;
+  background:white;
+}
+
+/* NETMEDS STYLE PRODUCT ROW */
+
+#scheduleContainer .product-grid{
+  display:flex;
+  gap:13px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:5px 2px 17px;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+}
+
+#scheduleContainer .product-grid::-webkit-scrollbar{
+  height:4px;
+}
+
+#scheduleContainer .product-grid::-webkit-scrollbar-thumb{
+  background:#cbd8df;
   border-radius:10px;
+}
+
+#scheduleContainer .drs-product-card{
+  flex:0 0 205px;
+  min-width:0;
+  width:205px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:10px;
+  position:relative;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 2px 8px #00000006;
+}
+
+#scheduleContainer .product-art{
+  height:175px;
+  width:100%;
+  background:#f5f6f7;
+  border-radius:13px;
   display:flex;
   align-items:center;
   justify-content:center;
   overflow:hidden;
+  position:relative;
 }
 
-#scheduleContainer .product-art img {
+#scheduleContainer .product-art img{
   width:100%;
   height:100%;
   object-fit:contain;
 }
 
-#scheduleContainer .product-tag {
+#scheduleContainer .product-tag{
   display:none;
 }
 
-#scheduleContainer .drs-product-card h3 {
-  color:var(--navy);
-  font-size:13px;
+#scheduleContainer .drs-product-card h3{
+  color:#202d37;
+  font-size:15px;
+  line-height:1.4;
+  min-height:43px;
+  margin:10px 0;
+}
+
+#scheduleContainer .drs-product-card .generic{
+  color:var(--muted);
+  font-size:11px;
   line-height:1.5;
 }
 
-#scheduleContainer .drs-price-current {
-  color:var(--teal);
-  font-size:19px;
+#scheduleContainer .drs-product-meta{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  margin:5px 0;
+}
+
+#scheduleContainer .drs-price-current{
+  color:#172d36;
+  font-size:18px;
   font-weight:900;
+  margin:9px 0;
 }
 
-#scheduleContainer .add-btn {
-  width:100%;
-  background:var(--navy);
-  color:white;
-  padding:12px;
-  border:0;
-  border-radius:8px;
-  font-size:11px;
+#scheduleContainer .drs-price-current del,
+#scheduleContainer del{
+  color:#999;
+  font-size:12px;
+}
+
+#scheduleContainer .drs-discount{
+  color:var(--pink);
+  font-weight:900;
+  font-size:13px;
+}
+
+#scheduleContainer .drs-stock{
+  color:#17866f;
+  font-size:12px;
   font-weight:800;
+  margin:5px 0 10px;
 }
 
-#scheduleContainer .drs-schedule-note {
-  font-size:11px;
-  padding:10px;
-  background:#fff6e8;
-  border-radius:8px;
-}
-
-#scheduleContainer .drs-filter-chips {
+#scheduleContainer .add-btn{
+  width:43px;
+  height:43px;
+  border:0;
+  border-radius:50%;
+  background:var(--teal);
+  color:#062f37;
+  font-size:28px;
+  font-weight:500;
   display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:15px 0;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  margin:8px 0 2px auto;
 }
 
-.drs-filter-chip {
-  background:white;
+#scheduleContainer .add-btn:disabled{
+  background:#dfe8e5;
+  color:#788780;
+  cursor:not-allowed;
+  width:auto;
+  height:auto;
+  border-radius:8px;
+  padding:10px;
+  font-size:11px;
+}
+
+#scheduleContainer .drs-schedule-note{
+  display:none;
+}
+
+/* CATEGORY / FILTER CHIPS */
+
+.drs-filter-chips{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:10px 0;
+}
+
+.drs-filter-chip{
+  flex-shrink:0;
   border:1px solid var(--line);
-  padding:10px 15px;
+  background:white;
   border-radius:25px;
-  color:var(--ink);
-  cursor:pointer;
+  padding:10px 15px;
   font-size:12px;
   font-weight:700;
+  cursor:pointer;
 }
 
-.drs-filter-chip.active {
+.drs-filter-chip.active{
   background:var(--navy);
   color:white;
 }
 
-.notice-bottom {
-  background:#fff7e9;
-  color:#795d35;
-  border-radius:12px;
-  padding:17px;
-  margin-top:22px;
-  font-size:12px;
-  line-height:1.8;
-}
+/* CART */
 
-.help-banner {
-  background:var(--mint);
-  border-radius:18px;
-  padding:25px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-
-.help-banner h3 {color:var(--navy)}
-
-.help-banner a {
-  background:var(--teal);
-  color:white;
-  padding:13px 20px;
-  border-radius:10px;
-  font-size:12px;
-  font-weight:800;
-}
-
-.cart-fab {
+.cart-fab{
   position:fixed;
-  bottom:22px;
-  right:20px;
+  right:17px;
+  bottom:85px;
   z-index:1000;
   border:0;
   border-radius:35px;
-  padding:15px 22px;
+  padding:17px 23px;
   background:var(--teal);
   color:white;
   font-weight:900;
-  box-shadow:0 8px 25px #0002;
+  font-size:15px;
+  box-shadow:0 5px 20px #0002;
   cursor:pointer;
 }
 
-.overlay {
+.overlay{
   display:none;
   position:fixed;
   inset:0;
-  background:#0007;
+  background:#0008;
   z-index:1001;
 }
 
-.overlay.open {display:block}
+.overlay.open{display:block}
 
-.drawer {
+.drawer{
   position:fixed;
-  right:-450px;
   top:0;
+  right:-450px;
   width:min(420px,95%);
   height:100%;
   background:white;
   z-index:1002;
-  padding:22px;
+  padding:20px;
   overflow:auto;
   transition:.3s;
 }
 
-.drawer.open {right:0}
+.drawer.open{right:0}
 
-.drawer-head {
+.drawer-head{
   display:flex;
   justify-content:space-between;
   align-items:center;
 }
 
-.close {
+.close{
   border:0;
   background:#edf5f1;
   border-radius:50%;
-  font-size:25px;
   width:40px;
   height:40px;
+  font-size:25px;
+  cursor:pointer;
 }
 
-.cart-row {
+.cart-row{
   display:flex;
   justify-content:space-between;
   gap:10px;
@@ -486,7 +509,7 @@ button,input {font:inherit}
   border-bottom:1px solid var(--line);
 }
 
-.field {
+.field{
   width:100%;
   border:1px solid var(--line);
   padding:12px;
@@ -494,110 +517,141 @@ button,input {font:inherit}
   margin:7px 0 13px;
 }
 
-.checkout {
+.checkout{
+  width:100%;
+  border:0;
+  border-radius:10px;
+  padding:15px;
   background:var(--navy);
   color:white;
-  border:0;
-  padding:14px;
-  border-radius:10px;
-  width:100%;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.help-banner{
+  background:#eaf6f1;
+  padding:22px;
+  border-radius:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.help-banner a{
+  background:var(--teal);
+  color:white;
+  border-radius:9px;
+  padding:13px 18px;
+  font-size:12px;
   font-weight:800;
 }
 
-.mobile-nav {
+.notice-bottom{
+  background:#fff7e9;
+  color:#795d35;
+  padding:15px;
+  border-radius:10px;
+  margin-top:20px;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.mobile-nav{
   display:none;
 }
 
-footer {
+footer{
   background:var(--navy);
-  color:#dcebea;
+  color:white;
+  padding:25px;
   text-align:center;
-  padding:30px 15px;
   font-size:12px;
   line-height:2;
 }
 
-@media(max-width:700px) {
-  .header {
-    padding:14px 4%;
-    flex-wrap:wrap;
-  }
+@media(max-width:700px){
 
-  .brand h2 {font-size:20px}
-  .header-actions {font-size:12px;gap:12px}
+  .top-strip{font-size:9px}
 
-  .navigation {
-    gap:19px;
-    padding:0 4%;
-  }
+  .header{padding:12px 4%}
 
-  .navigation a {font-size:11px}
+  .brand h2{font-size:19px}
 
-  .hero {
+  .header-actions{font-size:11px;gap:10px}
+
+  .navigation{gap:20px;padding:0 4%}
+
+  .hero{
     grid-template-columns:1fr;
-    padding:25px 20px;
+    padding:23px 18px;
   }
 
-  .hero-art {
-    padding:18px;
-    font-size:60px;
-  }
+  .hero-art{font-size:45px;padding:20px}
 
-  .section {width:94%}
+  .section{width:94%}
 
-  .category-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-
-  .category {padding:17px 8px}
-
-  .catalogue {padding:13px}
-
-  #scheduleContainer .product-grid {
+  .category-grid{
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:9px;
   }
 
-  #scheduleContainer .product-art {height:115px}
+  .catalogue{
+    border:0;
+    padding:5px 0;
+  }
 
-  .help-banner {
+  #scheduleContainer .product-grid{
+    margin-right:-3%;
+    padding-right:10px;
+  }
+
+  #scheduleContainer .drs-product-card{
+    flex-basis:205px;
+    width:205px;
+  }
+
+  #scheduleContainer .product-art{
+    height:175px;
+  }
+
+  .help-banner{
     flex-direction:column;
     align-items:flex-start;
   }
 
-  .cart-fab {
-    bottom:85px;
-    right:12px;
+  .cart-fab{
+    bottom:82px;
+    right:10px;
   }
 
-  .mobile-nav {
+  .mobile-nav{
     display:flex;
     position:fixed;
-    bottom:0;
     left:0;
     right:0;
+    bottom:0;
     z-index:900;
     background:white;
-    justify-content:space-around;
-    padding:10px 4px;
     border-top:1px solid var(--line);
+    justify-content:space-around;
+    padding:9px 3px;
   }
 
-  .mobile-nav a {
+  .mobile-nav a{
     text-align:center;
     font-size:11px;
-    font-weight:700;
     color:var(--muted);
+    font-weight:700;
   }
 
-  .mobile-nav span {
+  .mobile-nav span{
     display:block;
-    font-size:22px;
+    font-size:23px;
     margin-bottom:4px;
   }
 
-  body {padding-bottom:65px}
+  body{padding-bottom:65px}
 }
 </style>
 </head>
@@ -605,7 +659,7 @@ footer {
 <body>
 
 <div class="top-strip">
- ONLINE DRS · DRS PATH LAB & PHARMACY · JODHPUR · 9660073709
+ONLINE DRS · DRS PATH LAB & PHARMACY · JODHPUR · 9660073709
 </div>
 
 <header class="header">
@@ -633,25 +687,25 @@ footer {
 
 <section class="hero">
   <div>
-    <div class="eyebrow">WELCOME TO ONLINE DRS MEDICINE STORE</div>
+    <div class="eyebrow">WELCOME TO ONLINE DRS</div>
 
-    <h1>Your Medicines.<br>Your Health.<br>Our Priority.</h1>
+    <h1>Your Health.<br>Our Priority.</h1>
 
     <p>
-      Explore medicines, trusted brands and healthcare essentials.
-      Search products and check availability directly from DRS Pharmacy.
+      Discover medicines, healthcare essentials and trusted brands.
+      Shop conveniently with ONLINE DRS.
     </p>
 
     <div class="hero-search">
       <input id="search" type="search"
-       placeholder="Search medicine, brand or salt...">
+        placeholder="Search medicine, brand or salt...">
       <button type="button" id="searchButton">SEARCH</button>
     </div>
   </div>
 
   <div class="hero-art">
     💊 🧴 🩺
-    <p style="font-size:15px;letter-spacing:2px">
+    <p style="font-size:13px;letter-spacing:2px">
       TRUST · CARE · CONVENIENCE
     </p>
   </div>
@@ -662,15 +716,16 @@ footer {
     <div>
       <div class="section-label">EXPLORE ONLINE DRS</div>
       <h2>Shop by Category</h2>
-      <p>Find the healthcare products you need.</p>
+      <p>Find your healthcare essentials.</p>
     </div>
   </div>
 
   <div class="category-grid">
+
     <button class="category" data-drscat="">
       <div class="emoji">💊</div>
       <strong>All Medicines</strong>
-      <small>Browse the catalogue</small>
+      <small>Explore all products</small>
     </button>
 
     <button class="category" data-drscat="OTC">
@@ -682,56 +737,61 @@ footer {
     <button class="category" data-drscat="Vitamins">
       <div class="emoji">💚</div>
       <strong>Vitamins</strong>
-      <small>Nutrition and supplements</small>
+      <small>Nutrition essentials</small>
     </button>
 
     <button class="category" data-drscat="Diabetes">
       <div class="emoji">🩺</div>
       <strong>Diabetes Care</strong>
-      <small>Diabetes-related products</small>
+      <small>Diabetes products</small>
     </button>
 
     <button class="category" data-drscat="Pain">
       <div class="emoji">🌿</div>
       <strong>Pain Relief</strong>
-      <small>Browse available products</small>
+      <small>Healthcare products</small>
     </button>
 
     <button class="category" data-drscat="Cold">
       <div class="emoji">🌡️</div>
       <strong>Cold & Cough</strong>
-      <small>Healthcare essentials</small>
+      <small>Browse products</small>
     </button>
 
     <button class="category" data-drscat="Heart">
       <div class="emoji">❤️</div>
       <strong>Heart Care</strong>
-      <small>Browse catalogue</small>
+      <small>Browse products</small>
     </button>
 
     <button class="category" data-drscat="Skin">
       <div class="emoji">🧴</div>
       <strong>Skin Care</strong>
-      <small>Personal healthcare</small>
+      <small>Personal care</small>
     </button>
+
   </div>
 </section>
 
 <section class="section" id="medicine-store">
+
   <div class="section-heading">
     <div>
-      <div class="section-label">DRS PHARMACY CATALOGUE</div>
-      <h2>Available Medicines</h2>
-      <p>Search products and check current availability.</p>
+      <div class="section-label">ONLINE DRS SHOP</div>
+      <h2>Shop Medicines</h2>
+      <p>Explore available medicines and healthcare products.</p>
     </div>
   </div>
 
   <div class="catalogue">
+
     <div id="catalogueNotice">
       Connecting to DRS Pharmacy stock...
     </div>
 
-    <div id="medicineCount">Loading medicines...</div>
+    <div id="medicineCount">
+      Loading medicines...
+    </div>
 
     <div id="scheduleContainer">
       <div style="padding:25px;text-align:center">
@@ -740,19 +800,20 @@ footer {
     </div>
 
     <div class="notice-bottom">
-      Prescription medicines are supplied only after valid prescription
-      verification and pharmacist review. Drug schedules must be verified
-      by the pharmacy.
+      Prescription medicines require a valid prescription and
+      pharmacist approval before dispensing. Product availability
+      and final order confirmation are subject to pharmacy review.
     </div>
+
   </div>
 </section>
 
 <section class="section">
   <div class="help-banner">
     <div>
-      <div class="section-label">PERSONAL PHARMACY ASSISTANCE</div>
+      <div class="section-label">PHARMACY ASSISTANCE</div>
       <h3>Can't find your medicine?</h3>
-      <p>Contact our pharmacy team for availability and product enquiries.</p>
+      <p>Contact our team for product availability.</p>
     </div>
 
     <a href="https://wa.me/919660073709">
@@ -761,7 +822,8 @@ footer {
   </div>
 </section>
 
-<!-- Compatibility elements for existing DRS medicines.js -->
+<!-- EXISTING DRS COMPATIBILITY ELEMENTS -->
+
 <section hidden>
   <input id="babySearch" type="search">
   <div id="babyCategoryGrid"></div>
@@ -775,7 +837,8 @@ footer {
   <button id="sendPrescriptionBtn" type="button">Send</button>
 </section>
 
-<!-- CART -->
+<!-- SHOPPING CART -->
+
 <button class="cart-fab" type="button" id="openCartBtn">
   🛒 MY CART <span id="cartCount">0</span>
 </button>
@@ -783,6 +846,7 @@ footer {
 <div class="overlay" id="overlay"></div>
 
 <aside class="drawer" id="drawer">
+
   <div class="drawer-head">
     <h2>Your Shopping Bag</h2>
     <button class="close" type="button" id="closeCartBtn">×</button>
@@ -795,47 +859,57 @@ footer {
   <h3>Total: ₹<span id="cartTotal">0.00</span></h3>
 
   <form id="orderForm">
+
     <h3>Delivery Details</h3>
 
     <label>Customer Name *</label>
     <input class="field" id="customerName"
-     required placeholder="Your name">
+      required placeholder="Your name">
 
     <label>Mobile Number *</label>
     <input class="field" id="customerPhone"
-     required maxlength="10" inputmode="numeric"
-     placeholder="10-digit mobile">
+      required maxlength="10" inputmode="numeric"
+      placeholder="10-digit mobile">
 
     <label>Delivery Address *</label>
     <textarea class="field" id="customerAddress"
-     required rows="3" placeholder="Your address"></textarea>
+      required rows="3" placeholder="Your address"></textarea>
 
     <button class="checkout" type="submit">
       SEND ORDER REQUEST →
     </button>
 
     <p style="font-size:11px;color:#718397;line-height:1.6">
-      Availability and order confirmation will be checked by DRS Pharmacy.
+      Orders are subject to stock availability and applicable
+      prescription verification.
     </p>
+
   </form>
 </aside>
 
 <nav class="mobile-nav">
   <a href="/pharmacy/"><span>⌂</span>Home</a>
-  <a href="/pharmacy/medicines/"><span>💊</span>Shop</a>
+
+  <a href="/pharmacy/medicines/">
+    <span>💊</span>Shop
+  </a>
+
   <a href="https://wa.me/919660073709?text=I%20want%20to%20share%20my%20prescription">
     <span>📄</span>Prescription
   </a>
-  <a href="tel:9660073709"><span>☎</span>Contact</a>
+
+  <a href="tel:9660073709">
+    <span>☎</span>Contact
+  </a>
 </nav>
 
 <footer>
   <strong>ONLINE DRS · DRS PATH LAB & PHARMACY</strong><br>
   Jodhpur, Rajasthan · 9660073709<br>
-  Medicine supply is subject to stock and applicable prescription verification.
+  Medicine supply is subject to applicable prescription requirements.
 </footer>
 
-<!-- USE EXISTING LIVE DRS DATABASE AND PRODUCT DETAIL SYSTEM -->
+<!-- KEEP EXISTING LIVE DATABASE AND PRODUCT DETAIL SYSTEM -->
 <script src="../medicines.js" defer></script>
 
 <script>
@@ -843,28 +917,42 @@ document.addEventListener("DOMContentLoaded",function(){
 
   const search=document.getElementById("search");
 
-  document.getElementById("searchButton").addEventListener("click",function(){
-    document.getElementById("medicine-store").scrollIntoView({
-      behavior:"smooth"
+  function runSearch(){
+    search.dispatchEvent(
+      new Event("input",{bubbles:true})
+    );
+  }
+
+  document.getElementById("searchButton")
+    .addEventListener("click",function(){
+
+      document.getElementById("medicine-store")
+        .scrollIntoView({behavior:"smooth"});
+
+      runSearch();
     });
-    search.dispatchEvent(new Event("input",{bubbles:true}));
-  });
 
-  document.querySelectorAll("[data-drscat]").forEach(function(button){
+  document.querySelectorAll("[data-drscat]")
+    .forEach(function(button){
 
-    button.addEventListener("click",function(){
+      button.addEventListener("click",function(){
 
-      search.value=button.dataset.drscat || "";
+        document.querySelectorAll("[data-drscat]")
+          .forEach(function(item){
+            item.classList.remove("active");
+          });
 
-      search.dispatchEvent(new Event("input",{bubbles:true}));
+        button.classList.add("active");
 
-      document.getElementById("medicine-store").scrollIntoView({
-        behavior:"smooth"
+        search.value=button.dataset.drscat || "";
+
+        runSearch();
+
+        document.getElementById("medicine-store")
+          .scrollIntoView({behavior:"smooth"});
       });
 
     });
-
-  });
 
 });
 </script>
