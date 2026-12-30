@@ -895,7 +895,9 @@ function productCard(m) {
   if (qty <= 0) {
     button = `<button class="add-btn" disabled>OUT OF STOCK</button>`;
   } else if (restricted) {
-   button = "";
+   button = `<button class="add-btn" type="button" disabled>
+PHARMACIST REVIEW REQUIRED
+</button>`;
   } else {
     button = `
       <button
