@@ -880,64 +880,60 @@ function stockHTML(m) {
    PREMIUM MEDICINE PRODUCT CARD
 ===================================================== */
 
+
 function productCard(m) {
   const id = getId(m);
   const name = getName(m);
   const brand = getBrand(m);
-  const generic = getGeneric(m);
   const pack = getPack(m);
   const qty = getStock(m);
-  const schedule = getSchedule(m);
   const restricted = requiresVerification(m);
 
-  let button;
+  let button = "";
 
   if (qty <= 0) {
     button = `<button class="add-btn" disabled>OUT OF STOCK</button>`;
   } else if (restricted) {
-   button = `<button class="add-btn" type="button" disabled>
-PHARMACIST REVIEW REQUIRED
-</button>`;
+    button = `
+      <button class="add-btn pharmacist-btn" type="button"
+        disabled>PHARMACIST REVIEW REQUIRED</button>
+    `;
   } else {
     button = `
-      <button
-        class="add-btn"
-        type="button"
-        data-add-id="${esc(id)}"
-      >ADD TO CART +</button>
+      <button class="add-btn" type="button"
+        data-add-id="${esc(id)}">＋</button>
     `;
   }
 
-  const scheduleNote = getScheduleNote(m);
-
   return `
     <article class="product drs-product-card"
-  data-product-detail="${esc(id)}"
-  style="cursor:pointer">
+      data-product-detail="${esc(id)}"
+      style="cursor:pointer">
+
       ${productImage(m)}
 
       <div class="drs-product-brand">${esc(brand)}</div>
 
       <h3>${esc(name)}</h3>
 
-      <p class="generic">${esc(generic)}</p>
-
       <div class="drs-product-meta">
-        ${pack ? "Pack: " + esc(pack) + " · " : ""}
-        ${schedule === "OTHER"
-          ? "Schedule verification pending"
-          : "Schedule " + esc(schedule)}
+        ${pack ? "Pack: " + esc(pack) : ""}
       </div>
 
       ${priceHTML(m)}
       ${stockHTML(m)}
 
-   
+      ${restricted ? `
+        <div class="drs-schedule-note">
+          Prescription/pharmacist verification required.
+        </div>
+      ` : ""}
 
       ${button}
     </article>
   `;
 }
+
 
 /* =====================================================
    DRS PRODUCT DETAIL PAGE
