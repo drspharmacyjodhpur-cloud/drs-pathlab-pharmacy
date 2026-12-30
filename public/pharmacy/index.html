@@ -1234,6 +1234,64 @@ img{
 .doctor-nav:hover{
   background:#078b83 !important;
   color:#ffffff !important;
+}/* DRS NAVIGATION FIX */
+.nav {
+  position: relative !important;
+  z-index: 100 !important;
+  overflow: visible !important;
+}
+
+.nav-lane {
+  overflow: visible !important;
+}
+
+.nav-track {
+  animation: none !important;
+  transform: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+}
+
+.nav-item {
+  flex-shrink: 0 !important;
+}
+
+.nav-item.open > .mega-menu {
+  display: grid !important;
+}
+
+@media (max-width: 700px) {
+  .nav-lane {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-lane::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .nav-track {
+    width: max-content !important;
+    min-width: 100% !important;
+  }
+
+  .nav-item.open > .mega-menu {
+    position: fixed !important;
+    top: 145px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-height: calc(100vh - 165px) !important;
+    overflow-y: auto !important;
+    transform: none !important;
+    z-index: 9999 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    background: #fff !important;
+  }
 }
 </style>
 </head>
@@ -1882,13 +1940,8 @@ img{
   });
  }
 
-  // Duplicate navigation for seamless running
- const mainNavigation=document.getElementById("mainNavigation");
-
- mainNavigation.querySelectorAll(".nav-track").forEach(function(track){
-  const original=track.innerHTML;
-  track.insertAdjacentHTML("beforeend",original);
- });
+// Stable navigation without duplicate menu items
+const mainNavigation=document.getElementById("mainNavigation");
 
  // Mega menu click handling for original and duplicate items
  mainNavigation.addEventListener("click",function(e){
