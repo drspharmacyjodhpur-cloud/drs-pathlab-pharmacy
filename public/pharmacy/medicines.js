@@ -895,7 +895,7 @@ function productCard(m) {
   if (qty <= 0) {
     button = `<button class="add-btn" disabled>OUT OF STOCK</button>`;
   } else if (restricted) {
-    button = `<button class="add-btn" disabled>PHARMACIST VERIFICATION REQUIRED</button>`;
+   button = "";
   } else {
     button = `
       <button
@@ -930,9 +930,7 @@ function productCard(m) {
       ${priceHTML(m)}
       ${stockHTML(m)}
 
-      ${scheduleNote ? `
-        <div class="drs-schedule-note">${esc(scheduleNote)}</div>
-      ` : ""}
+   
 
       ${button}
     </article>
@@ -1026,7 +1024,7 @@ function openProductDetail(productId, baby = false) {
        </button>`
     : restricted
       ? `<button class="drs-detail-action" disabled>
-           PHARMACIST VERIFICATION REQUIRED
+         ASK PHARMACIST
          </button>`
       : baby
         ? `<button class="drs-detail-action"
