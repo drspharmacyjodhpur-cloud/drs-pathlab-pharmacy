@@ -582,7 +582,161 @@ const el = id => document.getElementById(id);
   }
 }
 
-    
+ 
+/* NETMEDS STYLE MEDICINE CATALOGUE */
+
+.drs-netmeds-section {
+  background:#087ca8;
+  padding:24px 18px 28px;
+  margin:22px -25px;
+  overflow:hidden;
+}
+
+.drs-netmeds-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.drs-netmeds-heading h2 {
+  color:white;
+  font-size:23px;
+  font-weight:800;
+  margin:0;
+}
+
+.drs-netmeds-heading span {
+  color:white;
+  font-size:11px;
+  font-weight:700;
+}
+
+.drs-horizontal-products {
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  padding:2px 0 12px;
+  -webkit-overflow-scrolling:touch;
+}
+
+.drs-horizontal-products::-webkit-scrollbar {
+  display:none;
+}
+
+.drs-horizontal-products .drs-product-card {
+  flex:0 0 238px;
+  width:238px;
+  min-width:238px;
+  border:0;
+  border-radius:17px;
+  padding:10px;
+  scroll-snap-align:start;
+  position:relative;
+  box-shadow:0 3px 12px #00000012;
+}
+
+.drs-horizontal-products .product-art {
+  height:180px;
+  background:#f5f5f5;
+  border-radius:15px;
+}
+
+.drs-horizontal-products .product-art img {
+  padding:7px;
+}
+
+.drs-horizontal-products .product-tag {
+  display:none;
+}
+
+.drs-horizontal-products .drs-product-brand {
+  margin-top:8px;
+}
+
+.drs-horizontal-products .drs-product-card h3 {
+  font-size:15px;
+  min-height:43px;
+  margin:6px 2px;
+}
+
+.drs-horizontal-products .drs-product-meta {
+  font-size:10px;
+}
+
+.drs-horizontal-products .drs-price-current {
+  color:#171717;
+  font-size:19px;
+}
+
+.drs-horizontal-products .drs-mrp {
+  font-size:12px;
+}
+
+.drs-horizontal-products .drs-discount {
+  color:#e60080;
+  background:transparent;
+  padding:3px 0;
+  font-size:12px;
+}
+
+.drs-horizontal-products .drs-stock-status {
+  margin-bottom:8px;
+}
+
+.drs-horizontal-products .add-btn {
+  position:absolute;
+  top:151px;
+  right:17px;
+  width:49px;
+  height:49px;
+  min-height:49px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#13c9ad;
+  color:#062e37;
+  font-size:27px;
+  box-shadow:0 4px 12px #0002;
+}
+
+.drs-horizontal-products .add-btn:disabled {
+  position:static;
+  width:100%;
+  height:auto;
+  border-radius:9px;
+  font-size:10px;
+  background:#e8eeee;
+}
+
+.drs-horizontal-products .drs-schedule-note {
+  font-size:10px;
+}
+
+@media(max-width:700px) {
+  .drs-netmeds-section {
+    margin:18px -13px;
+    padding:23px 14px;
+  }
+
+  .drs-netmeds-heading h2 {
+    font-size:21px;
+  }
+
+  .drs-horizontal-products .drs-product-card {
+    flex-basis:238px;
+    width:238px;
+    min-width:238px;
+  }
+
+  .drs-horizontal-products .product-art {
+    height:180px;
+  }
+}
+   
   `;
 
   document.head.appendChild(style);
@@ -1217,6 +1371,7 @@ function toggleSchedule(key) {
   renderMedicines();
 }
 
+
 function renderMedicines() {
   const searchElement = el("search");
   const container = el("scheduleContainer");
@@ -1228,14 +1383,9 @@ function renderMedicines() {
     ? searchElement.value.trim().toLowerCase()
     : "";
 
-  const filtered = medicines.filter(m => {
-    const matchesSearch = getSearchText(m).includes(search);
-    const matchesSchedule =
-      activeScheduleFilter === "ALL" ||
-      getSchedule(m) === activeScheduleFilter;
-
-    return matchesSearch && matchesSchedule;
-  });
+  const filtered = medicines.filter(m =>
+    getSearchText(m).includes(search)
+  );
 
   if (countElement) {
     countElement.textContent =
@@ -1244,58 +1394,68 @@ function renderMedicines() {
 
   if (!filtered.length) {
     container.innerHTML = `
-      <div class="empty">
-        No matching medicines found.<br>
-        Check the spelling or contact DRS Pharmacy for assistance.
+      <div class="empty" style="padding:30px;text-align:center">
+        No matching medicines found.
+        Please contact DRS Pharmacy.
       </div>
     `;
     return;
   }
 
-  if (search || activeScheduleFilter !== "ALL") {
-    SCHEDULES.forEach(s => {
-      if (filtered.some(m => getSchedule(m) === s.key)) {
-        expandedSchedules.add(s.key);
-      }
-    });
-  }
+  const categoryOrder = [
+    "Bacterial Infections",
+    "Cough & Cold",
+    "Fever",
+    "Diabetes",
+    "Digestion",
+    "Pain Relief",
+    "Muscle Spasm",
+    "Heart & Blood Pressure",
+    "Vitamins & Supplements",
+    "Skin Care",
+    "Eye & Ear Care",
+    "Respiratory Care",
+    "Allergy Care",
+    "Women's Health",
+    "Dandruff & Hair Care",
+    "Other Medicines"
+  ];
 
-  container.innerHTML = SCHEDULES.map(s => {
-    const items = filtered.filter(m => getSchedule(m) === s.key);
+  const groups = {};
 
-    if (!items.length) return "";
+  filtered.forEach(m => {
+    const category = getMedicineCategory(m);
 
-    const isOpen = expandedSchedules.has(s.key);
+    if (!groups[category]) {
+      groups[category] = [];
+    }
 
-    return `
-      <section class="schedule-section">
-        <button
-          type="button"
-          class="schedule-toggle ${isOpen ? "active" : ""}"
-          data-schedule="${s.key}"
-          aria-expanded="${isOpen}"
-        >
-          <span>
-            <span class="drs-schedule-heading">
-              <strong>${esc(s.title)}</strong>
-              <span class="drs-schedule-count">${items.length}</span>
-            </span>
-            <small>${esc(s.description)}</small>
-          </span>
-          <span class="arrow">${isOpen ? "⌃" : "⌄"}</span>
-        </button>
+    groups[category].push(m);
+  });
 
-        ${isOpen ? `
-          <div class="schedule-content">
-            <div class="product-grid">
-              ${items.map(productCard).join("")}
-            </div>
-          </div>
-        ` : ""}
-      </section>
-    `;
-  }).join("");
+  const categories = [
+    ...categoryOrder.filter(c => groups[c]),
+    ...Object.keys(groups).filter(
+      c => !categoryOrder.includes(c)
+    )
+  ];
+
+  container.innerHTML = categories.map(category => `
+    <section class="drs-netmeds-section">
+
+      <div class="drs-netmeds-heading">
+        <h2>${esc(category)}</h2>
+        <span>${groups[category].length} products</span>
+      </div>
+
+      <div class="drs-horizontal-products">
+        ${groups[category].map(productCard).join("")}
+      </div>
+
+    </section>
+  `).join("");
 }
+
 
 /* =====================================================
    BABY CARE CATEGORIES
