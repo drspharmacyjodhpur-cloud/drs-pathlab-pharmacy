@@ -1930,62 +1930,67 @@ img{
  const medicineSearch=document.getElementById("search");
  const babySearch=document.getElementById("babySearch");
 
- function closeMenus(except){
-  document.querySelectorAll(".nav-item.open").forEach(function(item){
-   if(item!==except){
-    item.classList.remove("open");
-    const trigger=item.querySelector(".nav-trigger");
-    if(trigger)trigger.setAttribute("aria-expanded","false");
-   }
-  });
- }
+ 
+  function closeMenus(except) {
+    document.querySelectorAll(".nav-item.open").forEach(function(item) {
+      if (item !== except) {
+        item.classList.remove("open");
+
+        const trigger = item.querySelector(".nav-trigger");
+        if (trigger) {
+          trigger.setAttribute("aria-expanded", "false");
+        }
+
+        const menu = item.querySelector(".mega-menu");
+        if (menu) {
+          menu.style.cssText = "";
+        }
+      }
+    });
+  }
+
 
 // Stable navigation without duplicate menu items
 const mainNavigation=document.getElementById("mainNavigation");
 
- // Mega menu click handling for original and duplicate items
- mainNavigation.addEventListener("click",function(e){
-  const trigger=e.target.closest(".nav-trigger");
-  if(!trigger)return;
 
-  e.preventDefault();
+  // DRS STABLE MOBILE + DESKTOP NAVIGATION
+  mainNavigation.addEventListener("click", function(e) {
+    const trigger = e.target.closest(".nav-trigger");
+    if (!trigger) return;
 
-  const item=trigger.closest(".nav-item");
-  const wasOpen=item.classList.contains("open");
+    e.preventDefault();
 
-  closeMenus(item);
+    const item = trigger.closest(".nav-item");
+    const menu = item.querySelector(".mega-menu");
+    const wasOpen = item.classList.contains("open");
 
-  item.classList.toggle("open",!wasOpen);
-  
-  // DRS MOBILE NAVIGATION CLICK FIX
-  mainNavigation.querySelectorAll(".nav-trigger").forEach(function(trigger){
-    trigger.addEventListener("click",function(e){
-      e.preventDefault();
-      e.stopPropagation();
+    closeMenus();
 
-      const item = trigger.closest(".nav-item");
-      const menu = item.querySelector(".mega-menu");
-      const wasOpen = item.classList.contains("open");
+    if (wasOpen) return;
 
-      closeMenus();
+    item.classList.add("open");
+    trigger.setAttribute("aria-expanded", "true");
 
-      if(!wasOpen){
-        item.classList.add("open");
-        trigger.setAttribute("aria-expanded","true");
+    if (window.innerWidth <= 700 && menu) {
+      const navBottom =
+        mainNavigation.getBoundingClientRect().bottom;
 
-        if(window.innerWidth <= 700 && menu){
-          menu.style.position = "fixed";
-          menu.style.top =
-            (mainNavigation.getBoundingClientRect().bottom + 4) + "px";
-          menu.style.left = "12px";
-          menu.style.right = "12px";
-          menu.style.width = "auto";
-          menu.style.transform = "none";
-          menu.style.zIndex = "99999";
-        }
-      }
-    });
+      menu.style.position = "fixed";
+      menu.style.top = (navBottom + 3) + "px";
+      menu.style.left = "12px";
+      menu.style.right = "12px";
+      menu.style.width = "auto";
+      menu.style.maxWidth = "none";
+      menu.style.maxHeight =
+        "calc(100vh - " + (navBottom + 20) + "px)";
+      menu.style.transform = "none";
+      menu.style.zIndex = "99999";
+      menu.style.overflowY = "auto";
+      menu.style.boxSizing = "border-box";
+    }
   });
+
 
 
  // Pause while user touches navigation
