@@ -1,0 +1,873 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082f3d">
+
+<title>Medicines Online | ONLINE DRS Pharmacy</title>
+
+<meta name="description" content="Browse medicines, brands and healthcare products at ONLINE DRS Pharmacy Jodhpur.">
+
+<style>
+:root {
+  --navy:#092f43;
+  --teal:#079b88;
+  --mint:#eaf6f1;
+  --ink:#17384d;
+  --muted:#718397;
+  --line:#e3eaf0;
+  --bg:#f5f8fb;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+}
+
+a {text-decoration:none;color:inherit}
+button,input {font:inherit}
+
+.top-strip {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:11px;
+  font-size:12px;
+  letter-spacing:1px;
+  font-weight:700;
+}
+
+.header {
+  background:white;
+  padding:20px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  border-bottom:1px solid var(--line);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-icon {font-size:35px}
+
+.brand h2 {
+  margin:0;
+  font-size:24px;
+  color:var(--navy);
+}
+
+.brand small {
+  color:var(--teal);
+  letter-spacing:2px;
+  font-weight:800;
+  font-size:10px;
+}
+
+.header-actions {
+  display:flex;
+  gap:20px;
+  align-items:center;
+  font-weight:700;
+}
+
+.header-actions a:last-child {color:var(--teal)}
+
+.navigation {
+  background:var(--navy);
+  color:white;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  gap:32px;
+  overflow-x:auto;
+  white-space:nowrap;
+}
+
+.navigation a {
+  padding:19px 5px;
+  font-size:13px;
+  font-weight:800;
+}
+
+.navigation a.active {
+  color:#9ce6d8;
+  border-bottom:4px solid var(--teal);
+}
+
+.hero {
+  margin:25px auto;
+  width:92%;
+  border-radius:22px;
+  padding:40px;
+  background:linear-gradient(120deg,#082b40,#086d6b);
+  color:white;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:30px;
+  align-items:center;
+  overflow:hidden;
+}
+
+.eyebrow {
+  color:#9ce6d8;
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:900;
+}
+
+.hero h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(35px,5vw,60px);
+  font-weight:normal;
+  line-height:1.12;
+  margin:18px 0;
+}
+
+.hero p {
+  color:#d4e9e8;
+  line-height:1.8;
+  max-width:520px;
+}
+
+.hero-search {
+  background:white;
+  padding:7px;
+  border-radius:13px;
+  display:flex;
+  margin-top:25px;
+  max-width:540px;
+}
+
+.hero-search input {
+  width:100%;
+  min-width:0;
+  border:0;
+  outline:0;
+  padding:14px;
+}
+
+.hero-search button {
+  background:var(--teal);
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:0 22px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.hero-art {
+  text-align:center;
+  font-size:90px;
+  background:#ffffff15;
+  padding:40px 15px;
+  border:1px solid #ffffff35;
+  border-radius:25px;
+}
+
+.section {
+  width:92%;
+  margin:35px auto;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.section-heading h2 {
+  color:var(--navy);
+  font-size:25px;
+  margin:5px 0;
+}
+
+.section-heading p {
+  color:var(--muted);
+  margin:5px 0;
+  font-size:13px;
+}
+
+.section-label {
+  color:var(--teal);
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:900;
+}
+
+.category-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.category {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:23px 15px;
+  cursor:pointer;
+  transition:.2s;
+  text-align:center;
+}
+
+.category:hover {
+  border-color:var(--teal);
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px #092f4310;
+}
+
+.category .emoji {
+  font-size:35px;
+  margin-bottom:12px;
+}
+
+.category strong {
+  display:block;
+  font-size:13px;
+}
+
+.category small {
+  display:block;
+  color:var(--muted);
+  margin-top:7px;
+  font-size:11px;
+}
+
+.catalogue {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+}
+
+#catalogueNotice {
+  background:var(--mint);
+  padding:15px;
+  border-radius:10px;
+  color:#477466;
+  font-size:12px;
+  line-height:1.7;
+  margin-bottom:15px;
+}
+
+#medicineCount {
+  color:var(--muted);
+  font-size:13px;
+  margin:15px 0;
+}
+
+#scheduleContainer {
+  margin-top:15px;
+}
+
+#scheduleContainer .schedule-section {
+  margin:15px 0;
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+}
+
+#scheduleContainer .schedule-toggle {
+  width:100%;
+  padding:18px;
+  border:0;
+  background:#fff;
+  display:flex;
+  justify-content:space-between;
+  text-align:left;
+  cursor:pointer;
+  color:var(--navy);
+}
+
+#scheduleContainer .schedule-toggle small {
+  display:block;
+  color:var(--muted);
+  margin-top:8px;
+  line-height:1.5;
+}
+
+#scheduleContainer .schedule-content {
+  padding:15px;
+  background:#f8fafb;
+}
+
+#scheduleContainer .product-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+
+#scheduleContainer .drs-product-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px;
+  min-width:0;
+}
+
+#scheduleContainer .product-art {
+  height:135px;
+  background:#eff6f3;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+#scheduleContainer .product-art img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+#scheduleContainer .product-tag {
+  display:none;
+}
+
+#scheduleContainer .drs-product-card h3 {
+  color:var(--navy);
+  font-size:13px;
+  line-height:1.5;
+}
+
+#scheduleContainer .drs-price-current {
+  color:var(--teal);
+  font-size:19px;
+  font-weight:900;
+}
+
+#scheduleContainer .add-btn {
+  width:100%;
+  background:var(--navy);
+  color:white;
+  padding:12px;
+  border:0;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:800;
+}
+
+#scheduleContainer .drs-schedule-note {
+  font-size:11px;
+  padding:10px;
+  background:#fff6e8;
+  border-radius:8px;
+}
+
+#scheduleContainer .drs-filter-chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:15px 0;
+}
+
+.drs-filter-chip {
+  background:white;
+  border:1px solid var(--line);
+  padding:10px 15px;
+  border-radius:25px;
+  color:var(--ink);
+  cursor:pointer;
+  font-size:12px;
+  font-weight:700;
+}
+
+.drs-filter-chip.active {
+  background:var(--navy);
+  color:white;
+}
+
+.notice-bottom {
+  background:#fff7e9;
+  color:#795d35;
+  border-radius:12px;
+  padding:17px;
+  margin-top:22px;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.help-banner {
+  background:var(--mint);
+  border-radius:18px;
+  padding:25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.help-banner h3 {color:var(--navy)}
+
+.help-banner a {
+  background:var(--teal);
+  color:white;
+  padding:13px 20px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.cart-fab {
+  position:fixed;
+  bottom:22px;
+  right:20px;
+  z-index:1000;
+  border:0;
+  border-radius:35px;
+  padding:15px 22px;
+  background:var(--teal);
+  color:white;
+  font-weight:900;
+  box-shadow:0 8px 25px #0002;
+  cursor:pointer;
+}
+
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0007;
+  z-index:1001;
+}
+
+.overlay.open {display:block}
+
+.drawer {
+  position:fixed;
+  right:-450px;
+  top:0;
+  width:min(420px,95%);
+  height:100%;
+  background:white;
+  z-index:1002;
+  padding:22px;
+  overflow:auto;
+  transition:.3s;
+}
+
+.drawer.open {right:0}
+
+.drawer-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.close {
+  border:0;
+  background:#edf5f1;
+  border-radius:50%;
+  font-size:25px;
+  width:40px;
+  height:40px;
+}
+
+.cart-row {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.field {
+  width:100%;
+  border:1px solid var(--line);
+  padding:12px;
+  border-radius:9px;
+  margin:7px 0 13px;
+}
+
+.checkout {
+  background:var(--navy);
+  color:white;
+  border:0;
+  padding:14px;
+  border-radius:10px;
+  width:100%;
+  font-weight:800;
+}
+
+.mobile-nav {
+  display:none;
+}
+
+footer {
+  background:var(--navy);
+  color:#dcebea;
+  text-align:center;
+  padding:30px 15px;
+  font-size:12px;
+  line-height:2;
+}
+
+@media(max-width:700px) {
+  .header {
+    padding:14px 4%;
+    flex-wrap:wrap;
+  }
+
+  .brand h2 {font-size:20px}
+  .header-actions {font-size:12px;gap:12px}
+
+  .navigation {
+    gap:19px;
+    padding:0 4%;
+  }
+
+  .navigation a {font-size:11px}
+
+  .hero {
+    grid-template-columns:1fr;
+    padding:25px 20px;
+  }
+
+  .hero-art {
+    padding:18px;
+    font-size:60px;
+  }
+
+  .section {width:94%}
+
+  .category-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
+  .category {padding:17px 8px}
+
+  .catalogue {padding:13px}
+
+  #scheduleContainer .product-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+
+  #scheduleContainer .product-art {height:115px}
+
+  .help-banner {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .cart-fab {
+    bottom:85px;
+    right:12px;
+  }
+
+  .mobile-nav {
+    display:flex;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:900;
+    background:white;
+    justify-content:space-around;
+    padding:10px 4px;
+    border-top:1px solid var(--line);
+  }
+
+  .mobile-nav a {
+    text-align:center;
+    font-size:11px;
+    font-weight:700;
+    color:var(--muted);
+  }
+
+  .mobile-nav span {
+    display:block;
+    font-size:22px;
+    margin-bottom:4px;
+  }
+
+  body {padding-bottom:65px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-strip">
+ ONLINE DRS · DRS PATH LAB & PHARMACY · JODHPUR · 9660073709
+</div>
+
+<header class="header">
+  <a class="brand" href="/pharmacy/">
+    <span class="brand-icon">✚</span>
+    <div>
+      <h2>ONLINE DRS</h2>
+      <small>DRS PATH LAB & PHARMACY</small>
+    </div>
+  </a>
+
+  <div class="header-actions">
+    <a href="tel:9660073709">Need Help?</a>
+    <a href="javascript:void(0)" id="headerCartLink">🛒 Cart</a>
+  </div>
+</header>
+
+<nav class="navigation">
+  <a href="/pharmacy/">HOME</a>
+  <a href="/pharmacy/medicines/" class="active">MEDICINES</a>
+  <a href="/pharmacy/baby-care/">BABY CARE</a>
+  <a href="/pharmacy/personal-care/">PERSONAL CARE</a>
+  <a href="https://wa.me/919660073709">CONSULT DOCTORS</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">WELCOME TO ONLINE DRS MEDICINE STORE</div>
+
+    <h1>Your Medicines.<br>Your Health.<br>Our Priority.</h1>
+
+    <p>
+      Explore medicines, trusted brands and healthcare essentials.
+      Search products and check availability directly from DRS Pharmacy.
+    </p>
+
+    <div class="hero-search">
+      <input id="search" type="search"
+       placeholder="Search medicine, brand or salt...">
+      <button type="button" id="searchButton">SEARCH</button>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    💊 🧴 🩺
+    <p style="font-size:15px;letter-spacing:2px">
+      TRUST · CARE · CONVENIENCE
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div>
+      <div class="section-label">EXPLORE ONLINE DRS</div>
+      <h2>Shop by Category</h2>
+      <p>Find the healthcare products you need.</p>
+    </div>
+  </div>
+
+  <div class="category-grid">
+    <button class="category" data-drscat="">
+      <div class="emoji">💊</div>
+      <strong>All Medicines</strong>
+      <small>Browse the catalogue</small>
+    </button>
+
+    <button class="category" data-drscat="OTC">
+      <div class="emoji">🩹</div>
+      <strong>OTC Products</strong>
+      <small>Non-prescription products</small>
+    </button>
+
+    <button class="category" data-drscat="Vitamins">
+      <div class="emoji">💚</div>
+      <strong>Vitamins</strong>
+      <small>Nutrition and supplements</small>
+    </button>
+
+    <button class="category" data-drscat="Diabetes">
+      <div class="emoji">🩺</div>
+      <strong>Diabetes Care</strong>
+      <small>Diabetes-related products</small>
+    </button>
+
+    <button class="category" data-drscat="Pain">
+      <div class="emoji">🌿</div>
+      <strong>Pain Relief</strong>
+      <small>Browse available products</small>
+    </button>
+
+    <button class="category" data-drscat="Cold">
+      <div class="emoji">🌡️</div>
+      <strong>Cold & Cough</strong>
+      <small>Healthcare essentials</small>
+    </button>
+
+    <button class="category" data-drscat="Heart">
+      <div class="emoji">❤️</div>
+      <strong>Heart Care</strong>
+      <small>Browse catalogue</small>
+    </button>
+
+    <button class="category" data-drscat="Skin">
+      <div class="emoji">🧴</div>
+      <strong>Skin Care</strong>
+      <small>Personal healthcare</small>
+    </button>
+  </div>
+</section>
+
+<section class="section" id="medicine-store">
+  <div class="section-heading">
+    <div>
+      <div class="section-label">DRS PHARMACY CATALOGUE</div>
+      <h2>Available Medicines</h2>
+      <p>Search products and check current availability.</p>
+    </div>
+  </div>
+
+  <div class="catalogue">
+    <div id="catalogueNotice">
+      Connecting to DRS Pharmacy stock...
+    </div>
+
+    <div id="medicineCount">Loading medicines...</div>
+
+    <div id="scheduleContainer">
+      <div style="padding:25px;text-align:center">
+        Loading DRS medicine catalogue...
+      </div>
+    </div>
+
+    <div class="notice-bottom">
+      Prescription medicines are supplied only after valid prescription
+      verification and pharmacist review. Drug schedules must be verified
+      by the pharmacy.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="help-banner">
+    <div>
+      <div class="section-label">PERSONAL PHARMACY ASSISTANCE</div>
+      <h3>Can't find your medicine?</h3>
+      <p>Contact our pharmacy team for availability and product enquiries.</p>
+    </div>
+
+    <a href="https://wa.me/919660073709">
+      ASK DRS ON WHATSAPP →
+    </a>
+  </div>
+</section>
+
+<!-- Compatibility elements for existing DRS medicines.js -->
+<section hidden>
+  <input id="babySearch" type="search">
+  <div id="babyCategoryGrid"></div>
+  <div id="babyProductArea"></div>
+  <button id="clearBabyFilter" type="button">Clear</button>
+
+  <input id="prescriptionFile" type="file">
+  <span id="fileName">No file selected</span>
+  <input id="patientName">
+  <input id="patientMobile">
+  <button id="sendPrescriptionBtn" type="button">Send</button>
+</section>
+
+<!-- CART -->
+<button class="cart-fab" type="button" id="openCartBtn">
+  🛒 MY CART <span id="cartCount">0</span>
+</button>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2>Your Shopping Bag</h2>
+    <button class="close" type="button" id="closeCartBtn">×</button>
+  </div>
+
+  <div id="cartItems">
+    <p>Your shopping bag is empty.</p>
+  </div>
+
+  <h3>Total: ₹<span id="cartTotal">0.00</span></h3>
+
+  <form id="orderForm">
+    <h3>Delivery Details</h3>
+
+    <label>Customer Name *</label>
+    <input class="field" id="customerName"
+     required placeholder="Your name">
+
+    <label>Mobile Number *</label>
+    <input class="field" id="customerPhone"
+     required maxlength="10" inputmode="numeric"
+     placeholder="10-digit mobile">
+
+    <label>Delivery Address *</label>
+    <textarea class="field" id="customerAddress"
+     required rows="3" placeholder="Your address"></textarea>
+
+    <button class="checkout" type="submit">
+      SEND ORDER REQUEST →
+    </button>
+
+    <p style="font-size:11px;color:#718397;line-height:1.6">
+      Availability and order confirmation will be checked by DRS Pharmacy.
+    </p>
+  </form>
+</aside>
+
+<nav class="mobile-nav">
+  <a href="/pharmacy/"><span>⌂</span>Home</a>
+  <a href="/pharmacy/medicines/"><span>💊</span>Shop</a>
+  <a href="https://wa.me/919660073709?text=I%20want%20to%20share%20my%20prescription">
+    <span>📄</span>Prescription
+  </a>
+  <a href="tel:9660073709"><span>☎</span>Contact</a>
+</nav>
+
+<footer>
+  <strong>ONLINE DRS · DRS PATH LAB & PHARMACY</strong><br>
+  Jodhpur, Rajasthan · 9660073709<br>
+  Medicine supply is subject to stock and applicable prescription verification.
+</footer>
+
+<!-- USE EXISTING LIVE DRS DATABASE AND PRODUCT DETAIL SYSTEM -->
+<script src="../medicines.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+
+  const search=document.getElementById("search");
+
+  document.getElementById("searchButton").addEventListener("click",function(){
+    document.getElementById("medicine-store").scrollIntoView({
+      behavior:"smooth"
+    });
+    search.dispatchEvent(new Event("input",{bubbles:true}));
+  });
+
+  document.querySelectorAll("[data-drscat]").forEach(function(button){
+
+    button.addEventListener("click",function(){
+
+      search.value=button.dataset.drscat || "";
+
+      search.dispatchEvent(new Event("input",{bubbles:true}));
+
+      document.getElementById("medicine-store").scrollIntoView({
+        behavior:"smooth"
+      });
+
+    });
+
+  });
+
+});
+</script>
+
+</body>
+</html>
