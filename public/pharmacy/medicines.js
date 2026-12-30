@@ -398,6 +398,191 @@ const el = id => document.getElementById(id);
         font-size:10px;
       }
     }
+
+/* DRS PREMIUM PRODUCT DETAIL */
+
+.drs-detail-overlay {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:rgba(4,25,32,.68);
+  display:none;
+  overflow-y:auto;
+  padding:20px;
+}
+
+.drs-detail-overlay.open {
+  display:block;
+}
+
+.drs-detail-panel {
+  max-width:1050px;
+  margin:25px auto;
+  background:#fff;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 20px 70px rgba(0,0,0,.2);
+}
+
+.drs-detail-close {
+  position:absolute;
+  right:15px;
+  top:15px;
+  z-index:3;
+  border:0;
+  background:#edf5f1;
+  color:#082f3d;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  font-size:23px;
+  cursor:pointer;
+}
+
+.drs-detail-layout {
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:30px;
+  padding:35px;
+}
+
+.drs-detail-image {
+  min-height:360px;
+  background:#f3f8f5;
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.drs-detail-image img {
+  width:100%;
+  height:360px;
+  object-fit:contain;
+  padding:20px;
+}
+
+.drs-detail-emoji {
+  font-size:100px;
+}
+
+.drs-detail-brand {
+  color:#16816e;
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.drs-detail-title {
+  color:#082f3d;
+  font-size:27px;
+  line-height:1.4;
+  margin:12px 0;
+}
+
+.drs-detail-generic {
+  color:#71858a;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.drs-detail-price {
+  font-size:30px;
+  font-weight:850;
+  color:#079b83;
+  margin:20px 0 8px;
+}
+
+.drs-detail-stock {
+  margin:15px 0;
+  font-size:13px;
+  font-weight:700;
+}
+
+.drs-detail-info {
+  border-top:1px solid #e3ece7;
+  margin-top:22px;
+}
+
+.drs-detail-info-row {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:13px 0;
+  border-bottom:1px solid #edf1ef;
+  font-size:12px;
+}
+
+.drs-detail-info-row span:first-child {
+  color:#829197;
+}
+
+.drs-detail-info-row strong {
+  color:#163b47;
+  text-align:right;
+}
+
+.drs-detail-action {
+  width:100%;
+  min-height:50px;
+  border:0;
+  border-radius:12px;
+  background:#082f3d;
+  color:white;
+  font-weight:800;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+.drs-detail-action:disabled {
+  background:#dce5e1;
+  color:#77847f;
+  cursor:not-allowed;
+}
+
+.drs-detail-disclaimer {
+  background:#fff7e9;
+  color:#805d2c;
+  padding:13px;
+  border-radius:10px;
+  font-size:11px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+@media(max-width:700px) {
+  .drs-detail-overlay {
+    padding:8px;
+  }
+
+  .drs-detail-panel {
+    margin:10px auto;
+    border-radius:16px;
+  }
+
+  .drs-detail-layout {
+    grid-template-columns:1fr;
+    gap:20px;
+    padding:18px;
+  }
+
+  .drs-detail-image {
+    min-height:230px;
+  }
+
+  .drs-detail-image img {
+    height:230px;
+  }
+
+  .drs-detail-title {
+    font-size:21px;
+  }
+}
+
+    
   `;
 
   document.head.appendChild(style);
@@ -724,7 +909,9 @@ function productCard(m) {
   const scheduleNote = getScheduleNote(m);
 
   return `
-    <article class="product drs-product-card">
+    <article class="product drs-product-card"
+  data-product-detail="${esc(id)}"
+  style="cursor:pointer">
       ${productImage(m)}
 
       <div class="drs-product-brand">${esc(brand)}</div>
@@ -750,6 +937,188 @@ function productCard(m) {
       ${button}
     </article>
   `;
+}
+
+/* =====================================================
+   DRS PRODUCT DETAIL PAGE
+===================================================== */
+
+function setupProductDetail() {
+  if (el("drsProductDetail")) return;
+
+  const overlay = document.createElement("div");
+  overlay.id = "drsProductDetail";
+  overlay.className = "drs-detail-overlay";
+
+  overlay.innerHTML = `
+    <div class="drs-detail-panel">
+      <button class="drs-detail-close" type="button"
+        aria-label="Close product details">×</button>
+      <div id="drsDetailContent"></div>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  overlay.addEventListener("click", e => {
+    if (
+      e.target === overlay ||
+      e.target.closest(".drs-detail-close")
+    ) {
+      closeProductDetail();
+    }
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeProductDetail();
+  });
+}
+
+function openProductDetail(productId, baby = false) {
+  const source = baby ? babyProducts : medicines;
+  const m = source.find(x => getId(x) === String(productId));
+
+  if (!m) return;
+
+  setupProductDetail();
+
+  const overlay = el("drsProductDetail");
+  const content = el("drsDetailContent");
+
+  if (!overlay || !content) return;
+
+  const name = getName(m);
+  const brand = getBrand(m);
+  const generic = getGeneric(m);
+  const pack = getPack(m);
+  const mrp = getMRP(m);
+  const price = getPrice(m);
+  const qty = getStock(m);
+  const schedule = getSchedule(m);
+  const restricted = !baby && requiresVerification(m);
+
+  const rawImage = String(
+    m.image_url || m.image || m.photo_url ||
+    m.product_image || ""
+  ).trim();
+
+  const discount = mrp > price && mrp > 0
+    ? Math.round((mrp - price) / mrp * 100)
+    : 0;
+
+  const image = rawImage
+    ? `<img src="${esc(rawImage)}"
+         alt="${esc(name)}"
+         onerror="this.style.display='none'">`
+    : `<span class="drs-detail-emoji">${
+        productVisual(m, baby)
+      }</span>`;
+
+  const stockText = qty <= 0
+    ? "Currently unavailable"
+    : qty <= 10
+      ? `Limited stock · ${qty} available`
+      : "In stock";
+
+  const button = qty <= 0
+    ? `<button class="drs-detail-action" disabled>
+         OUT OF STOCK
+       </button>`
+    : restricted
+      ? `<button class="drs-detail-action" disabled>
+           PHARMACIST VERIFICATION REQUIRED
+         </button>`
+      : baby
+        ? `<button class="drs-detail-action"
+             data-detail-baby="${esc(getId(m))}">
+             ENQUIRE ON WHATSAPP
+           </button>`
+        : `<button class="drs-detail-action"
+             data-detail-add="${esc(getId(m))}">
+             ADD TO CART
+           </button>`;
+
+  content.innerHTML = `
+    <div class="drs-detail-layout">
+      <div class="drs-detail-image">
+        ${image}
+      </div>
+
+      <div>
+        <div class="drs-detail-brand">
+          ${esc(brand || "DRS PHARMACY")}
+        </div>
+
+        <h1 class="drs-detail-title">
+          ${esc(name)}
+        </h1>
+
+        <p class="drs-detail-generic">
+          ${esc(generic || "Product information as recorded in DRS catalogue")}
+        </p>
+
+        <div class="drs-detail-price">
+          ${money(price)}
+        </div>
+
+        ${mrp > price && mrp > 0 ? `
+          <p>
+            <del>${money(mrp)}</del>
+            <span class="drs-discount">${discount}% OFF</span>
+          </p>
+        ` : ""}
+
+        <div class="drs-detail-stock">
+          ${esc(stockText)}
+        </div>
+
+        <div class="drs-detail-info">
+          ${detailRow("Brand / Manufacturer", brand)}
+          ${detailRow("Pack Size", pack)}
+          ${detailRow("Category", baby ? "Baby Care" : "Medicine")}
+          ${detailRow("Subcategory", m.subcategory)}
+          ${detailRow("Drug Schedule", baby ? "" : schedule)}
+          ${detailRow("Product ID", getId(m))}
+        </div>
+
+        ${restricted ? `
+          <div class="drs-detail-disclaimer">
+            This product requires pharmacist verification and
+            applicable prescription checks before dispensing.
+          </div>
+        ` : ""}
+
+        ${button}
+
+        <div class="drs-detail-disclaimer">
+          Product availability and final order confirmation
+          are subject to DRS Pharmacy verification.
+        </div>
+      </div>
+    </div>
+  `;
+
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function detailRow(label, value) {
+  if (value === undefined || value === null ||
+      String(value).trim() === "") return "";
+
+  return `
+    <div class="drs-detail-info-row">
+      <span>${esc(label)}</span>
+      <strong>${esc(value)}</strong>
+    </div>
+  `;
+}
+
+function closeProductDetail() {
+  const overlay = el("drsProductDetail");
+  if (overlay) overlay.classList.remove("open");
+
+  document.body.style.overflow = "";
 }
 
 /* =====================================================
@@ -933,7 +1302,9 @@ function babyProductCard(m) {
   const qty = getStock(m);
 
   return `
-    <article class="product drs-product-card">
+    <article class="product drs-product-card"
+  data-baby-detail="${esc(getId(m))}"
+  style="cursor:pointer">
       ${productImage(m, true)}
 
       <div class="drs-product-brand">${esc(brand)}</div>
@@ -1539,6 +1910,58 @@ function setupEvents() {
   }
 
   setupPrescription();
+  /* DRS PRODUCT DETAIL CLICK EVENTS */
+
+  document.addEventListener("click", e => {
+
+    const add = e.target.closest("[data-detail-add]");
+
+    if (add) {
+      const productId = add.dataset.detailAdd;
+      closeProductDetail();
+      addToCart(productId);
+      return;
+    }
+
+    const babyEnquiryButton =
+      e.target.closest("[data-detail-baby]");
+
+    if (babyEnquiryButton) {
+      const product = babyProducts.find(
+        m => getId(m) === babyEnquiryButton.dataset.detailBaby
+      );
+
+      if (product) {
+        closeProductDetail();
+        babyEnquiry(getName(product));
+      }
+      return;
+    }
+
+    if (e.target.closest("button")) return;
+
+    const medicineCard =
+      e.target.closest("[data-product-detail]");
+
+    if (medicineCard) {
+      openProductDetail(
+        medicineCard.dataset.productDetail
+      );
+      return;
+    }
+
+    const babyCard =
+      e.target.closest("[data-baby-detail]");
+
+    if (babyCard) {
+      openProductDetail(
+        babyCard.dataset.babyDetail,
+        true
+      );
+    }
+
+  });
+
 }
 
 /* =====================================================
@@ -1547,6 +1970,7 @@ function setupEvents() {
 
 function initialiseOnlineDRS() {
   setupEvents();
+  setupProductDetail();
   renderCart();
   loadMedicines();
 }
