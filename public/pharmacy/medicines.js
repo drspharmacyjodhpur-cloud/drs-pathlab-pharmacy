@@ -767,6 +767,48 @@ function getScheduleNote(m) {
   return "";
 }
 
+function getMedicineCategory(m) {
+  const text = (
+    getName(m) + " " +
+    getGeneric(m) + " " +
+    getBrand(m) + " " +
+    (m.category || "") + " " +
+    (m.subcategory || "")
+  ).toLowerCase();
+
+  const rules = [
+    ["Bacterial Infections", /antibiotic|azithromycin|amoxicillin|clavulan|cefixime|cefpodoxime|cephalexin|levofloxacin|ciprofloxacin|ofloxacin|doxycycline|metronidazole|antibacterial/],
+    ["Cough & Cold", /cough|cold|cetirizine|levocetirizine|montelukast|ambroxol|dextromethorphan|phenylephrine|chlorpheniramine|lozenge/],
+    ["Fever", /paracetamol|acetaminophen|fever|calpol|dolo/],
+    ["Diabetes", /diabetes|metformin|glimepiride|glipizide|sitagliptin|linagliptin|vildagliptin|insulin|empagliflozin|dapagliflozin|acarbose/],
+    ["Digestion", /digestion|digestive|antacid|pantoprazole|rabeprazole|omeprazole|domperidone|ondansetron|loperamide|probiotic|lactulose|enzyme|gastric/],
+    ["Pain Relief", /pain|ibuprofen|diclofenac|aceclofenac|etoricoxib|brufen|nimesulide|analgesic/],
+    ["Muscle Spasm", /spasm|drotaverine|cyclopam|mefenamic|muscle relaxant/],
+    ["Heart & Blood Pressure", /cardiac|heart|hypertension|amlodipine|telmisartan|losartan|atenolol|metoprolol|atorvastatin|rosuvastatin|clopidogrel/],
+    ["Vitamins & Supplements", /vitamin|multivitamin|calcium|iron|folic acid|zinc|b12|supplement|nutritional/],
+    ["Skin Care", /skin|cream|ointment|antifungal|clotrimazole|terbinafine|mupirocin|moisturizer/],
+    ["Eye & Ear Care", /eye|ophthalmic|ear|otic|eyedrop|eardrop/],
+    ["Respiratory Care", /asthma|inhaler|salbutamol|budesonide|respule|nebul|bronchodilator/],
+    ["Allergy Care", /allergy|allergic|fexofenadine|desloratadine/],
+    ["Women's Health", /women|female|menstrual|gynaec|gynec|pregnancy/],
+    ["Dandruff & Hair Care", /dandruff|ketoconazole shampoo|hair fall|hair loss|scalp/]
+  ];
+
+  for (const [category, pattern] of rules) {
+    if (pattern.test(text)) return category;
+  }
+
+  // Use database category only if it is meaningful.
+  const original = String(m.subcategory || "").trim();
+
+  if (original && original.length < 35) {
+    return original;
+  }
+
+  return "Other Medicines";
+}
+
+
 /* =====================================================
    PRODUCT VISUALS
 ===================================================== */
