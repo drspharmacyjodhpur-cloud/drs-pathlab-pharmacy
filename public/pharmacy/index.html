@@ -1956,8 +1956,37 @@ const mainNavigation=document.getElementById("mainNavigation");
   closeMenus(item);
 
   item.classList.toggle("open",!wasOpen);
-  trigger.setAttribute("aria-expanded",String(!wasOpen));
- });
+  
+  // DRS MOBILE NAVIGATION CLICK FIX
+  mainNavigation.querySelectorAll(".nav-trigger").forEach(function(trigger){
+    trigger.addEventListener("click",function(e){
+      e.preventDefault();
+      e.stopPropagation();
+
+      const item = trigger.closest(".nav-item");
+      const menu = item.querySelector(".mega-menu");
+      const wasOpen = item.classList.contains("open");
+
+      closeMenus();
+
+      if(!wasOpen){
+        item.classList.add("open");
+        trigger.setAttribute("aria-expanded","true");
+
+        if(window.innerWidth <= 700 && menu){
+          menu.style.position = "fixed";
+          menu.style.top =
+            (mainNavigation.getBoundingClientRect().bottom + 4) + "px";
+          menu.style.left = "12px";
+          menu.style.right = "12px";
+          menu.style.width = "auto";
+          menu.style.transform = "none";
+          menu.style.zIndex = "99999";
+        }
+      }
+    });
+  });
+
 
  // Pause while user touches navigation
  mainNavigation.addEventListener("pointerdown",function(){
