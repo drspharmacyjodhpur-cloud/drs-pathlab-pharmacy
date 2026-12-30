@@ -1079,12 +1079,7 @@ function openProductDetail(productId, baby = false) {
           ${detailRow("Product ID", getId(m))}
         </div>
 
-        ${restricted ? `
-          <div class="drs-detail-disclaimer">
-            This product requires pharmacist verification and
-            applicable prescription checks before dispensing.
-          </div>
-        ` : ""}
+      
 
         ${button}
 
