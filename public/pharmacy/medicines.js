@@ -736,6 +736,60 @@ const el = id => document.getElementById(id);
     height:180px;
   }
 }
+
+/* DRS PREMIUM MOBILE CATALOGUE FIX */
+
+.drs-netmeds-section {
+  background: #f5f8fb !important;
+  color: #17384d !important;
+  padding: 24px 18px !important;
+  margin: 22px 0 !important;
+  overflow: visible !important;
+  border-radius: 18px;
+}
+
+.drs-netmeds-heading h2 {
+  color: #092f43 !important;
+}
+
+.drs-netmeds-section .product-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+.drs-netmeds-section .drs-product-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  background: #fff !important;
+  border-radius: 15px !important;
+  padding: 10px !important;
+}
+
+.drs-netmeds-section .product-art {
+  width: 100% !important;
+  height: 145px !important;
+  background: #f5f8fb !important;
+}
+
+.drs-netmeds-section .product-art img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+@media(max-width:700px) {
+  .drs-netmeds-section {
+    padding: 18px 12px !important;
+  }
+
+  .drs-netmeds-section .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
    
   `;
 
