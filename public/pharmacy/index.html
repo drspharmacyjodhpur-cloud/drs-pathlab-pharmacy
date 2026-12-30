@@ -2067,6 +2067,20 @@ const mainNavigation=document.getElementById("mainNavigation");
 })();
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get("section") === "medicines") {
+    document.body.classList.add("drs-medicines-page");
+
+    if (typeof window.DRSShowMedicines === "function") {
+      window.DRSShowMedicines("");
+    }
+  }
+});
+</script>
+
 <!-- MEDICINE SUBCATEGORY FILTER -->
 <script>
 (function(){
