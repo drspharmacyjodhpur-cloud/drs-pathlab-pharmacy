@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Baby Care | ONLINE DRS Pharmacy</title>
+<meta name="description" content="Shop baby care essentials at ONLINE DRS Pharmacy, Jodhpur.">
+
+<style>
+:root{
+  --navy:#102d4f;
+  --teal:#078b83;
+  --green:#16865d;
+  --mint:#e9f7f1;
+  --ink:#20364b;
+  --muted:#718397;
+  --line:#e4ebf1;
+  --paper:#f7f9fa;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+
+.topline{
+  background:#08243b;
+  color:white;
+  text-align:center;
+  padding:9px;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:.5px;
+}
+header{
+  background:white;
+  padding:13px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.brand-icon{
+  color:var(--teal);
+  font-size:35px;
+}
+.brand strong{
+  display:block;
+  color:var(--navy);
+  font-size:20px;
+}
+.brand small{
+  color:var(--teal);
+  font-size:9px;
+  letter-spacing:1px;
+  font-weight:bold;
+}
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:17px;
+  font-size:13px;
+  font-weight:bold;
+}
+nav{
+  display:flex;
+  gap:25px;
+  padding:15px 5%;
+  background:white;
+  overflow-x:auto;
+  white-space:nowrap;
+  border-bottom:1px solid var(--line);
+}
+nav a{
+  font-size:11px;
+  font-weight:bold;
+  color:#52677a;
+}
+nav a.active{color:var(--teal)}
+
+.breadcrumb{
+  padding:20px 4%;
+  font-size:12px;
+  color:var(--muted);
+}
+.breadcrumb a{color:var(--teal)}
+
+.page{
+  width:94%;
+  max-width:1200px;
+  margin:auto;
+}
+.heading{
+  font-size:25px;
+  color:#172b3a;
+  margin:12px 0 18px;
+}
+.heading span{
+  color:var(--muted);
+  font-size:17px;
+  font-weight:normal;
+}
+
+.hero{
+  min-height:260px;
+  border-radius:18px;
+  overflow:hidden;
+  background:
+    linear-gradient(100deg,#f0f8e9 0%,#f8fbf4 48%,#e7f3e8 100%);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:30px;
+  margin-bottom:24px;
+}
+.hero-copy{max-width:450px}
+.hero-copy small{
+  color:#16865d;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+.hero h1{
+  color:#327b20;
+  font-size:clamp(30px,5vw,47px);
+  line-height:1.08;
+  margin:13px 0;
+}
+.hero p{
+  font-size:14px;
+  line-height:1.7;
+  color:#405d50;
+}
+.hero-btn{
+  display:inline-block;
+  background:#39851d;
+  color:white;
+  padding:13px 20px;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:bold;
+  margin-top:8px;
+}
+.hero-art{
+  min-height:190px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:85px;
+  background:
+    radial-gradient(circle,#ffffff 0%,#e8f3e7 70%,transparent 72%);
+}
+
+.section-title{
+  font-size:22px;
+  margin:25px 0 17px;
+  color:#182b3a;
+}
+.type-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+.type-card{
+  background:white;
+  border:1px solid #edf0f1;
+  border-radius:15px;
+  padding:10px 7px 14px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+.type-card:hover{
+  border-color:var(--teal);
+  transform:translateY(-3px);
+}
+.type-image{
+  height:110px;
+  border-radius:12px;
+  background:#f5f7f7;
+  display:grid;
+  place-items:center;
+  font-size:48px;
+  margin-bottom:9px;
+}
+.type-card strong{
+  font-size:12px;
+  color:#263746;
+}
+.type-card small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+
+.concern-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.concern-card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:17px 10px;
+  text-align:center;
+  cursor:pointer;
+}
+.concern-card .emoji{
+  font-size:35px;
+  margin-bottom:9px;
+}
+.concern-card strong{
+  font-size:12px;
+}
+
+.catalogue{
+  margin:35px 0;
+  background:white;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:17px;
+}
+.catalogue h2{
+  color:var(--navy);
+  font-size:24px;
+  margin:5px 0;
+}
+.catalogue p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+#babyPageSearch{
+  width:100%;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin:15px 0;
+  outline:none;
+}
+#babyPageSearch:focus{border-color:var(--teal)}
+#babyCategoryGrid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin:18px 0;
+}
+.baby-item{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:15px 7px;
+  text-align:center;
+  cursor:pointer;
+}
+.baby-item.active{
+  border-color:var(--teal);
+  background:var(--mint);
+}
+.baby-item .emoji{font-size:30px}
+.baby-item strong{
+  display:block;
+  font-size:11px;
+  margin:8px 0;
+}
+.baby-item small{
+  font-size:10px;
+  color:var(--muted);
+}
+.baby-item button{
+  display:block;
+  margin:10px auto 0;
+  background:var(--mint);
+  color:var(--navy);
+  padding:8px 12px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:bold;
+}
+#babyProductArea{margin-top:22px}
+#babyProductArea .product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+#babyProductArea .product{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:11px;
+}
+#babyProductArea .product-art{
+  height:145px;
+  background:#f5f7f7;
+  border-radius:12px;
+  overflow:hidden;
+}
+#babyProductArea .product-art img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+#babyProductArea h3{
+  font-size:13px;
+  line-height:1.5;
+  color:var(--navy);
+}
+#babyProductArea .generic{
+  color:var(--muted);
+  font-size:10px;
+}
+#babyProductArea .add-btn{
+  width:100%;
+  background:var(--teal);
+  color:white;
+  padding:11px 5px;
+  border-radius:8px;
+  font-size:10px;
+  font-weight:bold;
+}
+.drs-price-current{
+  font-size:17px;
+  font-weight:bold;
+  color:var(--navy);
+  margin:9px 0;
+}
+.drs-stock-status{font-size:10px}
+.drs-baby-heading{color:var(--navy)}
+
+.help{
+  margin:30px 0;
+  background:#eaf6f1;
+  border-radius:16px;
+  padding:23px;
+}
+.help h3{margin:0 0 8px;color:var(--navy)}
+.help p{font-size:12px;color:var(--muted)}
+.help a{
+  display:inline-block;
+  background:var(--teal);
+  color:white;
+  padding:12px 17px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+footer{
+  background:var(--navy);
+  color:white;
+  padding:25px;
+  text-align:center;
+  font-size:12px;
+  line-height:2;
+}
+
+.cart-fab{
+  position:fixed;
+  right:14px;
+  bottom:20px;
+  z-index:50;
+  background:var(--teal);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:14px 20px;
+  font-weight:bold;
+  box-shadow:0 4px 15px #0002;
+}
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:60;
+}
+.overlay.open{display:block}
+.drawer{
+  position:fixed;
+  top:0;
+  right:-450px;
+  width:min(420px,95%);
+  height:100%;
+  background:white;
+  z-index:61;
+  padding:20px;
+  overflow:auto;
+  transition:.25s;
+}
+.drawer.open{right:0}
+.drawer-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.close{
+  border:0;
+  background:#edf5f1;
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  font-size:25px;
+}
+.cart-row{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+.field{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:12px;
+  margin:7px 0 13px;
+}
+.checkout{
+  width:100%;
+  border:0;
+  background:var(--navy);
+  color:white;
+  border-radius:9px;
+  padding:14px;
+  font-weight:bold;
+}
+
+@media(max-width:700px){
+  header{padding:12px 4%}
+  .brand strong{font-size:17px}
+  .header-actions{font-size:11px;gap:10px}
+  nav{gap:19px;padding:14px 4%}
+  .hero{
+    grid-template-columns:1fr;
+    padding:23px 18px;
+    min-height:0;
+  }
+  .hero-art{min-height:110px;font-size:65px}
+  .hero h1{font-size:34px}
+  .heading{font-size:21px}
+  .type-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .type-image{height:75px;font-size:34px}
+  .type-card strong{font-size:10px}
+  .type-card small{font-size:9px}
+  .concern-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .concern-card{padding:13px 5px}
+  #babyCategoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #babyProductArea .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catalogue{padding:14px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline">
+ONLINE DRS · DRS PATH LAB & PHARMACY · JODHPUR
+</div>
+
+<header>
+  <a class="brand" href="/pharmacy/">
+    <span class="brand-icon">✚</span>
+    <span>
+      <strong>ONLINE DRS</strong>
+      <small>DRS PATH LAB & PHARMACY</small>
+    </span>
+  </a>
+  <div class="header-actions">
+    <a href="tel:9660073709">☎ Help</a>
+    <a href="#baby-products">🛒 Shop</a>
+  </div>
+</header>
+
+<nav>
+  <a href="/pharmacy/">HOME</a>
+  <a href="/pharmacy/medicines/">MEDICINES</a>
+  <a href="/pharmacy/baby-care/" class="active">BABY CARE</a>
+  <a href="/pharmacy/personal-care/">PERSONAL CARE</a>
+  <a href="https://wa.me/919660073709">CONTACT</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="/pharmacy/">Home</a> › Baby Care
+</div>
+
+<main class="page">
+
+  <h1 class="heading">
+    Baby Care <span id="babyTotal">- DRS Baby Essentials</span>
+  </h1>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <small>DRS BABY CARE COLLECTION</small>
+      <h1>Little Care.<br>Big Love.</h1>
+      <p>
+        Explore everyday essentials for your little one.
+        Trusted baby care products, all in one place.
+      </p>
+      <a class="hero-btn" href="#baby-products">SHOP BABY CARE</a>
+    </div>
+    <div class="hero-art">👶 🧴 🧸</div>
+  </section>
+
+  <h2 class="section-title">Shop By Product Type</h2>
+
+  <div class="type-grid">
+    <button class="type-card" data-baby-type="Diapers">
+      <div class="type-image">🧷</div>
+      <strong>Diapers</strong>
+      <small>Baby hygiene</small>
+    </button>
+    <button class="type-card" data-baby-type="Wipes">
+      <div class="type-image">🧻</div>
+      <strong>Baby Wipes</strong>
+      <small>Gentle cleaning</small>
+    </button>
+    <button class="type-card" data-baby-type="Bath">
+      <div class="type-image">🛁</div>
+      <strong>Bath & Wash</strong>
+      <small>Daily bathing</small>
+    </button>
+    <button class="type-card" data-baby-type="Shampoo">
+      <div class="type-image">🧴</div>
+      <strong>Shampoo</strong>
+      <small>Hair care</small>
+    </button>
+    <button class="type-card" data-baby-type="Lotion">
+      <div class="type-image">🧴</div>
+      <strong>Lotion</strong>
+      <small>Baby moisturising</small>
+    </button>
+    <button class="type-card" data-baby-type="Cream">
+      <div class="type-image">🫙</div>
+      <strong>Cream</strong>
+      <small>Skin care</small>
+    </button>
+    <button class="type-card" data-baby-type="Powder">
+      <div class="type-image">🧂</div>
+      <strong>Powder</strong>
+      <small>Baby essentials</small>
+    </button>
+    <button class="type-card" data-baby-type="Food">
+      <div class="type-image">🍼</div>
+      <strong>Baby Nutrition</strong>
+      <small>Feeding essentials</small>
+    </button>
+  </div>
+
+  <h2 class="section-title">Shop By Concern</h2>
+
+  <div class="concern-grid">
+    <button class="concern-card" data-baby-type="Diapers">
+      <div class="emoji">🧷</div>
+      <strong>Diapering Needs</strong>
+    </button>
+    <button class="concern-card" data-baby-type="Cream">
+      <div class="emoji">🌸</div>
+      <strong>Gentle Skin Care</strong>
+    </button>
+    <button class="concern-card" data-baby-type="Bath">
+      <div class="emoji">🛁</div>
+      <strong>Bath Time Care</strong>
+    </button>
+  </div>
+
+  <section class="catalogue" id="baby-products">
+    <div class="section-label" style="color:#078b83;font-size:10px;font-weight:bold;letter-spacing:2px">
+      ONLINE DRS BABY STORE
+    </div>
+    <h2>Shop Baby Care Products</h2>
+    <p>Products and availability are loaded from DRS Pharmacy catalogue.</p>
+
+    <input
+      id="babyPageSearch"
+      type="search"
+      placeholder="Search diapers, lotion, wipes, shampoo..."
+    >
+
+    <div id="babyCategoryGrid"></div>
+    <div id="babyProductArea">
+      <p>Loading Baby Care products from DRS...</p>
+    </div>
+  </section>
+
+  <section class="help">
+    <h3>Need help choosing a baby care product?</h3>
+    <p>Contact DRS Pharmacy for product availability and assistance.</p>
+    <a href="https://wa.me/919660073709">CHAT WITH DRS →</a>
+  </section>
+
+</main>
+
+<!-- Existing script compatibility -->
+<section hidden>
+  <div id="catalogueNotice"></div>
+  <div id="medicineCount"></div>
+  <div id="scheduleContainer"></div>
+  <input id="search">
+  <input id="prescriptionFile" type="file">
+  <span id="fileName">No file selected</span>
+  <input id="patientName">
+  <input id="patientMobile">
+  <button id="sendPrescriptionBtn" type="button">Send</button>
+</section>
+
+<button class="cart-fab" id="openCartBtn" type="button">
+  🛒 CART <span id="cartCount">0</span>
+</button>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2>Your Shopping Bag</h2>
+    <button class="close" id="closeCartBtn" type="button">×</button>
+  </div>
+
+  <div id="cartItems">Your shopping bag is empty.</div>
+  <h3>Total: ₹<span id="cartTotal">0.00</span></h3>
+
+  <form id="orderForm">
+    <h3>Delivery Details</h3>
+    <label>Customer Name *</label>
+    <input class="field" id="customerName" required>
+    <label>Mobile Number *</label>
+    <input class="field" id="customerPhone" required maxlength="10">
+    <label>Delivery Address *</label>
+    <textarea class="field" id="customerAddress" required></textarea>
+    <button class="checkout" type="submit">SEND ORDER REQUEST</button>
+  </form>
+</aside>
+
+<footer>
+  <strong>ONLINE DRS · DRS PATH LAB & PHARMACY</strong><br>
+  Jodhpur, Rajasthan · 9660073709
+</footer>
+
+<script src="../medicines.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+
+  const search=document.getElementById("babyPageSearch");
+
+  function filterBabyProducts(){
+    const term=search.value.trim().toLowerCase();
+    document.querySelectorAll("#babyProductArea .product").forEach(card=>{
+      card.style.display=card.textContent.toLowerCase().includes(term)?"":"none";
+    });
+    document.querySelectorAll("#babyCategoryGrid .baby-item").forEach(card=>{
+      card.style.display=card.textContent.toLowerCase().includes(term)?"":"";
+    });
+  }
+
+  search.addEventListener("input",filterBabyProducts);
+
+  document.querySelectorAll("[data-baby-type]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const term=button.dataset.babyType.toLowerCase();
+      search.value=term;
+      filterBabyProducts();
+      document.getElementById("baby-products").scrollIntoView({behavior:"smooth"});
+    });
+  });
+
+  const area=document.getElementById("babyProductArea");
+  const observer=new MutationObserver(filterBabyProducts);
+  observer.observe(area,{childList:true,subtree:true});
+
+  const count=document.getElementById("babyTotal");
+  const countObserver=new MutationObserver(()=>{
+    const cards=area.querySelectorAll(".product");
+    count.textContent="- "+cards.length+" products";
+  });
+  countObserver.observe(area,{childList:true,subtree:true});
+
+});
+</script>
+
+</body>
+</html>
