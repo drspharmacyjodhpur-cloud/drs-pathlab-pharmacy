@@ -373,18 +373,106 @@ DRS PATH LAB & PHARMACY · DRS CONSULT DOCTORS
   </div>
 </section>
 
-<section class="section">
+
+<section class="section" id="doctor-register">
   <div class="cta">
-    <h2>Are You a Doctor?</h2>
+    <div class="section-label">DRS MEDICAL NETWORK</div>
+    <h2>Join Our Professional Doctor Network</h2>
     <p>
-      Doctors interested in joining the DRS network can
-      contact our team for registration and verification.
+      Register as a medical professional with DRS.
+      Complete your professional details and submit
+      your application for verification.
     </p>
-    <a href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20am%20a%20doctor%20interested%20in%20joining%20the%20DRS%20Consult%20network.">
-      CONTACT DRS FOR DOCTOR REGISTRATION
-    </a>
+  </div>
+
+  <div class="feature" style="margin-top:20px;padding:30px;">
+    <form id="doctorRegistrationForm">
+
+      <h2>Professional Registration</h2>
+      <p class="sub">One registration form for all eligible medical systems.</p>
+
+      <label>Full Name *</label>
+      <input name="full_name" required placeholder="Enter your full name">
+
+      <label>Medical Qualification *</label>
+      <select name="qualification" id="doctorQualification" required>
+        <option value="">Select Qualification</option>
+        <option value="MBBS">MBBS</option>
+        <option value="MD">MD</option>
+        <option value="MS">MS</option>
+        <option value="DNB">DNB</option>
+        <option value="BAMS">BAMS</option>
+        <option value="MD Ayurveda">MD Ayurveda</option>
+        <option value="BHMS">BHMS</option>
+        <option value="MD Homoeopathy">MD Homoeopathy</option>
+        <option value="BUMS">BUMS</option>
+        <option value="BSMS">BSMS</option>
+        <option value="BNYS">BNYS</option>
+        <option value="Other">Other Recognised Qualification</option>
+      </select>
+
+      <div id="doctorDynamicFields"></div>
+
+      <label>Full Professional Specialty *</label>
+      <select name="specialty" required>
+        <option value="">Select Specialty</option>
+        <option>General Physician</option>
+        <option>General Medicine</option>
+        <option>General Surgery</option>
+        <option>Paediatrics</option>
+        <option>Gynaecology</option>
+        <option>Orthopaedics</option>
+        <option>Dermatology</option>
+        <option>Cardiology</option>
+        <option>ENT</option>
+        <option>Ophthalmology</option>
+        <option>Psychiatry</option>
+        <option>Ayurveda</option>
+        <option>Homoeopathy</option>
+        <option>Unani</option>
+        <option>Siddha</option>
+        <option>Naturopathy & Yoga</option>
+        <option>Other</option>
+      </select>
+
+      <label>Years of Experience</label>
+      <input type="number" name="experience_years" min="0" max="70" value="0">
+
+      <label>About Your Professional Practice</label>
+      <textarea name="bio" rows="4" placeholder="Brief professional introduction"></textarea>
+
+      <hr>
+
+      <h3>Consultation Preferences</h3>
+
+      <label>Chat Consultation Fee (₹)</label>
+      <input type="number" name="chat_fee" min="0" value="0">
+
+      <label>Video Consultation Fee (₹)</label>
+      <input type="number" name="video_fee" min="0" value="0">
+
+      <label>Offer Code (Optional)</label>
+      <input name="offer_code" id="doctorOfferCode"
+        placeholder="Enter DRS offer code">
+
+      <button type="button" id="verifyDoctorOffer">
+        VERIFY OFFER CODE
+      </button>
+
+      <p id="doctorOfferMessage" class="sub"></p>
+
+      <h3 id="doctorRegistrationFee">Registration Fee: ₹99</h3>
+
+      <button type="submit" class="btn btn-white">
+        SUBMIT REGISTRATION
+      </button>
+
+      <p id="doctorRegistrationMessage" class="sub"></p>
+
+    </form>
   </div>
 </section>
+
 
 <footer>
   <strong>DRS CONSULT DOCTORS</strong><br>
