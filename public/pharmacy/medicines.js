@@ -1747,7 +1747,7 @@ async function loadMedicines() {
       notice.textContent =
         medicines.length + " medicines and " +
         babyProducts.length +
-        " Baby Care products received from DRS 
+        " Baby Care products received from DRS.";
 
     renderFilterChips();
     renderMedicines();
