@@ -534,6 +534,49 @@ td,th{
  }
 }
 
+/* DRS MOBILE PREMIUM NAVIGATION */
+@media(max-width:650px){
+ .mobile-nav{
+  display:flex;
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:100;
+  gap:8px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  overflow-x:auto;
+  overflow-y:hidden;
+  white-space:nowrap;
+  justify-content:flex-start;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+ }
+ .mobile-nav::-webkit-scrollbar{
+  display:none;
+ }
+ .mobile-nav a{
+  flex:0 0 76px;
+  min-width:76px;
+  text-align:center;
+  text-decoration:none;
+  color:#60758b;
+  padding:8px 4px;
+  border-radius:13px;
+  font-size:10px;
+ }
+ .mobile-nav a span{
+  display:block;
+  font-size:20px;
+  margin-bottom:4px;
+ }
+ .mobile-nav a:active,
+ .mobile-nav a:hover{
+  background:#e8f6f3;
+  color:#078f8c;
+ }
+}
+
 </style>
 </head>
 
