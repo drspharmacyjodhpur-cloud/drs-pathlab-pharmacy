@@ -117,5 +117,192 @@
     }
   }
 
+  // ==========================================
+  // DRS DYNAMIC MEDICAL QUALIFICATION SYSTEM
+  // ==========================================
+
+  const qualificationSelect =
+    document.getElementById("doctorQualification");
+
+  const dynamicFields =
+    document.getElementById("doctorDynamicFields");
+
+  const councilOptions = {
+    modern: [
+      "Andhra Pradesh Medical Council",
+      "Arunachal Pradesh Medical Council",
+      "Assam Medical Council",
+      "Bihar Council of Medical Registration",
+      "Chhattisgarh Medical Council",
+      "Delhi Medical Council",
+      "Goa Medical Council",
+      "Gujarat Medical Council",
+      "Haryana Medical Council",
+      "Himachal Pradesh Medical Council",
+      "Jammu and Kashmir Medical Council",
+      "Jharkhand Medical Council",
+      "Karnataka Medical Council",
+      "Kerala State Medical Councils",
+      "Madhya Pradesh Medical Council",
+      "Maharashtra Medical Council",
+      "Manipur Medical Council",
+      "Meghalaya Medical Council",
+      "Mizoram Medical Council",
+      "Nagaland Medical Council",
+      "Odisha Council of Medical Registration",
+      "Punjab Medical Council",
+      "Rajasthan Medical Council",
+      "Sikkim Medical Council",
+      "Tamil Nadu Medical Council",
+      "Telangana State Medical Council",
+      "Tripura State Medical Council",
+      "Uttar Pradesh Medical Council",
+      "Uttarakhand Medical Council",
+      "West Bengal Medical Council",
+      "National Medical Register / NMC",
+      "Other"
+    ],
+    ayurveda: [
+      "Rajasthan Board of Indian Medicine",
+      "Delhi Bharatiya Chikitsa Parishad",
+      "Maharashtra Council of Indian Medicine",
+      "Uttar Pradesh Board of Ayurvedic and Unani Tibbi Systems",
+      "Madhya Pradesh Ayurvedic and Unani Chikitsa Paddhati Board",
+      "Gujarat Board of Ayurvedic and Unani Systems of Medicine",
+      "Karnataka Ayurvedic and Unani Practitioners Board",
+      "Kerala State Medical Council - ISM",
+      "Tamil Nadu Board of Indian Medicine",
+      "Other State Ayurveda Council / Board"
+    ],
+    homoeopathy: [
+      "Rajasthan Board of Homoeopathic Medicine",
+      "Delhi Board of Homoeopathic System of Medicine",
+      "Maharashtra Council of Homoeopathy",
+      "Uttar Pradesh Homoeopathic Medicine Board",
+      "Madhya Pradesh State Council of Homoeopathy",
+      "Gujarat Homoeopathic Council",
+      "Karnataka Board of Homoeopathic System of Medicine",
+      "Kerala State Homoeopathic Council",
+      "Tamil Nadu Homoeopathy Medical Council",
+      "Other State Homoeopathy Council / Board"
+    ],
+    unani: [
+      "Rajasthan Board of Indian Medicine",
+      "Delhi Bharatiya Chikitsa Parishad",
+      "Uttar Pradesh Board of Ayurvedic and Unani Tibbi Systems",
+      "Madhya Pradesh Ayurvedic and Unani Chikitsa Paddhati Board",
+      "Other State Unani Council / Board"
+    ],
+    siddha: [
+      "Tamil Nadu Board of Indian Medicine",
+      "Tamil Nadu Siddha Medical Council",
+      "Other State Siddha Council / Board"
+    ],
+    naturopathy: [
+      "Relevant State Naturopathy Registration Authority",
+      "Recognised University / Statutory Registration Authority",
+      "Other"
+    ],
+    other: [
+      "Select relevant recognised registration authority",
+      "Other"
+    ]
+  };
+
+  const systemMap = {
+    MBBS: "modern",
+    MD: "modern",
+    MS: "modern",
+    DNB: "modern",
+    BAMS: "ayurveda",
+    "MD Ayurveda": "ayurveda",
+    BHMS: "homoeopathy",
+    "MD Homoeopathy": "homoeopathy",
+    BUMS: "unani",
+    BSMS: "siddha",
+    BNYS: "naturopathy",
+    Other: "other"
+  };
+
+  function updateDoctorFields() {
+    if (!qualificationSelect || !dynamicFields) return;
+
+    const qualification = qualificationSelect.value;
+    const system = systemMap[qualification];
+
+    if (!system) {
+      dynamicFields.innerHTML = "";
+      return;
+    }
+
+    const councils = councilOptions[system] || councilOptions.other;
+
+    dynamicFields.innerHTML = `
+      <div class="subpanel">
+        <h3>Professional Registration Details</h3>
+        <p class="note">
+          Registration details for ${escapeHTML(qualification)}
+        </p>
+
+        <label>Medical System</label>
+        <input
+          value="${escapeHTML(system.toUpperCase())}"
+          readonly
+        >
+
+        <label>State / Registration Council *</label>
+        <select name="registration_council" required>
+          <option value="">Search and select council</option>
+          ${councils.map(council => `
+            <option value="${escapeHTML(council)}">
+              ${escapeHTML(council)}
+            </option>
+          `).join("")}
+        </select>
+
+        <label>Medical Registration Number *</label>
+        <input
+          name="registration_number"
+          required
+          placeholder="Enter your registration number"
+          autocomplete="off"
+        >
+
+        <label>Registration State *</label>
+        <select name="registration_state" required>
+          <option value="">Select state / UT</option>
+          ${[
+            "Andhra Pradesh","Arunachal Pradesh","Assam","Bihar",
+            "Chhattisgarh","Goa","Gujarat","Haryana",
+            "Himachal Pradesh","Jharkhand","Karnataka","Kerala",
+            "Madhya Pradesh","Maharashtra","Manipur","Meghalaya",
+            "Mizoram","Nagaland","Odisha","Punjab","Rajasthan",
+            "Sikkim","Tamil Nadu","Telangana","Tripura",
+            "Uttar Pradesh","Uttarakhand","West Bengal",
+            "Andaman and Nicobar Islands","Chandigarh",
+            "Dadra and Nagar Haveli and Daman and Diu",
+            "Delhi","Jammu and Kashmir","Ladakh",
+            "Lakshadweep","Puducherry"
+          ].map(state => `
+            <option value="${escapeHTML(state)}">
+              ${escapeHTML(state)}
+            </option>
+          `).join("")}
+        </select>
+      </div>
+    `;
+  }
+
+  if (qualificationSelect) {
+    qualificationSelect.addEventListener(
+      "change",
+      updateDoctorFields
+    );
+  }
+
+  updateDoctorFields();
+
+  // END DYNAMIC QUALIFICATION SYSTEM
+
   loadDoctors();
 })();
