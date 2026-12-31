@@ -127,6 +127,74 @@
   const dynamicFields =
     document.getElementById("doctorDynamicFields");
 
+  const specialtySelect =
+    document.getElementById("doctorSpecialty");
+
+  const specialtyOptions = {
+    modern: [
+      "General Physician",
+      "General Medicine",
+      "General Surgery",
+      "Paediatrics",
+      "Gynaecology",
+      "Orthopaedics",
+      "Dermatology",
+      "Cardiology",
+      "ENT",
+      "Ophthalmology",
+      "Psychiatry",
+      "Anaesthesiology",
+      "Radiology",
+      "Pathology",
+      "Other"
+    ],
+    ayurveda: [
+      "Ayurveda General Practice",
+      "Kayachikitsa",
+      "Panchakarma",
+      "Shalya Tantra",
+      "Shalakya Tantra",
+      "Prasuti Tantra & Stri Roga",
+      "Kaumarbhritya",
+      "Dravyaguna",
+      "Swasthavritta",
+      "Other"
+    ],
+    homoeopathy: [
+      "Homoeopathic General Practice",
+      "Materia Medica",
+      "Organon of Medicine",
+      "Homoeopathic Repertory",
+      "Practice of Medicine",
+      "Paediatrics",
+      "Other"
+    ],
+    unani: [
+      "Unani General Practice",
+      "Moalajat",
+      "Ilmul Advia",
+      "Tahaffuzi wa Samaji Tib",
+      "Ilmul Qabalat wa Amraz Niswan",
+      "Ilmul Atfal",
+      "Other"
+    ],
+    siddha: [
+      "Siddha General Practice",
+      "Gunapadam",
+      "Noi Nadal",
+      "Siddha Maruthuvam",
+      "Other"
+    ],
+    naturopathy: [
+      "Naturopathy",
+      "Yoga Therapy",
+      "Nutrition & Dietetics",
+      "Lifestyle Medicine",
+      "Other"
+    ],
+    other: ["Other"]
+  };
+
   const councilOptions = {
     modern: [
       "Andhra Pradesh Medical Council",
@@ -224,6 +292,7 @@
     Other: "other"
   };
 
+ 
   function updateDoctorFields() {
     if (!qualificationSelect || !dynamicFields) return;
 
@@ -232,14 +301,30 @@
 
     if (!system) {
       dynamicFields.innerHTML = "";
+      if (specialtySelect) {
+        specialtySelect.innerHTML =
+          '<option value="">Select Specialty</option>';
+      }
       return;
     }
 
     const councils = councilOptions[system] || councilOptions.other;
+    const specialties = specialtyOptions[system] || specialtyOptions.other;
 
+    // Update specialty options according to qualification
+    if (specialtySelect) {
+      specialtySelect.innerHTML =
+        '<option value="">Select Specialty</option>' +
+        specialties.map(item =>
+          `<option value="${escapeHTML(item)}">${escapeHTML(item)}</option>`
+        ).join("");
+    }
+
+    // Show registration fields
     dynamicFields.innerHTML = `
       <div class="subpanel">
         <h3>Professional Registration Details</h3>
+
         <p class="note">
           Registration details for ${escapeHTML(qualification)}
         </p>
@@ -252,7 +337,7 @@
 
         <label>State / Registration Council *</label>
         <select name="registration_council" required>
-          <option value="">Search and select council</option>
+          <option value="">Select your council</option>
           ${councils.map(council => `
             <option value="${escapeHTML(council)}">
               ${escapeHTML(council)}
@@ -264,7 +349,7 @@
         <input
           name="registration_number"
           required
-          placeholder="Enter your registration number"
+          placeholder="Enter registration number"
           autocomplete="off"
         >
 
@@ -272,17 +357,42 @@
         <select name="registration_state" required>
           <option value="">Select state / UT</option>
           ${[
-            "Andhra Pradesh","Arunachal Pradesh","Assam","Bihar",
-            "Chhattisgarh","Goa","Gujarat","Haryana",
-            "Himachal Pradesh","Jharkhand","Karnataka","Kerala",
-            "Madhya Pradesh","Maharashtra","Manipur","Meghalaya",
-            "Mizoram","Nagaland","Odisha","Punjab","Rajasthan",
-            "Sikkim","Tamil Nadu","Telangana","Tripura",
-            "Uttar Pradesh","Uttarakhand","West Bengal",
-            "Andaman and Nicobar Islands","Chandigarh",
+            "Andhra Pradesh",
+            "Arunachal Pradesh",
+            "Assam",
+            "Bihar",
+            "Chhattisgarh",
+            "Goa",
+            "Gujarat",
+            "Haryana",
+            "Himachal Pradesh",
+            "Jharkhand",
+            "Karnataka",
+            "Kerala",
+            "Madhya Pradesh",
+            "Maharashtra",
+            "Manipur",
+            "Meghalaya",
+            "Mizoram",
+            "Nagaland",
+            "Odisha",
+            "Punjab",
+            "Rajasthan",
+            "Sikkim",
+            "Tamil Nadu",
+            "Telangana",
+            "Tripura",
+            "Uttar Pradesh",
+            "Uttarakhand",
+            "West Bengal",
+            "Andaman and Nicobar Islands",
+            "Chandigarh",
             "Dadra and Nagar Haveli and Daman and Diu",
-            "Delhi","Jammu and Kashmir","Ladakh",
-            "Lakshadweep","Puducherry"
+            "Delhi",
+            "Jammu and Kashmir",
+            "Ladakh",
+            "Lakshadweep",
+            "Puducherry"
           ].map(state => `
             <option value="${escapeHTML(state)}">
               ${escapeHTML(state)}
@@ -292,6 +402,7 @@
       </div>
     `;
   }
+
 
   if (qualificationSelect) {
     qualificationSelect.addEventListener(
