@@ -606,11 +606,14 @@ td,th{
 
 <div id="appMsg"></div>
 
+
 <section id="dashboard" class="section">
+
  <div class="page-heading">
   <div>
-   <h2>Dashboard Overview</h2>
-   <p>Welcome back, <b id="who"></b>. Your pharmacy at a glance.</p>
+   <span class="tag">DRS MANAGEMENT CONSOLE</span>
+   <h2>Good Day, <span id="who"></span> 👋</h2>
+   <p>Welcome to your DRS Pharmacy business dashboard.</p>
   </div>
   <button class="danger small-btn" onclick="logout()">Logout</button>
  </div>
@@ -619,31 +622,84 @@ td,th{
   <div class="stat">
    <div class="stat-top">Today's Sales <span class="stat-icon">₹</span></div>
    <strong id="sales">₹0.00</strong>
+   <p class="note">Today's business collection</p>
   </div>
+
   <div class="stat">
    <div class="stat-top">Total Bills <span class="stat-icon">🧾</span></div>
    <strong id="bills">0</strong>
+   <p class="note">Billing activity</p>
   </div>
+
   <div class="stat">
    <div class="stat-top">Low Stock <span class="stat-icon">📦</span></div>
    <strong id="low">0</strong>
+   <p class="note">Products needing attention</p>
   </div>
+
   <div class="stat">
    <div class="stat-top">Expiry Alerts <span class="stat-icon">⏳</span></div>
    <strong id="expiry">0</strong>
+   <p class="note">Expiry monitoring</p>
   </div>
  </div>
 
  <div class="card">
   <div class="card-head">
    <div>
+    <span class="tag">QUICK OPERATIONS</span>
+    <h2>Manage Your Pharmacy</h2>
+    <p class="note">Choose a section to manage your daily operations.</p>
+   </div>
+   <button class="secondary small-btn" onclick="dashboard()">↻ Refresh</button>
+  </div>
+
+  <div class="grid">
+   <a class="nav" href="#medicineForm" style="background:#edf5ff;padding:20px;border-radius:15px;color:#173b61">
+    <span>💊</span> Medicine Inventory →
+   </a>
+
+   <a class="nav" href="#babyCareForm" style="background:#eff9f5;padding:20px;border-radius:15px;color:#087f73">
+    <span>🍼</span> Baby Care →
+   </a>
+
+   <a class="nav" href="#stock" style="background:#f2f5fb;padding:20px;border-radius:15px;color:#173b61">
+    <span>📦</span> Inventory &amp; Stock →
+   </a>
+
+   <a class="nav" href="#purchase" style="background:#fff7ed;padding:20px;border-radius:15px;color:#9a5a16">
+    <span>🛒</span> Purchase Entry →
+   </a>
+
+   <a class="nav" href="#offers" onclick="loadOffers()" style="background:#fff3f4;padding:20px;border-radius:15px;color:#a33b50">
+    <span>🎁</span> Offers Management →
+   </a>
+
+   <a class="nav" href="#supplierPanel" style="background:#f3f1fb;padding:20px;border-radius:15px;color:#55428a">
+    <span>🏢</span> Suppliers →
+   </a>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="card-head">
+   <div>
+    <span class="tag">BUSINESS MONITORING</span>
     <h2>Business Overview</h2>
     <p class="note">Live figures from your pharmacy database.</p>
    </div>
    <button class="secondary small-btn" onclick="dashboard()">↻ Refresh Dashboard</button>
   </div>
+
+  <div class="subpanel">
+   <h3>Inventory &amp; Expiry Monitoring</h3>
+   <p class="note">Use Inventory &amp; Stock to review saved batches, available quantities and expiry details.</p>
+   <a class="nav" href="#stock">Open Inventory &amp; Stock →</a>
+  </div>
  </div>
+
 </section>
+
 
 <!-- MEDICINE INVENTORY -->
 <section id="medicineForm" class="card section">
