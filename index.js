@@ -208,6 +208,77 @@ async function handle(req, env, origin) {
     }, 200, origin);
   }
 
+  /* DRS CONSULT - PUBLIC DOCTOR DIRECTORY */
+
+  if (p === "/api/public/doctors" && method === "GET") {
+    const specialty = clean(url.searchParams.get("specialty"));
+
+    const result = await env.DB.prepare(`
+      SELECT id,full_name,qualification,specialty,
+      experience_years,bio,profile_image_url,
+      chat_fee,video_fee,chat_enabled,video_enabled
+      FROM doctors
+      WHERE status='approved'
+      AND (?='' OR specialty LIKE ?)
+      ORDER BY full_name
+      LIMIT 200
+    `).bind(specialty, "%" + specialty + "%").all();
+
+    return json({
+      ok:true,
+      items:result.results
+    },200,origin);
+  }
+
+  /* DRS CONSULT - DOCTOR REGISTRATION */
+
+  if (p === "/api/doctors/register" && method === "POST") {
+    const b = await body(req);
+
+    const name = clean(b.full_name);
+    const qualification = clean(b.qualification);
+    const specialty = clean(b.specialty);
+    const registration = clean(b.registration_number);
+    const council = clean(b.registration_council);
+
+    if (!name || !qualification || !specialty ||
+        !registration || !council) {
+      return json({error:"Required details missing"},400,origin);
+    }
+
+    const doctorId = id();
+
+    try {
+      await env.DB.prepare(`
+        INSERT INTO doctors (
+          id,full_name,qualification,specialty,
+          registration_number,registration_council,
+          experience_years,bio,chat_fee,video_fee,
+          chat_enabled,video_enabled,status,created_at,updated_at
+        ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      `).bind(
+        doctorId,name,qualification,specialty,
+        registration,council,
+        Math.max(0,Math.min(60,Math.floor(num(b.experience_years)))),
+        clean(b.bio),
+        Math.max(0,num(b.chat_fee)),
+        Math.max(0,num(b.video_fee)),
+        b.chat_enabled === false ? 0 : 1,
+        b.video_enabled === false ? 0 : 1,
+        "pending",now(),now()
+      ).run();
+
+      return json({
+        ok:true,
+        id:doctorId,
+        status:"pending"
+      },201,origin);
+
+    } catch (e) {
+      return json({error:"Registration number may already exist"},409,origin);
+    }
+  }
+
   /* PUBLIC ACTIVE OFFERS */
 
   if (p === "/api/public/offers" && method === "GET") {
@@ -657,6 +728,59 @@ async function handle(req, env, origin) {
   if (!u) {
     return json({ error: "Login required" }, 401, origin);
   }
+  
+  /* DRS CONSULT - ADMIN DOCTOR MANAGEMENT */
+
+  if (p === "/api/admin/doctors" && method === "GET") {
+    if (u.role !== "admin") {
+      return json({error:"Admin access required"},403,origin);
+    }
+
+    const result = await env.DB.prepare(`
+      SELECT *
+      FROM doctors
+      ORDER BY created_at DESC
+      LIMIT 500
+    `).all();
+
+    return json({
+      ok:true,
+      items:result.results
+    },200,origin);
+  }
+
+  if (p.startsWith("/api/admin/doctors/") && method === "PATCH") {
+    if (u.role !== "admin") {
+      return json({error:"Admin access required"},403,origin);
+    }
+
+    const doctorId = decodeURIComponent(p.split("/").pop());
+    const b = await body(req);
+    const status = clean(b.status);
+
+    if (!["approved","rejected","inactive","pending"].includes(status)) {
+      return json({error:"Invalid doctor status"},400,origin);
+    }
+
+    const result = await env.DB.prepare(`
+      UPDATE doctors
+      SET status=?,updated_at=?
+      WHERE id=?
+    `).bind(status,now(),doctorId).run();
+
+    if (!result.meta.changes) {
+      return json({error:"Doctor not found"},404,origin);
+    }
+
+    await audit(env,u,"doctor.status.update","doctor",doctorId,{status});
+
+    return json({
+      ok:true,
+      doctor_id:doctorId,
+      status
+    },200,origin);
+  }
+
 
   /* ADMIN OFFERS MANAGEMENT */
 
