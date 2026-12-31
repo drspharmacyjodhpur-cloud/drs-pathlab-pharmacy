@@ -1084,7 +1084,7 @@ td,th{
   </div>
   <div>
    <label>Purchase Price ₹ *</label>
-   <input id="purchasePrice" type="number" min="0" step="0.01">
+   <input id="purchaseEntryPrice" type="number" min="0" step="0.01">
   </div>
   <div>
    <label>GST %</label>
@@ -1585,7 +1585,7 @@ async function loadSuppliers(){
 async function savePurchase(){
  const quantity=Number($("purchaseQty").value);
  const freeQuantity=Number($("purchaseFreeQty").value||0);
- const price=Number($("purchasePrice").value);
+ const price=Number($("purchaseEntryPrice").value);
  const gst=Number($("purchaseGST").value||0);
 
  if(quantity<=0||price<0||gst<0||gst>100||freeQuantity<0){
@@ -1663,7 +1663,7 @@ async function savePurchase(){
 
   $("purchaseQty").value="";
   $("purchaseFreeQty").value="0";
-  $("purchasePrice").value="";
+  $("purchaseEntryPrice").value="";
   $("purchaseGST").value="0";
   $("purchaseNotes").value="";
   $("purchaseInvoice").value="";
