@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRS Consult Doctors | Online Doctor Consultation</title>
+<meta name="description" content="Connect with registered doctors through DRS Consult Doctors. Online consultation services coming soon.">
+
+<style>
+:root {
+  --navy:#082f3d;
+  --teal:#079b83;
+  --green:#16816e;
+  --light:#eef7f3;
+  --ink:#193d47;
+  --muted:#71858b;
+  --line:#e2ece7;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:var(--ink);
+  background:#f7faf8;
+}
+a {text-decoration:none}
+.top {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:11px;
+  font-size:11px;
+  letter-spacing:1px;
+}
+header {
+  background:white;
+  padding:18px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  border-bottom:1px solid var(--line);
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--navy);
+}
+.brand img {
+  width:52px;
+  height:52px;
+  object-fit:contain;
+}
+.brand strong {
+  display:block;
+  font-size:20px;
+}
+.brand small {
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.back {
+  color:var(--green);
+  font-size:13px;
+  font-weight:bold;
+}
+.hero {
+  margin:25px auto;
+  width:90%;
+  max-width:1200px;
+  min-height:390px;
+  border-radius:26px;
+  padding:55px;
+  color:white;
+  background:
+    radial-gradient(circle at 85% 20%,#25ad9670,transparent 35%),
+    linear-gradient(125deg,#062e3c,#087e70);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+  overflow:hidden;
+}
+.hero-copy {max-width:650px}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:2px;
+  color:#b8f0df;
+  font-weight:bold;
+}
+.hero h1 {
+  font-size:clamp(36px,6vw,62px);
+  line-height:1.08;
+  margin:18px 0;
+}
+.hero p {
+  color:#e1f0ec;
+  line-height:1.8;
+  max-width:570px;
+  font-size:15px;
+}
+.hero-actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+.btn {
+  padding:15px 20px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:bold;
+  display:inline-block;
+}
+.btn-white {background:white;color:var(--navy)}
+.btn-outline {border:1px solid #ffffff80;color:white}
+.hero-icon {
+  font-size:125px;
+  opacity:.9;
+}
+.section {
+  width:90%;
+  max-width:1200px;
+  margin:55px auto;
+}
+.section-label {
+  color:var(--teal);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+.section h2 {
+  color:var(--navy);
+  font-size:30px;
+  margin:10px 0;
+}
+.sub {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:25px;
+}
+.feature {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 8px 25px #082f3d08;
+}
+.feature-icon {
+  font-size:30px;
+  margin-bottom:15px;
+}
+.feature h3 {
+  color:var(--navy);
+  font-size:17px;
+}
+.feature p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+.status {
+  display:inline-block;
+  padding:7px 11px;
+  background:#fff4df;
+  color:#92611d;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:bold;
+}
+.empty {
+  background:white;
+  border:1px dashed #b8d4c8;
+  border-radius:22px;
+  text-align:center;
+  padding:45px 20px;
+  margin-top:25px;
+}
+.empty-icon {font-size:48px}
+.empty h3 {color:var(--navy)}
+.empty p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:25px;
+}
+.step {
+  background:var(--light);
+  padding:20px;
+  border-radius:15px;
+}
+.step b {
+  color:var(--teal);
+  font-size:22px;
+}
+.step h4 {color:var(--navy);font-size:14px}
+.step p {color:var(--muted);font-size:12px;line-height:1.6}
+.cta {
+  background:var(--navy);
+  border-radius:22px;
+  color:white;
+  padding:35px;
+  text-align:center;
+}
+.cta h2 {color:white}
+.cta p {color:#d2e5df;line-height:1.7;font-size:13px}
+.cta a {
+  display:inline-block;
+  background:white;
+  color:var(--navy);
+  padding:14px 20px;
+  border-radius:9px;
+  font-weight:bold;
+  font-size:12px;
+  margin-top:12px;
+}
+footer {
+  background:#062b37;
+  color:#d6e6e1;
+  padding:28px 6%;
+  text-align:center;
+  font-size:11px;
+  line-height:1.8;
+}
+@media(max-width:750px) {
+  header {padding:14px 5%}
+  .brand strong {font-size:16px}
+  .hero {
+    padding:35px 25px;
+    min-height:0;
+  }
+  .hero-icon {display:none}
+  .features {grid-template-columns:1fr}
+  .steps {grid-template-columns:1fr 1fr}
+  .section h2 {font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+DRS PATH LAB & PHARMACY · DRS CONSULT DOCTORS
+</div>
+
+<header>
+  <a class="brand" href="/">
+    <img src="/assets/drs-logo.png" alt="DRS Logo">
+    <span>
+      <strong>DRS CONSULT</strong>
+      <small>DOCTOR NETWORK & ONLINE CARE</small>
+    </span>
+  </a>
+  <a class="back" href="/">← BACK TO DRS</a>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">DRS VERIFIED DOCTOR NETWORK</div>
+    <h1>Healthcare.<br>Connected to You.</h1>
+    <p>
+      Connect with registered doctors through the DRS
+      consultation platform. Our planned services include
+      online chat consultations and video consultations.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-white" href="#doctors">EXPLORE DOCTORS</a>
+      <a class="btn btn-outline" href="#how">HOW IT WORKS</a>
+    </div>
+  </div>
+  <div class="hero-icon">🩺</div>
+</section>
+
+<section class="section">
+  <div class="section-label">CONSULTATION SERVICES</div>
+  <h2>Choose Your Consultation Mode</h2>
+  <p class="sub">
+    DRS is preparing two convenient ways to connect patients
+    with registered doctors.
+  </p>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">💬</div>
+      <h3>Chat Consultation</h3>
+      <p>
+        A private patient-doctor chat experience for
+        consultation after booking and payment.
+      </p>
+      <span class="status">COMING SOON</span>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">📹</div>
+      <h3>Video Consultation</h3>
+      <p>
+        Online video appointments with registered doctors
+        through a secure consultation system.
+      </p>
+      <span class="status">COMING SOON</span>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">💳</div>
+      <h3>Online Payment</h3>
+      <p>
+        Consultation charges will be displayed on each
+        doctor profile before booking.
+      </p>
+      <span class="status">PAYMENT SETUP PENDING</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="doctors">
+  <div class="section-label">OUR DOCTOR NETWORK</div>
+  <h2>Meet DRS Registered Doctors</h2>
+  <p class="sub">
+    Doctor profiles will appear here after verification
+    and onboarding by DRS.
+  </p>
+
+  <div class="empty">
+    <div class="empty-icon">👨‍⚕️</div>
+    <h3>Doctor Profiles Are Coming Soon</h3>
+    <p>
+      We are preparing our registered doctor directory.
+      Verified profiles will include the doctor's name,
+      qualification, speciality, registration details,
+      consultation fee and available consultation modes.
+    </p>
+    <span class="status">DOCTOR ONBOARDING IN PROGRESS</span>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="section-label">SIMPLE PROCESS</div>
+  <h2>How DRS Consultation Will Work</h2>
+
+  <div class="steps">
+    <div class="step">
+      <b>01</b>
+      <h4>Select Doctor</h4>
+      <p>Choose a verified doctor and view the profile.</p>
+    </div>
+    <div class="step">
+      <b>02</b>
+      <h4>Choose Mode</h4>
+      <p>Select chat or video consultation.</p>
+    </div>
+    <div class="step">
+      <b>03</b>
+      <h4>Pay Online</h4>
+      <p>Review the fee and complete secure payment.</p>
+    </div>
+    <div class="step">
+      <b>04</b>
+      <h4>Consult Doctor</h4>
+      <p>Join the booked consultation at the scheduled time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="cta">
+    <h2>Are You a Doctor?</h2>
+    <p>
+      Doctors interested in joining the DRS network can
+      contact our team for registration and verification.
+    </p>
+    <a href="https://wa.me/919660073709?text=Hello%20DRS%2C%20I%20am%20a%20doctor%20interested%20in%20joining%20the%20DRS%20Consult%20network.">
+      CONTACT DRS FOR DOCTOR REGISTRATION
+    </a>
+  </div>
+</section>
+
+<footer>
+  <strong>DRS CONSULT DOCTORS</strong><br>
+  DRS PATH LAB & PHARMACY · JODHPUR, RAJASTHAN<br>
+  Doctor profiles and consultation services will be
+  activated after verification and technical integration.
+</footer>
+
+</body>
+</html>
