@@ -773,7 +773,7 @@ ONLINE DRS · DRS PATH LAB & PHARMACY · JODHPUR · 9660073709
   </div>
 </section>
 
-<section class="section" id="medicine-store">
+<section class="section" id="medicine-store" hidden>
 
   <div class="section-heading">
     <div>
@@ -925,7 +925,7 @@ document.addEventListener("DOMContentLoaded",function(){
 
   document.getElementById("searchButton")
     .addEventListener("click",function(){
-
+document.getElementById("medicine-store").hidden = false;
       document.getElementById("medicine-store")
         .scrollIntoView({behavior:"smooth"});
 
@@ -947,7 +947,7 @@ document.addEventListener("DOMContentLoaded",function(){
         search.value=button.dataset.drscat || "";
 
         runSearch();
-
+document.getElementById("medicine-store").hidden = false;
         document.getElementById("medicine-store")
           .scrollIntoView({behavior:"smooth"});
       });
