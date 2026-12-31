@@ -246,6 +246,294 @@ tbody tr:hover{background:#f8fbfd}
  .mobile-nav span{display:block;font-size:19px;margin-bottom:3px}
  input,select{font-size:16px}
 }
+ 
+/* =========================================
+   DRS PREMIUM HYBRID ADMIN THEME
+   eVitalRx workflow + DRS luxury styling
+========================================= */
+
+:root{
+ --navy:#102b4c;
+ --blue:#17476d;
+ --teal:#078f8c;
+ --mint:#e9f7f4;
+ --bg:#f3f6fa;
+ --white:#ffffff;
+ --muted:#718198;
+ --line:#e3eaf1;
+ --green:#168653;
+ --red:#b33a3a;
+ --shadow:0 12px 34px rgba(16,43,76,.07);
+}
+
+body{
+ background:
+  radial-gradient(circle at 90% 0%,#e1f2f0 0,transparent 28%),
+  #f3f6fa;
+ color:#20364d;
+}
+
+header{
+ background:linear-gradient(115deg,#0d2544 0%,#17476d 65%,#087f83 100%);
+ padding:19px 30px;
+ box-shadow:0 8px 28px rgba(16,43,76,.16);
+}
+
+.logo{
+ background:rgba(255,255,255,.14);
+ border:1px solid rgba(255,255,255,.16);
+ border-radius:17px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+.brand h1{
+ font-size:20px;
+ letter-spacing:.2px;
+ font-weight:850;
+}
+
+.brand p{
+ letter-spacing:1.7px;
+ font-weight:700;
+}
+
+.sidebar{
+ background:rgba(255,255,255,.96);
+ border-right:1px solid #e5ebf2;
+ box-shadow:8px 0 28px rgba(16,43,76,.035);
+ padding:25px 15px;
+}
+
+.side-label{
+ color:#91a0b2;
+ font-size:10px;
+ letter-spacing:1.8px;
+}
+
+.nav{
+ border-radius:13px;
+ padding:14px 15px;
+ margin:5px 0;
+ font-weight:750;
+ transition:all .2s ease;
+}
+
+.nav:hover{
+ background:#f0f7f7;
+ color:#078783;
+ transform:translateX(2px);
+}
+
+.nav.active{
+ background:linear-gradient(100deg,#e5f5f2,#f1f8fb);
+ color:#087f83;
+ box-shadow:inset 3px 0 #078f8c;
+}
+
+.content{
+ max-width:1600px;
+ padding:30px;
+}
+
+.page-heading{
+ margin-bottom:25px;
+}
+
+.page-heading h2{
+ font-size:29px;
+ font-weight:850;
+ letter-spacing:-.6px;
+}
+
+.page-heading p{
+ font-size:14px;
+}
+
+.card{
+ border:1px solid rgba(222,232,240,.9);
+ border-radius:22px;
+ padding:26px;
+ box-shadow:0 12px 36px rgba(16,43,76,.055);
+ transition:box-shadow .2s ease,transform .2s ease;
+}
+
+.card h2{
+ font-size:21px;
+ font-weight:850;
+ letter-spacing:-.3px;
+}
+
+.stats{
+ gap:17px;
+ margin-bottom:24px;
+}
+
+.stat{
+ border-radius:20px;
+ padding:22px;
+ border:1px solid #e7edf3;
+ box-shadow:0 9px 26px rgba(16,43,76,.045);
+ position:relative;
+ overflow:hidden;
+}
+
+.stat:after{
+ content:"";
+ position:absolute;
+ width:90px;
+ height:90px;
+ border-radius:50%;
+ background:#e8f5f3;
+ right:-34px;
+ bottom:-42px;
+}
+
+.stat-top{
+ font-size:13px;
+ font-weight:750;
+}
+
+.stat-icon{
+ background:#e9f6f4;
+ color:#078783;
+ font-weight:850;
+ border-radius:13px;
+}
+
+.stat strong{
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:-.5px;
+}
+
+.tag{
+ padding:9px 15px;
+ border-radius:30px;
+ font-size:11px;
+ letter-spacing:1.2px;
+}
+
+.pill{
+ padding:8px 13px;
+ border-radius:30px;
+ font-size:11px;
+ letter-spacing:.5px;
+}
+
+input,select{
+ border:1px solid #d8e2ec;
+ border-radius:13px;
+ min-height:52px;
+ background:#fff;
+}
+
+input:focus,select:focus{
+ border-color:#078f8c;
+ box-shadow:0 0 0 4px rgba(7,143,140,.10);
+}
+
+button{
+ border-radius:13px;
+ box-shadow:0 5px 13px rgba(7,143,140,.10);
+}
+
+button.secondary{
+ background:linear-gradient(120deg,#102b4c,#194b70);
+}
+
+button.danger{
+ background:linear-gradient(120deg,#a93232,#c34848);
+}
+
+.outline{
+ box-shadow:none;
+}
+
+.wrap{
+ border-radius:15px;
+}
+
+th{
+ background:#f1f6f9;
+}
+
+td,th{
+ padding:15px;
+}
+
+.subpanel{
+ border-radius:17px;
+ background:#f7fafc;
+}
+
+#auth .card{
+ border-radius:22px;
+}
+
+.auth-banner{
+ background:linear-gradient(125deg,#102b4c,#087f83);
+ border-radius:22px;
+}
+
+.mobile-nav{
+ background:rgba(255,255,255,.97);
+ backdrop-filter:blur(18px);
+ border-top:1px solid #e1e9ef;
+ box-shadow:0 -8px 28px rgba(16,43,76,.09);
+}
+
+.mobile-nav a{
+ font-size:10px;
+ font-weight:800;
+}
+
+.mobile-nav a span{
+ font-size:21px;
+}
+
+@media(max-width:900px){
+ .content{padding:20px}
+}
+
+@media(max-width:650px){
+ header{
+  padding:15px 17px;
+ }
+ .brand h1{
+  font-size:15px;
+ }
+ .brand p{
+  font-size:9px;
+  letter-spacing:1.2px;
+ }
+ .content{
+  padding:18px 13px 115px;
+ }
+ .page-heading{
+  align-items:flex-start;
+ }
+ .page-heading h2{
+  font-size:23px;
+ }
+ .card{
+  padding:19px;
+  border-radius:19px;
+ }
+ .stats{
+  gap:11px;
+ }
+ .stat{
+  padding:16px 13px;
+  border-radius:17px;
+ }
+ .stat strong{
+  font-size:24px;
+ }
+ .mobile-nav{
+  padding-top:12px;
+ }
+}
+
 </style>
 </head>
 
