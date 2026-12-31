@@ -249,6 +249,144 @@ footer {
   .steps {grid-template-columns:1fr 1fr}
   .section h2 {font-size:25px}
 }
+  
+/* =================================
+   DRS PREMIUM DOCTOR REGISTRATION
+================================= */
+
+#doctor-register {
+  max-width: 900px;
+}
+
+#doctor-register .feature {
+  padding: 35px;
+  border: 1px solid #dceae5;
+  border-radius: 24px;
+  box-shadow: 0 18px 55px rgba(8,47,61,.08);
+}
+
+#doctorRegistrationForm {
+  width: 100%;
+}
+
+#doctorRegistrationForm h2 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+#doctorRegistrationForm h3 {
+  color: var(--navy);
+  margin-top: 28px;
+}
+
+#doctorRegistrationForm label {
+  display: block;
+  width: 100%;
+  margin: 20px 0 8px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#doctorRegistrationForm input,
+#doctorRegistrationForm select,
+#doctorRegistrationForm textarea {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  border: 1px solid #dce8e4;
+  border-radius: 12px;
+  background: #fbfdfc;
+  color: var(--ink);
+  font-size: 15px;
+  font-family: inherit;
+}
+
+#doctorRegistrationForm textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+#doctorRegistrationForm input:focus,
+#doctorRegistrationForm select:focus,
+#doctorRegistrationForm textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px #079b8318;
+  background: white;
+}
+
+#doctorRegistrationForm .subpanel {
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid #dceae5;
+  border-radius: 16px;
+  background: #f5faf8;
+}
+
+#doctorRegistrationForm .subpanel h3 {
+  margin-top: 0;
+}
+
+#doctorRegistrationForm hr {
+  border: 0;
+  border-top: 1px solid #e2ece7;
+  margin: 28px 0;
+}
+
+#doctorRegistrationForm button {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 14px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(120deg,#087e70,#079b83);
+  color: white;
+  font-weight: 750;
+  letter-spacing: .5px;
+  cursor: pointer;
+}
+
+#doctorRegistrationForm button[type="submit"] {
+  margin-top: 28px;
+  background: linear-gradient(120deg,#082f3d,#087e70);
+}
+
+#doctorRegistrationForm #doctorRegistrationFee {
+  padding: 18px;
+  margin-top: 25px;
+  border-radius: 13px;
+  background: #edf7f3;
+  color: var(--navy);
+}
+
+#doctorRegistrationForm .subpanel input[readonly] {
+  background: #eaf3f0;
+  font-weight: 700;
+}
+
+@media(max-width:750px) {
+  #doctor-register {
+    width: 92%;
+    margin: 35px auto;
+  }
+
+  #doctor-register .feature {
+    padding: 22px 17px;
+  }
+
+  #doctorRegistrationForm h2 {
+    font-size: 23px;
+  }
+
+  #doctorRegistrationForm label {
+    margin-top: 17px;
+  }
+}
+
 </style>
 </head>
 
