@@ -1925,15 +1925,113 @@ function renderPurchaseHistory() {
    <td>${Number(p.item_count||0)}</td>
    <td><strong>₹${Number(p.total||0).toFixed(2)}</strong></td>
    <td>
- <button type="button" class="small-btn"
-  onclick="viewPurchaseDetails('${esc(p.id)}')">
-  VIEW DETAILS
- </button>
-</td>
+    <button type="button" class="small-btn"
+     onclick="viewPurchaseDetails('${esc(p.id)}')">
+     VIEW DETAILS
+    </button>
+
+    <button type="button" class="small-btn"
+     onclick="triggerPurchaseInvoiceUpload('${esc(p.id)}')">
+     UPLOAD INVOICE
+    </button>
+
+    ${p.invoice_file_name ? `
+     <button type="button" class="small-btn"
+      onclick="viewPurchaseInvoice('${esc(p.id)}')">
+      VIEW INVOICE
+     </button>
+    ` : ""}
+   </td>
   </tr>
  `).join("");
 }
 
+ function triggerPurchaseInvoiceUpload(purchaseId) {
+ const old=document.getElementById("purchaseInvoiceFileInput");
+ if(old) old.remove();
+
+ const input=document.createElement("input");
+ input.type="file";
+ input.accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png";
+ input.style.display="none";
+ input.id="purchaseInvoiceFileInput";
+
+ input.onchange=async()=>{
+  const file=input.files?.[0];
+  if(!file) return;
+
+  if(file.size>5*1024*1024) {
+   msg("Maximum invoice file size is 5 MB");
+   return;
+  }
+
+  const form=new FormData();
+  form.append("file",file);
+
+  try {
+   const response=await fetch(
+    "/api/purchases/"+encodeURIComponent(purchaseId)+"/upload-invoice",
+    {
+     method:"POST",
+     credentials:"same-origin",
+     body:form
+    }
+   );
+
+   let data={};
+   try{data=await response.json()}catch{}
+
+   if(!response.ok) {
+    throw Error(data.error||"Upload failed");
+   }
+
+   msg("Distributor invoice uploaded successfully");
+   await loadPurchaseHistory();
+
+  }catch(e){
+   msg("Invoice upload failed: "+e.message);
+  }finally{
+   input.remove();
+  }
+ };
+
+ document.body.appendChild(input);
+ input.click();
+}
+
+async function viewPurchaseInvoice(purchaseId) {
+ const newTab=window.open("about:blank","_blank");
+
+ if(!newTab) {
+  msg("Please allow pop-ups to view invoice");
+  return;
+ }
+
+ try {
+  const response=await fetch(
+   "/api/purchases/"+encodeURIComponent(purchaseId)+"/invoice",
+   {credentials:"same-origin"}
+  );
+
+  if(!response.ok) {
+   let data={};
+   try{data=await response.json()}catch{}
+   throw Error(data.error||"Invoice could not open");
+  }
+
+  const blob=await response.blob();
+  const url=URL.createObjectURL(blob);
+
+  newTab.location.href=url;
+
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+ }catch(e){
+  newTab.close();
+  msg("View invoice failed: "+e.message);
+ }
+}
+ 
 /* END DRS PURCHASE REGISTER */
 
  /* DRS PURCHASE INVOICE DETAIL VIEW */
