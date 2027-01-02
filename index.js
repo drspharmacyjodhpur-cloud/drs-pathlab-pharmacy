@@ -1267,6 +1267,166 @@ if (p === "/api/customer/consultation-bookings" && method === "POST") {
 
     return json({ ok: true, id: sid }, 201, origin);
   }
+  /* DRS DISTRIBUTOR INVOICE OCR SCAN */
+
+if (p === "/api/purchases/scan-invoice" && method === "POST") {
+  if (u.role !== "admin") {
+    return json({error:"Admin access required"},403,origin);
+  }
+
+  if (!env.AI || !env.PURCHASE_BUCKET) {
+    return json({error:"AI or private storage unavailable"},503,origin);
+  }
+
+  const form = await req.formData();
+  const file = form.get("file");
+
+  if (!file || typeof file.arrayBuffer !== "function") {
+    return json({error:"Invoice file required"},400,origin);
+  }
+
+  const allowed = [
+    "application/pdf",
+    "image/jpeg",
+    "image/png"
+  ];
+
+  if (!allowed.includes(file.type)) {
+    return json({error:"Only PDF, JPG and PNG files allowed"},400,origin);
+  }
+
+  if (file.size <= 0 || file.size > 4 * 1024 * 1024) {
+    return json({error:"Maximum scan file size is 4 MB"},400,origin);
+  }
+
+  try {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+
+    // Verify actual file signature
+    const isPDF =
+      bytes[0] === 0x25 && bytes[1] === 0x50 &&
+      bytes[2] === 0x44 && bytes[3] === 0x46;
+
+    const isJPG =
+      bytes[0] === 0xFF && bytes[1] === 0xD8 &&
+      bytes[2] === 0xFF;
+
+    const isPNG =
+      bytes[0] === 0x89 && bytes[1] === 0x50 &&
+      bytes[2] === 0x4E && bytes[3] === 0x47;
+
+    if (
+      (file.type === "application/pdf" && !isPDF) ||
+      (file.type === "image/jpeg" && !isJPG) ||
+      (file.type === "image/png" && !isPNG)
+    ) {
+      return json({error:"Invalid file format"},400,origin);
+    }
+
+    let binary = "";
+    const chunkSize = 0x8000;
+
+    for (let i=0; i<bytes.length; i+=chunkSize) {
+      binary += String.fromCharCode(
+        ...bytes.subarray(i,i+chunkSize)
+      );
+    }
+
+    const base64 = btoa(binary);
+
+    const draftKey =
+      "purchase-invoices/drafts/" + crypto.randomUUID();
+
+    await env.PURCHASE_BUCKET.put(
+      draftKey,
+      bytes,
+      {
+        httpMetadata:{contentType:file.type}
+      }
+    );
+
+    const media = file.type === "application/pdf"
+      ? {
+          documents:[{
+            content_type:"application/pdf",
+            base64
+          }]
+        }
+      : {
+          images:[{
+            content_type:file.type,
+            base64
+          }]
+        };
+
+    const result = await env.AI.run(
+      "@cf/cloudflare/clairic",
+      {
+        model:"clairic",
+        state:"Read this Indian pharmaceutical distributor purchase invoice. Extract only information visibly present. Do not guess missing values. For every product row include medicine name, batch, expiry, quantity, free quantity, rate, GST and HSN in one text entry.",
+        ...media,
+        reference_date:now().slice(0,10),
+        fields:{
+          invoice_number:{
+            type:"text",
+            instructions:"Supplier invoice number"
+          },
+          invoice_date:{
+            type:"date",
+            instructions:"Invoice issue date"
+          },
+          supplier_name:{
+            type:"text",
+            instructions:"Distributor or supplier legal name"
+          },
+          supplier_gstin:{
+            type:"text",
+            instructions:"Supplier GSTIN"
+          },
+          invoice_total:{
+            type:"number",
+            decimals:2,
+            instructions:"Final payable invoice total"
+          },
+          subtotal:{
+            type:"number",
+            decimals:2,
+            instructions:"Taxable subtotal before GST"
+          },
+          gst_total:{
+            type:"number",
+            decimals:2,
+            instructions:"Total GST amount"
+          },
+          item_rows:{
+            type:"list",
+            items:"text",
+            instructions:"Each medicine/product line separately. Include product name, batch number, expiry, quantity, free quantity, purchase rate, GST percentage and HSN. Preserve the printed values."
+          }
+        }
+      }
+    );
+
+    return json({
+      ok:true,
+      draft_key:draftKey,
+      file_name:String(file.name||"invoice").slice(0,180),
+      file_type:file.type,
+      file_size:file.size,
+      answers:result.answers||{},
+      usage:result.usage||null,
+      review_required:true
+    },200,origin);
+
+  } catch(e) {
+    console.error("DRS invoice OCR failed:",e);
+    return json({
+      error:"Invoice scan failed. Please enter invoice details manually."
+    },500,origin);
+  }
+}
+
+/* END DRS DISTRIBUTOR INVOICE OCR SCAN */
 /* DRS PRIVATE R2 INVOICE UPLOAD */
 
 if (p.startsWith("/api/purchases/") &&
