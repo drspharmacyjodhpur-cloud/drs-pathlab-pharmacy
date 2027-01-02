@@ -12,7 +12,9 @@ binding = "DB"
 database_name = "drs-pharmacy-db"
 database_id = "a57b490d-06c2-4552-a222-3ccdeffe11be"
 migrations_dir = "migrations"
-
+[[r2_buckets]]
+binding = "PURCHASE_BUCKET"
+bucket_name = "drs-purchase-invoices"
 [vars]
 BUSINESS_NAME = "DRS PATH LAB & PHARMACY"
 BUSINESS_PHONE = "9660073709"
