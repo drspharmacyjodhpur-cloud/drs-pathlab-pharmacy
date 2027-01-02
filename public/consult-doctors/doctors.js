@@ -20,39 +20,86 @@
     "₹" + Number(value || 0).toLocaleString("en-IN");
 
   
+
 function doctorCard(doctor) {
   const modes = [];
 
   if (Number(doctor.chat_enabled)) modes.push("Chat");
   if (Number(doctor.video_enabled)) modes.push("Video");
 
+  const photo = /^https:\/\//i.test(
+    String(doctor.profile_image_url || "")
+  )
+    ? escapeHTML(doctor.profile_image_url)
+    : "";
+
+  const avatar = photo
+    ? `<img class="doctor-profile-photo"
+         src="${photo}"
+         alt="${escapeHTML(doctor.full_name)}"
+         loading="lazy">`
+    : `<div class="doctor-profile-placeholder">🩺</div>`;
+
   return `
     <article class="feature doctor-card">
 
-      <div class="feature-icon">👨‍⚕️</div>
+      <div class="doctor-profile-top">
 
-      <h3>${escapeHTML(doctor.full_name)}</h3>
+        ${avatar}
 
-      <p><strong>${escapeHTML(doctor.qualification)}</strong></p>
+        <div class="doctor-profile-info">
+          <span class="doctor-verified">
+            ✓ DRS VERIFIED
+          </span>
 
-      <p>Specialty: ${escapeHTML(doctor.specialty)}</p>
+          <h3>${escapeHTML(doctor.full_name)}</h3>
 
-      <p>Experience: ${Number(doctor.experience_years || 0)} years</p>
+          <p class="doctor-qualification">
+            ${escapeHTML(doctor.qualification)}
+          </p>
+        </div>
 
-      ${doctor.bio ? `<p>${escapeHTML(doctor.bio)}</p>` : ""}
-
-      <div class="doctor-fees">
-        ${Number(doctor.chat_enabled)
-          ? `<p>💬 Chat fee: <strong>${fee(doctor.chat_fee)}</strong></p>`
-          : ""}
-        ${Number(doctor.video_enabled)
-          ? `<p>📹 Video fee: <strong>${fee(doctor.video_fee)}</strong></p>`
-          : ""}
       </div>
 
-      <p><strong>Available:</strong> ${modes.join(" / ") || "Not available"}</p>
+      <div class="doctor-specialty">
+        ${escapeHTML(doctor.specialty)}
+      </div>
 
-      <span class="status">DRS VERIFIED</span>
+      <div class="doctor-experience">
+        <span>PROFESSIONAL EXPERIENCE</span>
+        <strong>
+          ${Number(doctor.experience_years || 0)} Years
+        </strong>
+      </div>
+
+      ${doctor.bio ? `
+        <p class="doctor-bio">
+          ${escapeHTML(doctor.bio)}
+        </p>
+      ` : ""}
+
+      <div class="doctor-fees">
+
+        ${Number(doctor.chat_enabled) ? `
+          <div>
+            <span>💬 Chat Consultation</span>
+            <strong>${fee(doctor.chat_fee)}</strong>
+          </div>
+        ` : ""}
+
+        ${Number(doctor.video_enabled) ? `
+          <div>
+            <span>📹 Video Consultation</span>
+            <strong>${fee(doctor.video_fee)}</strong>
+          </div>
+        ` : ""}
+
+      </div>
+
+      <div class="doctor-availability">
+        <span>AVAILABLE CONSULTATION</span>
+        <strong>${escapeHTML(modes.join(" / ") || "Not available")}</strong>
+      </div>
 
       <button
         type="button"
@@ -63,12 +110,15 @@ function doctorCard(doctor) {
         data-video="${Number(doctor.video_enabled) ? "1" : "0"}"
         data-chat-fee="${Number(doctor.chat_fee || 0)}"
         data-video-fee="${Number(doctor.video_fee || 0)}">
+
         BOOK CONSULTATION →
+
       </button>
 
     </article>
   `;
 }
+
 
 
 function openDoctorBooking(button) {
