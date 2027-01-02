@@ -693,6 +693,48 @@ async function handle(req, env, origin) {
 
     return json({ ok: true, customer }, 200, origin);
   }
+  
+
+  /* CUSTOMER MY DOCTOR - PRIVATE CONSULTATION HISTORY */
+
+  if (p === "/api/customer/my-doctor" && method === "GET") {
+    const customer = await currentCustomer(req, env);
+
+    if (!customer) {
+      return json({
+        error: "Customer login required"
+      }, 401, origin);
+    }
+
+    const result = await env.DB.prepare(`
+      SELECT
+        cb.id AS booking_id,
+        cb.doctor_id,
+        cb.consultation_mode,
+        cb.appointment_at,
+        cb.consultation_fee,
+        cb.payment_status,
+        cb.booking_status,
+        cb.created_at,
+        d.full_name,
+        d.qualification,
+        d.specialty,
+        d.experience_years,
+        d.profile_image_url
+      FROM consultation_bookings cb
+      INNER JOIN doctors d
+        ON d.id = cb.doctor_id
+      WHERE cb.customer_id = ?
+      ORDER BY cb.created_at DESC
+      LIMIT 100
+    `).bind(customer.id).all();
+
+    return json({
+      ok: true,
+      total: result.results.length,
+      items: result.results
+    }, 200, origin);
+  }
 
   /* CUSTOMER LOGOUT */
 
