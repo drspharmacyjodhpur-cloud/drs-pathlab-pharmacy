@@ -1369,7 +1369,7 @@ async function medicines(){
     <td>₹${Number(m.selling_price||0).toFixed(2)}</td>
     <td>
      <button type="button" class="small-btn"
-      onclick="openStockEdit(${JSON.stringify(m.id)})">
+      onclick="openStockEdit('${esc(m.id)}')">
       EDIT
      </button>
     </td>
