@@ -1789,8 +1789,42 @@ if (
         ));
       }
 
-      // Save purchase line including free quantity.
-      stmts.push(env.DB.prepare(`
+          // Move original invoice from draft to permanent private R2 storage.
+    try {
+      if (invoiceDraftObject && invoiceFinalKey) {
+        await env.PURCHASE_BUCKET.put(
+          invoiceFinalKey,
+          invoiceDraftObject.body,
+          {
+            httpMetadata: {
+              contentType: invoiceFileType
+            }
+          }
+        );
+      }
+
+      // Save purchase, items and stock updates together.
+      await env.DB.batch(stmts);
+
+    } catch (e) {
+      // Remove final invoice if purchase database save fails.
+      if (invoiceFinalKey) {
+        try {
+          await env.PURCHASE_BUCKET.delete(invoiceFinalKey);
+        } catch (_) {}
+      }
+
+      throw e;
+    }
+
+    // Delete temporary draft only after successful purchase save.
+    if (invoiceDraftKey && invoiceDraftObject) {
+      try {
+        await env.PURCHASE_BUCKET.delete(invoiceDraftKey);
+      } catch (e) {
+        console.error("Invoice draft cleanup failed:", e);
+      }
+    }
         INSERT INTO purchase_items(
           id,purchase_id,medicine_id,quantity,
           purchase_price,gst_rate,line_total,free_quantity,pack
