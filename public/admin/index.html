@@ -1007,6 +1007,45 @@ td,th{
   </div>
  </div>
 
+ <!-- DRS DISTRIBUTOR INVOICE SCANNER -->
+<div class="subpanel" id="purchaseInvoiceScanner">
+  <h3>📄 Upload Distributor Invoice</h3>
+  <p class="note">
+    Upload PDF or take a clear photo. AI will read the invoice.
+    Verify all details before saving stock.
+  </p>
+
+  <label>Select Invoice (PDF / JPG / PNG)</label>
+  <input
+    type="file"
+    id="purchaseScanFile"
+    accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+  >
+
+  <button
+    type="button"
+    class="wide"
+    id="purchaseScanButton"
+    onclick="scanPurchaseInvoice()"
+  >
+    🔍 SCAN INVOICE
+  </button>
+
+  <div id="purchaseScanStatus" class="note"></div>
+
+  <div id="purchaseScanResults" class="hidden">
+    <h3>Extracted Invoice Details</h3>
+    <div id="purchaseScanSummary"></div>
+    <h3>Detected Product Rows</h3>
+    <div id="purchaseScanItems"></div>
+    <p class="note">
+      AI results may be incomplete. Verify invoice values and enter
+      missing information manually before saving.
+    </p>
+  </div>
+</div>
+<!-- END DRS DISTRIBUTOR INVOICE SCANNER -->
+ 
  <div id="supplierForm" class="subpanel hidden">
   <h3>＋ Register New Supplier</h3>
   <p class="note">Save supplier details to your supplier database.</p>
@@ -1303,7 +1342,115 @@ function msg(t,ok=false){
  box.style.display="block";
  window.scrollTo({top:0,behavior:"smooth"});
 }
+let purchaseInvoiceDraftKey = null;
 
+async function scanPurchaseInvoice() {
+  const input=$("purchaseScanFile");
+  const file=input.files?.[0];
+
+  if(!file) {
+    msg("Please select an invoice file first.");
+    return;
+  }
+
+  const button=$("purchaseScanButton");
+  const status=$("purchaseScanStatus");
+  const results=$("purchaseScanResults");
+
+  if(file.size>4*1024*1024) {
+    msg("Maximum scan file size is 4 MB.");
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="SCANNING INVOICE...";
+  status.textContent="Uploading and reading invoice. Please wait.";
+  results.classList.add("hidden");
+
+  try {
+    const form=new FormData();
+    form.append("file",file);
+
+    const response=await fetch(
+      "/api/purchases/scan-invoice",
+      {
+        method:"POST",
+        credentials:"same-origin",
+        body:form
+      }
+    );
+
+    const data=await response.json();
+
+    if(!response.ok) {
+      throw Error(data.error||"Invoice scan failed");
+    }
+
+    purchaseInvoiceDraftKey=data.draft_key;
+
+    const answers=data.answers||{};
+
+    const value=(key)=>{
+      const field=answers[key];
+      return field && field.value!==null &&
+        field.value!==undefined ? field.value : "";
+    };
+
+    $("purchaseInvoice").value=value("invoice_number")||
+      $("purchaseInvoice").value;
+
+    $("purchaseDate").value=value("invoice_date")||
+      $("purchaseDate").value;
+
+    const summary=$("purchaseScanSummary");
+    summary.innerHTML="";
+
+    [
+      ["Supplier",value("supplier_name")],
+      ["GSTIN",value("supplier_gstin")],
+      ["Invoice Number",value("invoice_number")],
+      ["Invoice Date",value("invoice_date")],
+      ["Invoice Total",value("invoice_total")],
+      ["Taxable Subtotal",value("subtotal")],
+      ["GST Total",value("gst_total")]
+    ].forEach(([label,val])=>{
+      const row=document.createElement("p");
+      row.textContent=label+": "+(val||"Not detected — enter manually");
+      summary.appendChild(row);
+    });
+
+    const itemBox=$("purchaseScanItems");
+    itemBox.innerHTML="";
+
+    const rows=value("item_rows");
+
+    if(Array.isArray(rows)&&rows.length) {
+      rows.forEach((item,index)=>{
+        const row=document.createElement("div");
+        row.className="subpanel";
+        row.textContent=(index+1)+". "+String(item);
+        itemBox.appendChild(row);
+      });
+    } else {
+      itemBox.textContent=
+        "Product rows could not be read. Please enter them manually.";
+    }
+
+    results.classList.remove("hidden");
+    status.textContent=
+      "Scan complete. Please verify all extracted values.";
+
+  } catch(e) {
+    purchaseInvoiceDraftKey=null;
+    status.textContent=
+      "Scan failed: "+e.message+
+      ". Please enter invoice details manually.";
+  } finally {
+    button.disabled=false;
+    button.textContent="🔍 SCAN INVOICE";
+  }
+}
+ 
 async function api(p,o={}){
  const r=await fetch(p,{
   credentials:"same-origin",
