@@ -326,13 +326,66 @@ container.addEventListener("click", event => {
       const data = await response.json();
       const doctors = Array.isArray(data.items) ? data.items : [];
 
-      if (!doctors.length) {
-        if (status) {
-          status.textContent =
-            "No approved doctor profiles are available yet. Please check again later.";
-        }
-        return;
-      }
+      
+if (!doctors.length) {
+
+  if (status) {
+    status.textContent = "DRS VERIFIED DOCTOR NETWORK";
+  }
+
+  container.innerHTML = `
+    <div class="doctor-empty-card">
+
+      <div class="doctor-empty-icon">🩺</div>
+
+      <span class="doctor-empty-badge">
+        DRS CONSULT NETWORK
+      </span>
+
+      <h3>Your Healthcare Connection Starts Here</h3>
+
+      <p>
+        DRS is onboarding registered medical professionals.
+        Doctor profiles will appear here after verification
+        and approval by our team.
+      </p>
+
+      <div class="doctor-empty-features">
+
+        <div>
+          <span>✓</span>
+          Verified Doctor Profiles
+        </div>
+
+        <div>
+          <span>✓</span>
+          Transparent Consultation Fees
+        </div>
+
+        <div>
+          <span>✓</span>
+          Patient Booking History
+        </div>
+
+      </div>
+
+      <a href="#doctor-register"
+         class="btn btn-white doctor-register-cta"
+         onclick="document.getElementById('doctor-register').style.display='block';">
+        JOIN DRS DOCTOR NETWORK →
+      </a>
+
+      <small>
+        Doctor registration is subject to professional
+        credential verification and approval.
+      </small>
+
+    </div>
+  `;
+
+  return;
+}
+
 
       container.innerHTML = doctors.map(doctorCard).join("");
 
