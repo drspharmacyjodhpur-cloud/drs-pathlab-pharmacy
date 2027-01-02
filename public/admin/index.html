@@ -2077,10 +2077,12 @@ function renderPurchaseHistory() {
      VIEW DETAILS
     </button>
 
-    <button type="button" class="small-btn"
-     onclick="triggerPurchaseInvoiceUpload('${esc(p.id)}')">
-     UPLOAD INVOICE
-    </button>
+    ${p.invoice_file_name ? `
+ <button type="button" class="small-btn"
+  onclick="viewPurchaseInvoice('${esc(p.id)}')">
+  VIEW INVOICE
+ </button>
+` : ""}
 
     ${p.invoice_file_name ? `
      <button type="button" class="small-btn"
