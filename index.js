@@ -1366,6 +1366,72 @@ if (p === "/api/purchases" && method === "GET") {
   }, 200, origin);
 }
 
+/* PURCHASE INVOICE DETAILS */
+
+if (p.startsWith("/api/purchases/") && method === "GET") {
+  const purchaseId = decodeURIComponent(
+    p.slice("/api/purchases/".length)
+  );
+
+  if (!purchaseId || purchaseId.includes("/")) {
+    return json({ error: "Invalid purchase ID" }, 400, origin);
+  }
+
+  const purchase = await env.DB.prepare(`
+    SELECT
+      p.id,
+      p.invoice_no,
+      p.purchase_date,
+      p.total,
+      p.notes,
+      p.created_at,
+      p.discount,
+      p.gross_total,
+      p.gst_total,
+      p.taxable_total,
+      s.name AS supplier_name,
+      s.phone AS supplier_phone,
+      s.gstin AS supplier_gstin,
+      s.address AS supplier_address
+    FROM purchases p
+    LEFT JOIN suppliers s ON s.id = p.supplier_id
+    WHERE p.id = ?
+    LIMIT 1
+  `).bind(purchaseId).first();
+
+  if (!purchase) {
+    return json({ error: "Purchase invoice not found" }, 404, origin);
+  }
+
+  const result = await env.DB.prepare(`
+    SELECT
+      pi.id,
+      pi.medicine_id,
+      m.name AS medicine_name,
+      m.batch_no,
+      m.expiry,
+      m.hsn,
+      pi.quantity,
+      pi.free_quantity,
+      pi.purchase_price,
+      pi.gst_rate,
+      pi.line_total,
+      pi.pack
+    FROM purchase_items pi
+    LEFT JOIN medicines m ON m.id = pi.medicine_id
+    WHERE pi.purchase_id = ?
+    ORDER BY pi.rowid ASC
+  `).bind(purchaseId).all();
+
+  return json({
+    ok: true,
+    purchase,
+    items: result.results
+  }, 200, origin);
+}
+
+/* END PURCHASE INVOICE DETAILS */
+  
 /* END PURCHASE HISTORY */
   /* CREATE INVOICE */
 
