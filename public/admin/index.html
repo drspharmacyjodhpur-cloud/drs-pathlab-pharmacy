@@ -969,8 +969,13 @@ td,th{
   <table>
    <thead>
     <tr>
-     <th>Product</th><th>Category</th><th>Batch</th>
-     <th>Expiry</th><th>Quantity</th><th>Sell Price</th>
+     <th>Product</th>
+<th>Category</th>
+<th>Batch</th>
+<th>Expiry</th>
+<th>Quantity</th>
+<th>Sell Price</th>
+<th>Action</th>
     </tr>
    </thead>
    <tbody id="rows">
@@ -1354,6 +1359,7 @@ async function medicines(){
     ?"Baby Care - "+(m.subcategory||"")
     :"Medicine";
    const qty=Number(m.quantity||0);
+
    return `<tr>
     <td><b>${esc(m.name)}</b></td>
     <td>${esc(display)}</td>
@@ -1361,11 +1367,138 @@ async function medicines(){
     <td>${esc(m.expiry)}</td>
     <td><span class="badge-stock ${qty<=Number(m.reorder_level||0)?"badge-low":""}">${qty}</span></td>
     <td>₹${Number(m.selling_price||0).toFixed(2)}</td>
+    <td>
+     <button type="button" class="small-btn"
+      onclick="openStockEdit(${JSON.stringify(m.id)})">
+      EDIT
+     </button>
+    </td>
    </tr>`;
-  }).join("")||'<tr><td colspan="6">No products found</td></tr>';
+  }).join("")||'<tr><td colspan="7">No products found</td></tr>';
+
  }catch(e){msg(e.message)}
 }
 
+ /* DRS STOCK EDIT MANAGEMENT */
+
+function openStockEdit(mid){
+ const m=medicineCache.find(x=>String(x.id)===String(mid));
+ if(!m)return;
+
+ $("stockEditModal")?.remove();
+
+ const modal=document.createElement("div");
+ modal.id="stockEditModal";
+ modal.style.cssText=
+  "position:fixed;inset:0;z-index:99999;background:#071b32bb;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;";
+
+ modal.innerHTML=`
+  <div style="background:white;width:100%;max-width:650px;max-height:90vh;overflow:auto;border-radius:22px;padding:22px;color:#15304f;">
+   <h2 style="margin-top:0">Edit Stock / Product</h2>
+   <p style="color:#718096">Update product and batch information.</p>
+
+   <input type="hidden" id="stockEditId">
+
+   <label>Product Name</label>
+   <input id="seName">
+
+   <label>Batch Number</label>
+   <input id="seBatch">
+
+   <label>Expiry Date</label>
+   <input id="seExpiry" type="date">
+
+   <label>Available Quantity</label>
+   <input id="seQty" type="number" min="0">
+
+   <label>Purchase Price ₹</label>
+   <input id="sePurchase" type="number" min="0" step="0.01">
+
+   <label>Selling Price ₹</label>
+   <input id="seSelling" type="number" min="0" step="0.01">
+
+   <label>MRP ₹</label>
+   <input id="seMrp" type="number" min="0" step="0.01">
+
+   <label>GST %</label>
+   <input id="seGst" type="number" min="0" max="100" step="0.01">
+
+   <label>Reorder Level</label>
+   <input id="seReorder" type="number" min="0">
+
+   <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+    <button type="button" class="wide" onclick="saveStockEdit()">
+     SAVE CHANGES
+    </button>
+    <button type="button" class="outline" onclick="closeStockEdit()">
+     CANCEL
+    </button>
+   </div>
+  </div>
+ `;
+
+ document.body.appendChild(modal);
+
+ $("stockEditId").value=m.id;
+ $("seName").value=m.name||"";
+ $("seBatch").value=m.batch_no||"";
+ $("seExpiry").value=m.expiry||"";
+ $("seQty").value=Number(m.quantity||0);
+ $("sePurchase").value=Number(m.purchase_price||0);
+ $("seSelling").value=Number(m.selling_price||0);
+ $("seMrp").value=Number(m.mrp||0);
+ $("seGst").value=Number(m.gst_rate||0);
+ $("seReorder").value=Number(m.reorder_level||0);
+}
+
+function closeStockEdit(){
+ $("stockEditModal")?.remove();
+}
+
+async function saveStockEdit(){
+ const id=$("stockEditId").value;
+
+ const b={
+  name:$("seName").value.trim(),
+  batch_no:$("seBatch").value.trim(),
+  expiry:$("seExpiry").value,
+  quantity:Number($("seQty").value),
+  purchase_price:Number($("sePurchase").value),
+  selling_price:Number($("seSelling").value),
+  mrp:Number($("seMrp").value),
+  gst_rate:Number($("seGst").value),
+  reorder_level:Number($("seReorder").value)
+ };
+
+ if(!b.name||!b.batch_no||!b.expiry){
+  msg("Product name, batch and expiry are required.");
+  return;
+ }
+
+ if(Object.values(b).some(v=>typeof v==="number"&&(!Number.isFinite(v)||v<0))||b.gst_rate>100){
+  msg("Please enter valid stock and price details.");
+  return;
+ }
+
+ try{
+  await api("/api/medicines/"+encodeURIComponent(id),{
+   method:"PATCH",
+   body:JSON.stringify(b)
+  });
+
+  closeStockEdit();
+  await medicines();
+  await dashboard();
+  await loadPurchaseMedicines();
+
+  msg("Stock updated successfully.",true);
+
+ }catch(e){
+  msg("Stock update failed: "+e.message);
+ }
+}
+
+/* END DRS STOCK EDIT MANAGEMENT */
 /* MEDICINE AUTOCOMPLETE: THREE LETTERS */
 async function searchMedicineName(){
  const q=$("mname").value.trim();
