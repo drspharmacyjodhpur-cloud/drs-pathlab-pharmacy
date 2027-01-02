@@ -412,6 +412,313 @@ footer {
   padding: 32px 25px;
 }
  
+/* =========================================
+   DRS CONSULT — PREMIUM LUXURY UI UPGRADE
+========================================= */
+
+:root {
+  --navy: #082f3d;
+  --teal: #079b83;
+  --green: #16816e;
+  --light: #f3f8f6;
+  --ink: #193d47;
+  --muted: #71858b;
+  --line: #e0ebe6;
+}
+
+body {
+  background: #f4f8f6;
+  font-family: Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.top {
+  padding: 13px 15px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+header {
+  padding: 20px 6%;
+  box-shadow: 0 5px 25px rgba(8,47,61,.04);
+}
+
+.brand img {
+  width: 58px;
+  height: 58px;
+}
+
+.brand strong {
+  font-size: 21px;
+  letter-spacing: -.5px;
+}
+
+.back {
+  padding: 13px 19px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8fcfa;
+}
+
+.hero {
+  position: relative;
+  min-height: 450px;
+  padding: 65px;
+  border-radius: 30px;
+  box-shadow: 0 25px 65px rgba(8,47,61,.16);
+  background:
+    radial-gradient(circle at 85% 18%, rgba(71,215,177,.25), transparent 32%),
+    radial-gradient(circle at 70% 100%, rgba(7,155,131,.30), transparent 35%),
+    linear-gradient(125deg,#052b39 0%,#075b59 55%,#078b78 100%);
+}
+
+.hero h1 {
+  font-size: clamp(40px,6vw,68px);
+  letter-spacing: -2px;
+  line-height: 1.08;
+}
+
+.hero p {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.hero-icon {
+  font-size: 145px;
+  filter: drop-shadow(0 15px 20px rgba(0,0,0,.18));
+}
+
+.btn {
+  min-height: 49px;
+  padding: 16px 23px;
+  border-radius: 12px;
+  letter-spacing: .4px;
+  transition: .25s ease;
+}
+
+.btn-white {
+  box-shadow: 0 8px 22px rgba(0,0,0,.12);
+}
+
+.btn-white:hover {
+  transform: translateY(-3px);
+}
+
+.btn-outline:hover {
+  background: white;
+  color: var(--navy);
+}
+
+.section {
+  margin: 75px auto;
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+}
+
+.section h2 {
+  font-size: clamp(27px,4vw,36px);
+  letter-spacing: -.7px;
+}
+
+.sub {
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.features {
+  gap: 22px;
+}
+
+.feature {
+  padding: 30px;
+  border-radius: 22px;
+  border: 1px solid #e1ece7;
+  box-shadow: 0 12px 35px rgba(8,47,61,.045);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.feature:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(8,47,61,.09);
+}
+
+.feature-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: #eaf7f2;
+  font-size: 27px;
+}
+
+.feature h3 {
+  font-size: 20px;
+  letter-spacing: -.3px;
+}
+
+.feature p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.status {
+  padding: 9px 14px;
+  font-size: 10px;
+  letter-spacing: .5px;
+  border-radius: 30px;
+}
+
+.doctor-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.doctor-card .status {
+  background: #e8f7ef;
+  color: #087e58;
+}
+
+.doctor-card .book-doctor-btn {
+  width: 100%;
+  margin-top: 18px;
+  border: 0;
+  background: linear-gradient(120deg,#082f3d,#079b83);
+  color: white;
+  cursor: pointer;
+}
+
+.doctor-fees {
+  margin: 18px 0;
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: #f3f9f6;
+}
+
+.doctor-fees p {
+  margin: 7px 0;
+}
+
+.empty {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 12px 35px rgba(8,47,61,.04);
+}
+
+.step {
+  padding: 25px;
+  border: 1px solid #e2eee8;
+  border-radius: 19px;
+  background: linear-gradient(145deg,#f0f8f4,#e8f5ef);
+}
+
+.step b {
+  font-size: 27px;
+}
+
+.cta {
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 85% 10%,#16816e,transparent 38%),
+    linear-gradient(120deg,#062b37,#075a55);
+  box-shadow: 0 20px 50px rgba(8,47,61,.13);
+}
+
+footer {
+  padding: 35px 6%;
+  letter-spacing: .2px;
+}
+
+@media(max-width:750px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  .brand img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand strong {
+    font-size: 17px;
+  }
+
+  .brand small {
+    font-size: 9px;
+  }
+
+  .back {
+    font-size: 11px;
+    padding: 10px;
+  }
+
+  .hero {
+    width: 92%;
+    padding: 35px 25px;
+    border-radius: 24px;
+    min-height: 0;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+    letter-spacing: -1.2px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    text-align: center;
+  }
+
+  .section {
+    width: 92%;
+    margin: 55px auto;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .feature {
+    padding: 25px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .step {
+    padding: 18px;
+  }
+
+  .cta {
+    padding: 28px 20px;
+  }
+}
+
+@media(max-width:390px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 37px;
+  }
+}
+
 </style>
 </head>
 
