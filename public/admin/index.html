@@ -1361,6 +1361,7 @@ function msg(t,ok=false){
 }
 let purchaseInvoiceDraftKey = null;
 
+
 async function scanPurchaseInvoice() {
   const input=$("purchaseScanFile");
   const file=input.files?.[0];
@@ -1388,14 +1389,11 @@ async function scanPurchaseInvoice() {
     const form=new FormData();
     form.append("file",file);
 
-    const response=await fetch(
-      "/api/purchases/scan-invoice",
-      {
-        method:"POST",
-        credentials:"same-origin",
-        body:form
-      }
-    );
+    const response=await fetch("/api/purchases/scan-invoice",{
+      method:"POST",
+      credentials:"same-origin",
+      body:form
+    });
 
     const data=await response.json();
 
@@ -1409,15 +1407,17 @@ async function scanPurchaseInvoice() {
 
     const value=(key)=>{
       const field=answers[key];
-      return field && field.value!==null &&
-        field.value!==undefined ? field.value : "";
+      return field&&field.value!==null&&field.value!==undefined
+        ?field.value:"";
     };
 
-    $("purchaseInvoice").value=value("invoice_number")||
-      $("purchaseInvoice").value;
+    $("purchaseInvoice").value=
+      value("invoice_number")||$("purchaseInvoice").value;
 
-    $("purchaseDate").value=value("invoice_date")||
-      $("purchaseDate").value;
+    const invoiceDate=String(value("invoice_date")||"");
+    if(/^\d{4}-\d{2}-\d{2}$/.test(invoiceDate)){
+      $("purchaseDate").value=invoiceDate;
+    }
 
     const summary=$("purchaseScanSummary");
     summary.innerHTML="";
@@ -1441,32 +1441,124 @@ async function scanPurchaseInvoice() {
 
     const rows=value("item_rows");
 
-    if(Array.isArray(rows)&&rows.length) {
+    if(Array.isArray(rows)&&rows.length){
       rows.forEach((item,index)=>{
-        const row=document.createElement("div");
-        row.className="subpanel";
-        row.textContent=(index+1)+". "+String(item);
-        itemBox.appendChild(row);
+        const raw=typeof item==="string"
+          ?item
+          :(item?.value||JSON.stringify(item));
+
+        const panel=document.createElement("div");
+        panel.className="subpanel";
+        panel.style.marginBottom="14px";
+
+        panel.innerHTML=`
+          <h3>Detected Item ${index+1}</h3>
+
+          <label>Medicine / Product Name *</label>
+          <input data-scan-field="name" value="${esc(raw)}">
+
+          <div class="grid">
+            <div>
+              <label>Batch Number *</label>
+              <input data-scan-field="batch" placeholder="Enter batch">
+            </div>
+            <div>
+              <label>Expiry *</label>
+              <input data-scan-field="expiry" type="date">
+            </div>
+            <div>
+              <label>Quantity *</label>
+              <input data-scan-field="quantity" type="number" min="1">
+            </div>
+            <div>
+              <label>Free Quantity</label>
+              <input data-scan-field="free" type="number" min="0" value="0">
+            </div>
+            <div>
+              <label>Purchase Rate ₹ *</label>
+              <input data-scan-field="rate" type="number" min="0" step="0.01">
+            </div>
+            <div>
+              <label>GST %</label>
+              <input data-scan-field="gst" type="number" min="0" max="100" value="0">
+            </div>
+            <div>
+              <label>HSN</label>
+              <input data-scan-field="hsn" placeholder="HSN code">
+            </div>
+          </div>
+
+          <button type="button" class="wide"
+            data-scan-add="${index}">
+            ADD THIS ITEM TO INVOICE
+          </button>
+        `;
+
+        itemBox.appendChild(panel);
+
+        panel.querySelector("[data-scan-add]").addEventListener("click",()=>{
+          const get=(key)=>
+            panel.querySelector('[data-scan-field="'+key+'"]').value.trim();
+
+          const name=get("name");
+          const batch=get("batch");
+          const expiry=get("expiry");
+          const quantity=Number(get("quantity"));
+          const free=Number(get("free")||0);
+          const rate=Number(get("rate"));
+          const gst=Number(get("gst")||0);
+
+          if(!name||!batch||!expiry||!Number.isInteger(quantity)||quantity<=0||
+             !Number.isFinite(rate)||rate<0||free<0||gst<0||gst>100){
+            msg("Please verify product name, batch, expiry, quantity, rate and GST.");
+            return;
+          }
+
+          purchaseItems.push({
+            name,
+            generic_name:"",
+            manufacturer:"",
+            batch_no:batch,
+            expiry,
+            hsn:get("hsn"),
+            pack:"",
+            category:"MEDICINE",
+            subcategory:"",
+            drug_schedule:"",
+            requires_prescription:0,
+            selling_price:0,
+            reorder_level:0,
+            quantity,
+            free_quantity:free,
+            purchase_price:rate,
+            gst_rate:gst
+          });
+
+          renderPurchaseItems();
+          panel.remove();
+
+          msg("Verified item added to purchase invoice.",true);
+        });
       });
-    } else {
+    }else{
       itemBox.textContent=
         "Product rows could not be read. Please enter them manually.";
     }
 
     results.classList.remove("hidden");
     status.textContent=
-      "Scan complete. Please verify all extracted values.";
+      "Scan complete. Review every field and add verified items.";
 
-  } catch(e) {
+  }catch(e){
     purchaseInvoiceDraftKey=null;
-    status.textContent=
-      "Scan failed: "+e.message+
+    status.textContent="Scan failed: "+e.message+
       ". Please enter invoice details manually.";
-  } finally {
+  }finally{
     button.disabled=false;
     button.textContent="🔍 SCAN INVOICE";
   }
 }
+
  
 async function api(p,o={}){
  const r=await fetch(p,{
