@@ -1272,7 +1272,9 @@ if (p === "/api/customer/consultation-bookings" && method === "POST") {
 if (p.startsWith("/api/purchases/") &&
     p.endsWith("/upload-invoice") &&
     method === "POST") {
-
+  if (u.role !== "admin") {
+    return json({error:"Admin access required"},403,origin);
+  }
   if (!env.PURCHASE_BUCKET) {
     return json({error:"Private storage unavailable"},503,origin);
   }
