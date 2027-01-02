@@ -1147,10 +1147,11 @@ td,th{
    <thead>
     <tr>
      <th>DATE</th>
-     <th>INVOICE NO.</th>
-     <th>DISTRIBUTOR</th>
-     <th>ITEMS</th>
-     <th>TOTAL</th>
+<th>INVOICE NO.</th>
+<th>DISTRIBUTOR</th>
+<th>ITEMS</th>
+<th>TOTAL</th>
+<th>ACTION</th>
     </tr>
    </thead>
 
@@ -1923,11 +1924,131 @@ function renderPurchaseHistory() {
    <td>${esc(p.supplier_name||"Supplier not linked")}</td>
    <td>${Number(p.item_count||0)}</td>
    <td><strong>₹${Number(p.total||0).toFixed(2)}</strong></td>
+   <td>
+ <button type="button" class="small-btn"
+  onclick="viewPurchaseDetails('${esc(p.id)}')">
+  VIEW DETAILS
+ </button>
+</td>
   </tr>
  `).join("");
 }
 
 /* END DRS PURCHASE REGISTER */
+
+ /* DRS PURCHASE INVOICE DETAIL VIEW */
+
+async function viewPurchaseDetails(purchaseId) {
+ try {
+  const d=await api(
+   "/api/purchases/"+encodeURIComponent(purchaseId)
+  );
+
+  const p=d.purchase;
+  const items=d.items||[];
+
+  $("purchaseDetailModal")?.remove();
+
+  const modal=document.createElement("div");
+  modal.id="purchaseDetailModal";
+  modal.style.cssText=
+   "position:fixed;inset:0;z-index:99999;background:#071b32bb;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto;";
+
+  modal.innerHTML=`
+   <div style="background:#fff;color:#17324f;width:100%;max-width:850px;max-height:92vh;overflow:auto;border-radius:20px;padding:22px">
+
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+     <div>
+      <span class="tag">DRS PURCHASE RECORD</span>
+      <h2 style="margin:8px 0">Purchase Invoice Details</h2>
+     </div>
+     <button type="button" class="outline"
+      onclick="closePurchaseDetails()">CLOSE</button>
+    </div>
+
+    <div class="grid">
+     <div>
+      <label>Invoice Number</label>
+      <strong>${esc(p.invoice_no||"-")}</strong>
+     </div>
+     <div>
+      <label>Purchase Date</label>
+      <strong>${esc(p.purchase_date||"-")}</strong>
+     </div>
+     <div>
+      <label>Distributor</label>
+      <strong>${esc(p.supplier_name||"Not linked")}</strong>
+     </div>
+     <div>
+      <label>Phone</label>
+      <strong>${esc(p.supplier_phone||"-")}</strong>
+     </div>
+     <div>
+      <label>GSTIN</label>
+      <strong>${esc(p.supplier_gstin||"-")}</strong>
+     </div>
+     <div>
+      <label>Address</label>
+      <strong>${esc(p.supplier_address||"-")}</strong>
+     </div>
+    </div>
+
+    <h3>Medicine / Product Details</h3>
+
+    <div class="wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>Product</th>
+        <th>Batch</th>
+        <th>Expiry</th>
+        <th>Qty</th>
+        <th>Free</th>
+        <th>Rate</th>
+        <th>GST</th>
+        <th>Total</th>
+       </tr>
+      </thead>
+      <tbody>
+       ${items.map(x=>`
+        <tr>
+         <td>${esc(x.medicine_name||"Product unavailable")}</td>
+         <td>${esc(x.batch_no||"-")}</td>
+         <td>${esc(x.expiry||"-")}</td>
+         <td>${Number(x.quantity||0)}</td>
+         <td>${Number(x.free_quantity||0)}</td>
+         <td>₹${Number(x.purchase_price||0).toFixed(2)}</td>
+         <td>${Number(x.gst_rate||0)}%</td>
+         <td>₹${Number(x.line_total||0).toFixed(2)}</td>
+        </tr>
+       `).join("")}
+      </tbody>
+     </table>
+    </div>
+
+    <div style="text-align:right;margin-top:18px">
+     <span class="note">Invoice Total</span>
+     <h2>₹${Number(p.total||0).toFixed(2)}</h2>
+    </div>
+
+    <label>Notes</label>
+    <p>${esc(p.notes||"-")}</p>
+
+   </div>
+  `;
+
+  document.body.appendChild(modal);
+
+ }catch(e){
+  msg("Invoice details could not load: "+e.message);
+ }
+}
+
+function closePurchaseDetails(){
+ $("purchaseDetailModal")?.remove();
+}
+
+/* END DRS PURCHASE INVOICE DETAIL VIEW */
  
 /* PURCHASE SAVE */
 async function savePurchase(){
