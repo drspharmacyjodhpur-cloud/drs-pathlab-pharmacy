@@ -639,6 +639,11 @@ td,th{
  <div class="side-label">OPERATIONS</div>
  <a class="nav" href="#purchase"><span>📦</span>Purchase Entry</a>
  <a class="nav" href="#supplierPanel"><span>🏢</span>Suppliers</a>
+ <div class="side-label">DRS CONSULT</div>
+
+<a class="nav" href="#doctorManagement" onclick="loadAdminDoctors()">
+  <span>🩺</span>Doctor Management
+</a>
  <div class="side-label">ACCOUNT</div>
  <a class="nav" href="#dashboard"><span>👤</span><span id="sideWho">Admin</span></a>
  <button class="danger wide" onclick="logout()">Logout</button>
@@ -1116,7 +1121,88 @@ td,th{
   </table>
  </div>
 </section>
+<!-- DRS CONSULT DOCTOR MANAGEMENT -->
 
+<section id="doctorManagement" class="card section">
+
+  <div class="card-head">
+    <div>
+      <span class="tag">DRS CONSULT NETWORK</span>
+      <h2>🩺 Doctor Management</h2>
+      <p class="note">
+        Review doctor applications and manage verification status.
+      </p>
+    </div>
+
+    <button class="secondary small-btn"
+      onclick="loadAdminDoctors()">
+      ↻ Refresh Doctors
+    </button>
+  </div>
+
+  <div class="stats">
+
+    <div class="stat">
+      <div class="stat-top">Total Doctors</div>
+      <strong id="adminDoctorTotal">0</strong>
+    </div>
+
+    <div class="stat">
+      <div class="stat-top">Pending</div>
+      <strong id="adminDoctorPending">0</strong>
+    </div>
+
+    <div class="stat">
+      <div class="stat-top">Approved</div>
+      <strong id="adminDoctorApproved">0</strong>
+    </div>
+
+    <div class="stat">
+      <div class="stat-top">Rejected</div>
+      <strong id="adminDoctorRejected">0</strong>
+    </div>
+
+  </div>
+
+  <input
+    id="adminDoctorSearch"
+    class="search"
+    placeholder="Search doctor name, qualification or specialty..."
+    oninput="renderAdminDoctors()"
+  >
+
+  <div class="wrap">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Doctor</th>
+          <th>Qualification</th>
+          <th>Specialty</th>
+          <th>Registration</th>
+          <th>Experience</th>
+          <th>Fees</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="adminDoctorRows">
+        <tr>
+          <td colspan="8">Click Refresh Doctors to load applications.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <p class="note">
+    Note: Approval is subject to verification of the doctor's
+    professional registration and credentials.
+  </p>
+
+</section>
 <div class="footer">DRS PATH LAB &amp; PHARMACY · Premium Pharmacy ERP · Secure Administration</div>
 </section>
 </div>
