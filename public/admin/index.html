@@ -2531,12 +2531,14 @@ async function savePurchase(){
   const d=await api("/api/purchases",{
    method:"POST",
    body:JSON.stringify({
-    supplier_id:$("purchaseSupplier").value||null,
-    items:purchaseItems,
-    invoice_no:$("purchaseInvoice").value||"",
-    purchase_date:$("purchaseDate").value||new Date().toISOString().slice(0,10),
-    notes:$("purchaseNotes").value||""
-   })
+ supplier_id:$("purchaseSupplier").value||null,
+ items:purchaseItems,
+ invoice_no:$("purchaseInvoice").value||"",
+ purchase_date:$("purchaseDate").value||new Date().toISOString().slice(0,10),
+ notes:$("purchaseNotes").value||"",
+ invoice_draft_key:purchaseInvoiceDraftKey||null,
+ invoice_file_name:$("purchaseScanFile").files?.[0]?.name||""
+})
   });
 
   msg("Purchase saved successfully! Total: ₹"+Number(d.total||0).toFixed(2)+". Stock updated.",true);
