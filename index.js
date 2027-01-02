@@ -1332,7 +1332,41 @@ if (p === "/api/customer/consultation-bookings" && method === "POST") {
 
     return json({ ok: true, id: pid, total }, 201, origin);
   }
+/* PURCHASE HISTORY */
 
+if (p === "/api/purchases" && method === "GET") {
+  const result = await env.DB.prepare(`
+    SELECT
+      p.id,
+      p.invoice_no,
+      p.purchase_date,
+      p.total,
+      p.notes,
+      p.created_at,
+      p.discount,
+      p.gross_total,
+      p.gst_total,
+      p.taxable_total,
+      s.name AS supplier_name,
+      s.phone AS supplier_phone,
+      s.gstin AS supplier_gstin,
+      COUNT(pi.id) AS item_count
+    FROM purchases p
+    LEFT JOIN suppliers s ON s.id = p.supplier_id
+    LEFT JOIN purchase_items pi ON pi.purchase_id = p.id
+    GROUP BY p.id
+    ORDER BY p.purchase_date DESC, p.created_at DESC
+    LIMIT 500
+  `).all();
+
+  return json({
+    ok: true,
+    total: result.results.length,
+    items: result.results
+  }, 200, origin);
+}
+
+/* END PURCHASE HISTORY */
   /* CREATE INVOICE */
 
   if (p === "/api/invoices" && method === "POST") {
