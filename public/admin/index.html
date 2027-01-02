@@ -1072,78 +1072,95 @@ td,th{
   </div>
  </div>
 
- <div class="autocomplete">
-  <label>Medicine / Product Search *</label>
-  <input id="purchaseMedicineSearch" placeholder="Type at least 3 letters..." autocomplete="off">
-  <div id="purchaseSuggestions" class="suggestions"></div>
- </div>
- <p class="note">Only matching products appear after typing 3 letters.</p>
- <div id="purchaseSelected" class="selected-info hidden"></div>
+   <div class="subpanel">
+   <h3>📦 Purchase Medicine Items</h3>
+   <p class="note">Add all medicines from this distributor invoice before saving.</p>
 
- <!-- NEW BATCH FORM -->
- <div id="newPurchaseProduct" class="subpanel hidden">
-  <h3>＋ Create New Medicine / Product Batch</h3>
-  <p class="note">No matching product? Enter the new product details here.</p>
-
-  <div class="grid">
-   <div><label>Product Name *</label><input id="newPName"></div>
-   <div>
-    <label>Category</label>
-    <select id="newPCategory">
-     <option value="MEDICINE">Medicine</option>
-     <option value="BABY_CARE">Baby Care</option>
-    </select>
+   <div class="autocomplete">
+    <label>Search Existing Medicine</label>
+    <input id="purchaseMedicineSearch" placeholder="Type medicine name..." autocomplete="off">
+    <div id="purchaseSuggestions" class="suggestions"></div>
    </div>
-   <div><label>Generic Name</label><input id="newPGeneric"></div>
-   <div><label>Manufacturer / Brand</label><input id="newPManufacturer"></div>
-   <div><label>Batch Number *</label><input id="newPBatch"></div>
-   <div><label>Expiry *</label><input id="newPExpiry" type="date"></div>
-   <div><label>HSN</label><input id="newPHSN"></div>
-   <div><label>Pack Size</label><input id="newPPack"></div>
-   <div><label>Selling Price ₹</label><input id="newPSelling" type="number" min="0" step="0.01"></div>
-   <div><label>Reorder Level</label><input id="newPReorder" type="number" min="0" value="0"></div>
-   <div>
-    <label>Drug Schedule</label>
-    <select id="newPSchedule">
-     <option value="">Not classified / Verify</option>
-     <option value="G">Schedule G</option>
-     <option value="H">Schedule H</option>
-     <option value="H1">Schedule H1</option>
-     <option value="X">Schedule X</option>
-    </select>
-   </div>
-   <div>
-    <label>Prescription Required?</label>
-    <select id="newPRx">
-     <option value="0">No</option>
-     <option value="1">Yes</option>
-    </select>
-   </div>
-  </div>
- </div>
 
- <div class="grid">
-  <div>
-   <label>Quantity *</label>
-   <input id="purchaseQty" type="number" min="1" placeholder="Enter quantity">
-  </div>
-  <div>
-   <label>Free Quantity</label>
-   <input id="purchaseFreeQty" type="number" min="0" value="0">
-  </div>
-  <div>
-   <label>Purchase Price ₹ *</label>
-   <input id="purchaseEntryPrice" type="number" min="0" step="0.01">
-  </div>
-  <div>
-   <label>GST %</label>
-   <input id="purchaseGST" type="number" min="0" max="100" value="0" step="0.01">
-  </div>
- </div>
+   <div id="purchaseSelected" class="selected-info hidden"></div>
 
- <label>Notes</label>
- <input id="purchaseNotes" placeholder="Optional notes">
- <button class="wide" onclick="savePurchase()">SAVE PURCHASE &amp; UPDATE STOCK</button>
+   <div id="newPurchaseProduct" class="subpanel hidden">
+    <h3>New Medicine / Batch Details</h3>
+    <div class="grid">
+     <div><label>Product Name *</label><input id="newPName"></div>
+     <div><label>Category</label>
+      <select id="newPCategory">
+       <option value="MEDICINE">Medicine</option>
+       <option value="BABY_CARE">Baby Care</option>
+      </select>
+     </div>
+     <div><label>Generic Name</label><input id="newPGeneric"></div>
+     <div><label>Manufacturer</label><input id="newPManufacturer"></div>
+     <div><label>Batch Number *</label><input id="newPBatch"></div>
+     <div><label>Expiry *</label><input id="newPExpiry" type="date"></div>
+     <div><label>HSN</label><input id="newPHSN"></div>
+     <div><label>Pack Size</label><input id="newPPack"></div>
+     <div><label>Selling Price ₹</label><input id="newPSelling" type="number"></div>
+     <div><label>Reorder Level</label><input id="newPReorder" type="number" value="0"></div>
+     <div><label>Drug Schedule</label>
+      <select id="newPSchedule">
+       <option value="">Verify</option>
+       <option value="G">G</option>
+       <option value="H">H</option>
+       <option value="H1">H1</option>
+       <option value="X">X</option>
+      </select>
+     </div>
+     <div><label>Prescription Required?</label>
+      <select id="newPRx">
+       <option value="0">No</option>
+       <option value="1">Yes</option>
+      </select>
+     </div>
+    </div>
+   </div>
+
+   <div class="grid">
+    <div><label>Quantity *</label><input id="purchaseQty" type="number" min="1"></div>
+    <div><label>Free Quantity</label><input id="purchaseFreeQty" type="number" min="0" value="0"></div>
+    <div><label>Purchase Price ₹ *</label><input id="purchaseEntryPrice" type="number" min="0" step="0.01"></div>
+    <div><label>GST %</label><input id="purchaseGST" type="number" min="0" max="100" value="0"></div>
+   </div>
+
+   <button type="button" class="wide secondary" onclick="addPurchaseItem()">
+    ＋ ADD ITEM TO INVOICE
+   </button>
+  </div>
+
+  <h3 style="margin-top:22px">Invoice Items</h3>
+  <div class="wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Medicine</th>
+      <th>Batch</th>
+      <th>Qty</th>
+      <th>Free</th>
+      <th>Rate</th>
+      <th>GST</th>
+      <th>Total</th>
+      <th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="purchaseItemRows">
+     <tr><td colspan="8">No items added yet.</td></tr>
+    </tbody>
+   </table>
+  </div>
+
+  <h3 id="purchaseGrandTotal">Invoice Total: ₹0.00</h3>
+
+  <label>Notes</label>
+  <input id="purchaseNotes" placeholder="Optional notes">
+
+  <button class="wide" onclick="savePurchase()">
+   SAVE PURCHASE &amp; UPDATE STOCK
+  </button>
 </section>
 
  <!-- DRS PURCHASE REGISTER -->
