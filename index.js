@@ -1579,7 +1579,7 @@ if (
 }
 
 /* END DRS PRIVATE R2 INVOICE VIEW / DOWNLOAD */
-  /* PURCHASES */
+    /* PURCHASES */
 
   if (p === "/api/purchases" && method === "POST") {
     const b = await body(req);
@@ -1592,56 +1592,204 @@ if (
       return json({ error: "Maximum 300 items allowed" }, 400, origin);
     }
 
-    for (const x of b.items) {
-      const med = await env.DB.prepare(
-        "SELECT id FROM medicines WHERE id=?"
-      ).bind(x.medicine_id).first();
+    const purchaseDate = b.purchase_date || now().slice(0, 10);
 
-      if (!med || num(x.quantity) <= 0 || num(x.purchase_price) < 0) {
-        return json({ error: "Invalid purchase item" }, 400, origin);
+    if (!validDate(purchaseDate)) {
+      return json({ error: "Invalid purchase date" }, 400, origin);
+    }
+
+    if (b.supplier_id) {
+      const supplier = await env.DB.prepare(
+        "SELECT id FROM suppliers WHERE id=?"
+      ).bind(b.supplier_id).first();
+
+      if (!supplier) {
+        return json({ error: "Invalid supplier" }, 400, origin);
       }
     }
 
+    const checked = [];
+    let total = 0;
+
+    for (const x of b.items) {
+      const qty = num(x.quantity);
+      const freeQty = num(x.free_quantity);
+      const price = num(x.purchase_price);
+      const gst = num(x.gst_rate);
+
+      if (
+        qty <= 0 ||
+        freeQty < 0 ||
+        price < 0 ||
+        gst < 0 ||
+        gst > 100
+      ) {
+        return json({ error: "Invalid purchase item quantity, price or GST" }, 400, origin);
+      }
+
+      let medicineId = clean(x.medicine_id);
+
+      if (medicineId) {
+        const med = await env.DB.prepare(
+          "SELECT id FROM medicines WHERE id=?"
+        ).bind(medicineId).first();
+
+        if (!med) {
+          return json({ error: "Selected medicine not found" }, 400, origin);
+        }
+      } else {
+        const name = clean(x.name);
+        const batch = clean(x.batch_no);
+        const expiry = clean(x.expiry);
+
+        if (!name || !batch || !validDate(expiry)) {
+          return json({
+            error: "New medicine requires name, batch number and valid expiry"
+          }, 400, origin);
+        }
+
+        medicineId = id();
+      }
+
+      const lineTotal = Number(
+        (qty * price * (1 + gst / 100)).toFixed(2)
+      );
+
+      total += lineTotal;
+
+      checked.push({
+        source: x,
+        medicineId,
+        qty,
+        freeQty,
+        price,
+        gst,
+        lineTotal
+      });
+    }
+
+    total = Number(total.toFixed(2));
+
     const pid = id();
+    const createdAt = now();
+    const stmts = [];
 
-    const total = b.items.reduce(
-      (s, x) => s + num(x.quantity) * num(x.purchase_price) *
-        (1 + num(x.gst_rate) / 100), 0
-    );
-
-    await env.DB.prepare(`
+    // Purchase header
+    stmts.push(env.DB.prepare(`
       INSERT INTO purchases(
         id,supplier_id,invoice_no,purchase_date,total,notes,created_at
       ) VALUES(?,?,?,?,?,?,?)
     `).bind(
-      pid, b.supplier_id || null, clean(b.invoice_no),
-      b.purchase_date || now().slice(0, 10),
-      total, clean(b.notes), now()
-    ).run();
+      pid,
+      b.supplier_id || null,
+      clean(b.invoice_no),
+      purchaseDate,
+      total,
+      clean(b.notes),
+      createdAt
+    ));
 
-    const stmts = [];
+    for (const item of checked) {
+      const x = item.source;
 
-    for (const x of b.items) {
-      const qty = num(x.quantity);
-      const price = num(x.purchase_price);
-      const gst = num(x.gst_rate);
+      // Create medicine/batch if medicine_id was not supplied.
+      if (!clean(x.medicine_id)) {
+        const category = clean(x.category || "MEDICINE").toUpperCase();
 
+        if (!["MEDICINE", "BABY_CARE"].includes(category)) {
+          return json({ error: "Invalid product category" }, 400, origin);
+        }
+
+        const prescription = num(x.requires_prescription || 0);
+
+        if (![0, 1].includes(prescription)) {
+          return json({ error: "Invalid prescription setting" }, 400, origin);
+        }
+
+        stmts.push(env.DB.prepare(`
+          INSERT INTO medicines(
+            id,name,generic_name,manufacturer,batch_no,expiry,
+            hsn,gst_rate,purchase_price,selling_price,quantity,
+            reorder_level,barcode,created_at,updated_at,
+            category,subcategory,drug_schedule,requires_prescription,
+            pack,mrp
+          )
+          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        `).bind(
+          item.medicineId,
+          clean(x.name),
+          clean(x.generic_name),
+          clean(x.manufacturer),
+          clean(x.batch_no),
+          clean(x.expiry),
+          clean(x.hsn),
+          item.gst,
+          item.price,
+          num(x.selling_price),
+          0,
+          num(x.reorder_level),
+          clean(x.barcode),
+          createdAt,
+          createdAt,
+          category,
+          clean(x.subcategory).toUpperCase(),
+          clean(x.drug_schedule).toUpperCase(),
+          prescription,
+          clean(x.pack),
+          num(x.mrp)
+        ));
+      }
+
+      // Save purchase line including free quantity.
       stmts.push(env.DB.prepare(`
         INSERT INTO purchase_items(
-          id,purchase_id,medicine_id,quantity,purchase_price,gst_rate,line_total
-        ) VALUES(?,?,?,?,?,?,?)
+          id,purchase_id,medicine_id,quantity,
+          purchase_price,gst_rate,line_total,free_quantity,pack
+        )
+        VALUES(?,?,?,?,?,?,?,?,?)
       `).bind(
-        id(), pid, x.medicine_id, qty, price, gst,
-        qty * price * (1 + gst / 100)
+        id(),
+        pid,
+        item.medicineId,
+        item.qty,
+        item.price,
+        item.gst,
+        item.lineTotal,
+        item.freeQty,
+        clean(x.pack)
+      ));
+
+      // Add paid + free units to batch stock.
+      stmts.push(env.DB.prepare(`
+        UPDATE medicines
+        SET quantity=quantity+?,
+            purchase_price=?,
+            gst_rate=?,
+            updated_at=?
+        WHERE id=?
+      `).bind(
+        item.qty + item.freeQty,
+        item.price,
+        item.gst,
+        createdAt,
+        item.medicineId
       ));
     }
 
-    // Existing D1 purchase trigger handles stock addition.
+    // Save purchase, items and stock updates together.
     await env.DB.batch(stmts);
 
-    await audit(env, u, "purchase.create", "purchase", pid, { total });
+    await audit(env, u, "purchase.create", "purchase", pid, {
+      total,
+      item_count: checked.length
+    });
 
-    return json({ ok: true, id: pid, total }, 201, origin);
+    return json({
+      ok: true,
+      id: pid,
+      total,
+      item_count: checked.length
+    }, 201, origin);
   }
 /* PURCHASE HISTORY */
 
