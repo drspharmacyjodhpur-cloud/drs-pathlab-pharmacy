@@ -229,6 +229,110 @@ async function handle(req, env, origin) {
       items:result.results
     },200,origin);
   }
+  
+/* DRS CONSULT - CUSTOMER BOOKING API */
+
+if (p === "/api/customer/consultation-bookings" && method === "POST") {
+
+  const customer = await currentCustomer(req, env);
+
+  if (!customer) {
+    return json({error:"Customer login required"},401,origin);
+  }
+
+  const b = await body(req);
+
+  const doctorId = clean(b.doctor_id);
+  const mode = clean(b.consultation_mode).toLowerCase();
+  const appointmentAt = clean(b.appointment_at);
+
+  if (!doctorId || !["chat","video"].includes(mode) || !appointmentAt) {
+    return json({error:"Doctor, consultation mode and appointment are required"},400,origin);
+  }
+
+  const appointmentTime = Date.parse(appointmentAt);
+
+  if (!Number.isFinite(appointmentTime) || appointmentTime <= Date.now()) {
+    return json({error:"Please select a valid future appointment"},400,origin);
+  }
+
+  const doctor = await env.DB.prepare(`
+    SELECT id,full_name,chat_fee,video_fee,chat_enabled,video_enabled
+    FROM doctors
+    WHERE id=? AND status='approved'
+    LIMIT 1
+  `).bind(doctorId).first();
+
+  if (!doctor) {
+    return json({error:"Doctor not found or not approved"},404,origin);
+  }
+
+  if (mode === "chat" && !Number(doctor.chat_enabled)) {
+    return json({error:"Chat consultation is unavailable"},400,origin);
+  }
+
+  if (mode === "video" && !Number(doctor.video_enabled)) {
+    return json({error:"Video consultation is unavailable"},400,origin);
+  }
+
+  const fee = mode === "chat"
+    ? Number(doctor.chat_fee)
+    : Number(doctor.video_fee);
+
+  if (!Number.isFinite(fee) || fee < 0) {
+    return json({error:"Invalid consultation fee"},400,origin);
+  }
+
+  const bookingId = id();
+
+  try {
+
+    await env.DB.prepare(`
+      INSERT INTO consultation_bookings (
+        id,doctor_id,customer_id,
+        patient_name,patient_phone,
+        consultation_mode,appointment_at,
+        consultation_fee,payment_status,
+        booking_status,created_at,updated_at
+      )
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+    `).bind(
+      bookingId,
+      doctor.id,
+      customer.id,
+      customer.name,
+      customer.phone,
+      mode,
+      new Date(appointmentTime).toISOString(),
+      fee,
+      "pending",
+      "pending",
+      now(),
+      now()
+    ).run();
+
+    return json({
+      ok:true,
+      message:"Booking created. Payment is pending.",
+      booking:{
+        id:bookingId,
+        doctor_name:doctor.full_name,
+        consultation_mode:mode,
+        consultation_fee:fee,
+        payment_status:"pending",
+        booking_status:"pending"
+      }
+    },201,origin);
+
+  } catch(error) {
+
+    return json({
+      error:"Unable to create consultation booking"
+    },500,origin);
+
+  }
+}
+
 
   /* DRS CONSULT - DOCTOR REGISTRATION */
 
