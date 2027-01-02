@@ -1107,6 +1107,69 @@ td,th{
  <button class="wide" onclick="savePurchase()">SAVE PURCHASE &amp; UPDATE STOCK</button>
 </section>
 
+ <!-- DRS PURCHASE REGISTER -->
+
+<section id="purchaseHistory" class="card section">
+
+ <div class="card-head">
+  <div>
+   <span class="tag">PURCHASE RECORDS</span>
+   <h2>📑 Purchase Register</h2>
+   <p class="note">All saved distributor invoices, newest first.</p>
+  </div>
+
+  <button class="secondary small-btn"
+   onclick="loadPurchaseHistory()">
+   ↻ Refresh Invoices
+  </button>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <div class="stat-top">Total Invoices</div>
+   <strong id="purchaseHistoryCount">0</strong>
+  </div>
+  <div class="stat">
+   <div class="stat-top">Total Purchase Value</div>
+   <strong id="purchaseHistoryValue">₹0.00</strong>
+  </div>
+ </div>
+
+ <input
+  id="purchaseHistorySearch"
+  class="search"
+  placeholder="Search invoice number or distributor..."
+  oninput="renderPurchaseHistory()"
+ >
+
+ <div class="wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>DATE</th>
+     <th>INVOICE NO.</th>
+     <th>DISTRIBUTOR</th>
+     <th>ITEMS</th>
+     <th>TOTAL</th>
+    </tr>
+   </thead>
+
+   <tbody id="purchaseHistoryRows">
+    <tr>
+     <td colspan="5">Click Refresh Invoices to load purchase records.</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="note">
+  Purchase records are displayed newest first.
+  Existing saved records are not modified.
+ </p>
+
+</section>
+
+<!-- END DRS PURCHASE REGISTER -->
 <!-- SUPPLIERS -->
 <section id="supplierPanel" class="card section">
  <div class="card-head">
@@ -1800,6 +1863,72 @@ async function loadSuppliers(){
  }catch(e){msg(e.message)}
 }
 
+ /* DRS PURCHASE REGISTER */
+
+let purchaseHistoryCache = [];
+
+async function loadPurchaseHistory() {
+ const rows=$("purchaseHistoryRows");
+
+ rows.innerHTML=
+  '<tr><td colspan="5">Loading purchase invoices...</td></tr>';
+
+ try {
+  const d=await api("/api/purchases");
+  purchaseHistoryCache=d.items||[];
+
+  renderPurchaseHistory();
+
+ } catch(e) {
+  rows.innerHTML=
+   `<tr><td colspan="5">${esc(e.message)}</td></tr>`;
+  msg("Purchase history could not load: "+e.message);
+ }
+}
+
+function renderPurchaseHistory() {
+ const q=($("purchaseHistorySearch").value||"")
+  .toLowerCase().trim();
+
+ const items=purchaseHistoryCache.filter(p=>
+  [
+   p.invoice_no,
+   p.supplier_name,
+   p.purchase_date
+  ].join(" ").toLowerCase().includes(q)
+ );
+
+ $("purchaseHistoryCount").textContent=items.length;
+
+ const total=items.reduce(
+  (sum,p)=>sum+Number(p.total||0),0
+ );
+
+ $("purchaseHistoryValue").textContent=
+  "₹"+total.toLocaleString("en-IN",{
+   minimumFractionDigits:2,
+   maximumFractionDigits:2
+  });
+
+ if(!items.length) {
+  $("purchaseHistoryRows").innerHTML=
+   '<tr><td colspan="5">No matching purchase invoices found.</td></tr>';
+  return;
+ }
+
+ $("purchaseHistoryRows").innerHTML=items.map(p=>`
+  <tr>
+   <td>${esc(p.purchase_date||"-")}</td>
+   <td><strong>${esc(p.invoice_no||"Not entered")}</strong></td>
+   <td>${esc(p.supplier_name||"Supplier not linked")}</td>
+   <td>${Number(p.item_count||0)}</td>
+   <td><strong>₹${Number(p.total||0).toFixed(2)}</strong></td>
+  </tr>
+ `).join("");
+}
+
+/* END DRS PURCHASE REGISTER */
+ 
 /* PURCHASE SAVE */
 async function savePurchase(){
  const quantity=Number($("purchaseQty").value);
