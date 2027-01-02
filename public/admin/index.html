@@ -1772,7 +1772,170 @@ async function savePurchase(){
   if(button)button.disabled=false;
  }
 }
+/* DRS CONSULT — ADMIN DOCTOR MANAGEMENT */
 
+let adminDoctorCache = [];
+
+async function loadAdminDoctors() {
+  const rows = $("adminDoctorRows");
+
+  rows.innerHTML = `
+    <tr><td colspan="8">Loading doctor applications...</td></tr>
+  `;
+
+  try {
+    const d = await api("/api/admin/doctors");
+    adminDoctorCache = d.items || [];
+
+    updateAdminDoctorStats();
+    renderAdminDoctors();
+
+  } catch (e) {
+    rows.innerHTML = `
+      <tr><td colspan="8">${esc(e.message)}</td></tr>
+    `;
+    msg("Doctor list could not load: " + e.message);
+  }
+}
+
+function updateAdminDoctorStats() {
+  const doctors = adminDoctorCache;
+
+  $("adminDoctorTotal").textContent = doctors.length;
+  $("adminDoctorPending").textContent =
+    doctors.filter(x => x.status === "pending").length;
+  $("adminDoctorApproved").textContent =
+    doctors.filter(x => x.status === "approved").length;
+  $("adminDoctorRejected").textContent =
+    doctors.filter(x => x.status === "rejected").length;
+}
+
+function renderAdminDoctors() {
+  const q = ($("adminDoctorSearch").value || "").toLowerCase().trim();
+
+  const doctors = adminDoctorCache.filter(d =>
+    [
+      d.full_name,
+      d.qualification,
+      d.specialty,
+      d.registration_number,
+      d.registration_council
+    ].join(" ").toLowerCase().includes(q)
+  );
+
+  if (!doctors.length) {
+    $("adminDoctorRows").innerHTML = `
+      <tr>
+        <td colspan="8">No matching doctor applications found.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  $("adminDoctorRows").innerHTML = doctors.map(d => {
+    const status = String(d.status || "pending").toLowerCase();
+
+    let action = "";
+
+    if (status === "pending") {
+      action = `
+        <button class="small-btn"
+          onclick="updateAdminDoctorStatus('${esc(d.id)}','approved')">
+          APPROVE
+        </button>
+
+        <button class="danger small-btn"
+          onclick="updateAdminDoctorStatus('${esc(d.id)}','rejected')">
+          REJECT
+        </button>
+      `;
+    } else if (status === "approved") {
+      action = `
+        <button class="secondary small-btn"
+          onclick="updateAdminDoctorStatus('${esc(d.id)}','inactive')">
+          DEACTIVATE
+        </button>
+      `;
+    } else {
+      action = `
+        <button class="outline small-btn"
+          onclick="updateAdminDoctorStatus('${esc(d.id)}','pending')">
+          MOVE TO PENDING
+        </button>
+      `;
+    }
+
+    const statusColor = {
+      pending: "#a16207",
+      approved: "#168653",
+      rejected: "#b33a3a",
+      inactive: "#52677c"
+    }[status] || "#52677c";
+
+    return `
+      <tr>
+        <td>
+          <strong>${esc(d.full_name)}</strong>
+          <br><span class="note">${esc(d.bio || "")}</span>
+        </td>
+
+        <td>${esc(d.qualification)}</td>
+
+        <td>${esc(d.specialty)}</td>
+
+        <td>
+          ${esc(d.registration_number)}
+          <br><span class="note">${esc(d.registration_council)}</span>
+        </td>
+
+        <td>${Number(d.experience_years || 0)} years</td>
+
+        <td>
+          Chat: ₹${Number(d.chat_fee || 0)}
+          <br>
+          Video: ₹${Number(d.video_fee || 0)}
+        </td>
+
+        <td>
+          <strong style="color:${statusColor}">
+            ${esc(status.toUpperCase())}
+          </strong>
+        </td>
+
+        <td>${action}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+async function updateAdminDoctorStatus(doctorId, status) {
+  const labels = {
+    approved: "approve this doctor",
+    rejected: "reject this application",
+    inactive: "deactivate this doctor",
+    pending: "move this doctor back to pending"
+  };
+
+  if (!confirm("Are you sure you want to " + labels[status] + "?")) {
+    return;
+  }
+
+  try {
+    await api("/api/admin/doctors/" + encodeURIComponent(doctorId), {
+      method: "PATCH",
+      body: JSON.stringify({ status })
+    });
+
+    msg("Doctor status updated: " + status.toUpperCase(), true);
+
+    await loadAdminDoctors();
+
+  } catch (e) {
+    msg("Status update failed: " + e.message);
+  }
+}
+
+/* END DRS CONSULT ADMIN MANAGEMENT */
 /* EVENT LISTENERS */
 $("mname").addEventListener("input",()=>{
  clearTimeout(medicineSearchTimer);
