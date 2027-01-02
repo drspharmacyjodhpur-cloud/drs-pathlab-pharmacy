@@ -1010,6 +1010,98 @@ footer {
   }
 }
 
+/* DRS PREMIUM CONSULTATION PROCESS */
+
+.drs-premium-steps {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.drs-process-card {
+  position: relative;
+  min-height: 285px;
+  padding: 25px 20px;
+  border: 1px solid #dfebe5;
+  border-radius: 21px;
+  background:
+    radial-gradient(circle at 100% 0%,#e6f6ee,transparent 42%),
+    #ffffff;
+  box-shadow: 0 12px 30px rgba(8,47,61,.05);
+}
+
+.process-number {
+  color: #079b83;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.process-icon {
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  margin: 17px 0;
+  border-radius: 15px;
+  background: #eaf7f1;
+  font-size: 24px;
+}
+
+.drs-process-card h4 {
+  margin: 10px 0;
+  color: #082f3d;
+  font-size: 16px;
+}
+
+.drs-process-card p {
+  color: #71858b;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.process-label {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 7px 9px;
+  border-radius: 20px;
+  background: #f0f7f3;
+  color: #087e70;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+@media(max-width:900px) {
+  .drs-premium-steps {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:500px) {
+  .drs-premium-steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .drs-process-card {
+    min-height: 260px;
+    padding: 17px 13px;
+  }
+
+  .drs-process-card h4 {
+    font-size: 14px;
+  }
+
+  .drs-process-card p {
+    font-size: 11px;
+  }
+
+  .process-label {
+    font-size: 8px;
+  }
+}
+
 </style>
 </head>
 
