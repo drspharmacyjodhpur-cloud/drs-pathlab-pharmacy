@@ -1607,7 +1607,28 @@ if (
         return json({ error: "Invalid supplier" }, 400, origin);
       }
     }
+    // Validate uploaded invoice draft before saving purchase.
+    const invoiceDraftKey = clean(b.invoice_draft_key);
+    const invoiceFileName = clean(b.invoice_file_name).slice(0, 180);
 
+    let invoiceDraftObject = null;
+
+    if (invoiceDraftKey) {
+      if (
+        !invoiceDraftKey.startsWith("purchase-invoices/drafts/") ||
+        invoiceDraftKey.includes("..")
+      ) {
+        return json({ error: "Invalid invoice draft" }, 400, origin);
+      }
+
+      invoiceDraftObject = await env.PURCHASE_BUCKET.get(invoiceDraftKey);
+
+      if (!invoiceDraftObject) {
+        return json({
+          error: "Uploaded invoice draft not found. Please scan the invoice again."
+        }, 400, origin);
+      }
+    }
     const checked = [];
     let total = 0;
 
@@ -1674,11 +1695,35 @@ if (
     const createdAt = now();
     const stmts = [];
 
-    // Purchase header
+        // Purchase header with optional invoice attachment.
+    const invoiceFinalKey = invoiceDraftObject
+      ? "purchase-invoices/" + pid + "/" + crypto.randomUUID()
+      : null;
+
+    const invoiceFileType = invoiceDraftObject
+      ? (invoiceDraftObject.httpMetadata?.contentType || "application/octet-stream")
+      : null;
+
+    const invoiceFileSize = invoiceDraftObject
+      ? invoiceDraftObject.size
+      : null;
+
     stmts.push(env.DB.prepare(`
       INSERT INTO purchases(
-        id,supplier_id,invoice_no,purchase_date,total,notes,created_at
-      ) VALUES(?,?,?,?,?,?,?)
+        id,
+        supplier_id,
+        invoice_no,
+        purchase_date,
+        total,
+        notes,
+        created_at,
+        invoice_file_key,
+        invoice_file_name,
+        invoice_file_type,
+        invoice_file_size,
+        invoice_file_uploaded_at
+      )
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
     `).bind(
       pid,
       b.supplier_id || null,
@@ -1686,9 +1731,13 @@ if (
       purchaseDate,
       total,
       clean(b.notes),
-      createdAt
+      createdAt,
+      invoiceFinalKey,
+      invoiceDraftObject ? (invoiceFileName || "purchase-invoice") : null,
+      invoiceFileType,
+      invoiceFileSize,
+      invoiceDraftObject ? createdAt : null
     ));
-
     for (const item of checked) {
       const x = item.source;
 
