@@ -19,58 +19,244 @@
   const fee = (value) =>
     "₹" + Number(value || 0).toLocaleString("en-IN");
 
-  function doctorCard(doctor) {
-    const modes = [];
+  
+function doctorCard(doctor) {
+  const modes = [];
 
-    if (Number(doctor.chat_enabled)) {
-      modes.push("Chat");
-    }
+  if (Number(doctor.chat_enabled)) modes.push("Chat");
+  if (Number(doctor.video_enabled)) modes.push("Video");
 
-    if (Number(doctor.video_enabled)) {
-      modes.push("Video");
-    }
+  return `
+    <article class="feature doctor-card">
 
-    return `
-      <article class="feature doctor-card">
-        <div class="feature-icon">👨‍⚕️</div>
+      <div class="feature-icon">👨‍⚕️</div>
 
-        <h3>${escapeHTML(doctor.full_name)}</h3>
+      <h3>${escapeHTML(doctor.full_name)}</h3>
 
-        <p>
-          <strong>${escapeHTML(doctor.qualification)}</strong>
-        </p>
+      <p><strong>${escapeHTML(doctor.qualification)}</strong></p>
 
-        <p>
-          Specialty: ${escapeHTML(doctor.specialty)}
-        </p>
+      <p>Specialty: ${escapeHTML(doctor.specialty)}</p>
 
-        <p>
-          Experience: ${Number(doctor.experience_years || 0)} years
-        </p>
+      <p>Experience: ${Number(doctor.experience_years || 0)} years</p>
 
-        ${doctor.bio ? `
-          <p>${escapeHTML(doctor.bio)}</p>
-        ` : ""}
+      ${doctor.bio ? `<p>${escapeHTML(doctor.bio)}</p>` : ""}
 
-        <div class="doctor-fees">
-          ${Number(doctor.chat_enabled) ? `
-            <p>💬 Chat fee: <strong>${fee(doctor.chat_fee)}</strong></p>
-          ` : ""}
+      <div class="doctor-fees">
+        ${Number(doctor.chat_enabled)
+          ? `<p>💬 Chat fee: <strong>${fee(doctor.chat_fee)}</strong></p>`
+          : ""}
+        ${Number(doctor.video_enabled)
+          ? `<p>📹 Video fee: <strong>${fee(doctor.video_fee)}</strong></p>`
+          : ""}
+      </div>
 
-          ${Number(doctor.video_enabled) ? `
-            <p>📹 Video fee: <strong>${fee(doctor.video_fee)}</strong></p>
-          ` : ""}
-        </div>
+      <p><strong>Available:</strong> ${modes.join(" / ") || "Not available"}</p>
 
-        <p>
-          <strong>Available:</strong>
-          ${modes.join(" / ") || "Not available"}
-        </p>
+      <span class="status">DRS VERIFIED</span>
 
-        <span class="status">DRS VERIFIED</span>
-      </article>
-    `;
+      <button
+        type="button"
+        class="btn btn-white book-doctor-btn"
+        data-doctor-id="${escapeHTML(doctor.id)}"
+        data-doctor-name="${escapeHTML(doctor.full_name)}"
+        data-chat="${Number(doctor.chat_enabled) ? "1" : "0"}"
+        data-video="${Number(doctor.video_enabled) ? "1" : "0"}"
+        data-chat-fee="${Number(doctor.chat_fee || 0)}"
+        data-video-fee="${Number(doctor.video_fee || 0)}">
+        BOOK CONSULTATION →
+      </button>
+
+    </article>
+  `;
+}
+
+
+function openDoctorBooking(button) {
+
+  const doctorId = button.dataset.doctorId;
+  const doctorName = button.dataset.doctorName;
+
+  const modes = [];
+
+  if (button.dataset.chat === "1") {
+    modes.push({
+      value: "chat",
+      label: "Chat Consultation",
+      fee: button.dataset.chatFee
+    });
   }
+
+  if (button.dataset.video === "1") {
+    modes.push({
+      value: "video",
+      label: "Video Consultation",
+      fee: button.dataset.videoFee
+    });
+  }
+
+  const modal = document.createElement("div");
+
+  modal.id = "drsBookingModal";
+
+  modal.style.cssText = `
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    z-index:99999;
+    display:grid;
+    place-items:center;
+    padding:18px;
+  `;
+
+  modal.innerHTML = `
+    <div style="
+      background:white;
+      width:100%;
+      max-width:430px;
+      padding:25px;
+      border-radius:18px;
+      color:#173b49;
+    ">
+
+      <h2>Book Your Doctor</h2>
+
+      <p style="margin:12px 0;color:#82949a">
+        ${escapeHTML(doctorName)}
+      </p>
+
+      <form id="drsBookingForm">
+
+        <label>Consultation Mode</label>
+
+        <select id="drsBookingMode" required
+          style="width:100%;padding:12px;margin:8px 0 16px">
+
+          ${modes.map(m => `
+            <option value="${m.value}">
+              ${m.label} - ${fee(m.fee)}
+            </option>
+          `).join("")}
+
+        </select>
+
+        <label>Appointment Date & Time</label>
+
+        <input
+          id="drsBookingDate"
+          type="datetime-local"
+          required
+          style="width:100%;padding:12px;margin:8px 0 16px"
+        >
+
+        <div id="drsBookingMessage"
+          style="font-size:13px;margin-bottom:12px"></div>
+
+        <button type="submit"
+          class="btn btn-white"
+          style="width:100%">
+          CONFIRM BOOKING REQUEST
+        </button>
+
+        <button type="button"
+          id="drsBookingClose"
+          style="width:100%;padding:12px;margin-top:8px">
+          CANCEL
+        </button>
+
+      </form>
+
+      <p style="font-size:11px;color:#82949a;margin-top:12px">
+        Booking remains pending until payment and confirmation.
+      </p>
+
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  modal.querySelector("#drsBookingClose")
+    .addEventListener("click", () => modal.remove());
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) modal.remove();
+  });
+
+  const dateInput = modal.querySelector("#drsBookingDate");
+
+  const minDate = new Date(Date.now() + 60000);
+  minDate.setMinutes(minDate.getMinutes() - minDate.getTimezoneOffset());
+
+  dateInput.min = minDate.toISOString().slice(0,16);
+
+  modal.querySelector("#drsBookingForm")
+    .addEventListener("submit", async event => {
+
+      event.preventDefault();
+
+      const message = modal.querySelector("#drsBookingMessage");
+      const submit = modal.querySelector('button[type="submit"]');
+
+      submit.disabled = true;
+      message.textContent = "Submitting booking request...";
+
+      try {
+
+        const response = await fetch(
+          "/api/customer/consultation-bookings",
+          {
+            method:"POST",
+            credentials:"same-origin",
+            headers:{
+              "Content-Type":"application/json",
+              "Accept":"application/json"
+            },
+            body:JSON.stringify({
+              doctor_id:doctorId,
+              consultation_mode:
+                modal.querySelector("#drsBookingMode").value,
+              appointment_at:
+                dateInput.value
+            })
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "Booking failed");
+        }
+
+        message.textContent =
+          "Booking request submitted successfully. Payment is pending.";
+
+        message.style.color = "#078c68";
+
+        submit.textContent = "REQUEST SUBMITTED";
+
+        submit.disabled = true;
+
+      } catch(error) {
+
+        message.textContent = error.message;
+        message.style.color = "#c0392b";
+
+        submit.disabled = false;
+
+      }
+
+    });
+
+}
+
+container.addEventListener("click", event => {
+
+  const button = event.target.closest(".book-doctor-btn");
+
+  if (!button) return;
+
+  openDoctorBooking(button);
+
+});
 
   async function loadDoctors() {
     container.innerHTML = "";
