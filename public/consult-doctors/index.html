@@ -937,6 +937,79 @@ footer {
   }
 }
 
+/* DRS PREMIUM CONSULTATION SERVICE CARDS */
+
+.consultation-services {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+}
+
+.consult-service-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 290px;
+  padding: 30px;
+  border-radius: 23px;
+  background:
+    radial-gradient(circle at 100% 0%,#e8f7f0,transparent 38%),
+    #ffffff;
+  border: 1px solid #e0ece6;
+  box-shadow: 0 15px 38px rgba(8,47,61,.055);
+}
+
+.consult-service-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 19px;
+  background: linear-gradient(145deg,#e8f7f0,#d9f0e7);
+  color: #087e70;
+  font-size: 30px;
+  margin-bottom: 24px;
+}
+
+.consult-service-tag {
+  display: block;
+  color: #079b83;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  margin-bottom: 12px;
+}
+
+.consult-service-card h3 {
+  font-size: 21px;
+  margin: 0 0 12px;
+}
+
+.consult-service-card p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #71858b;
+}
+
+.consult-service-bottom {
+  margin-top: 22px;
+}
+
+.consult-service-card .status {
+  background: #fff4df;
+  color: #92611d;
+  padding: 9px 13px;
+}
+
+@media(max-width:750px) {
+  .consultation-services {
+    grid-template-columns: 1fr;
+  }
+
+  .consult-service-card {
+    min-height: 0;
+    padding: 26px;
+  }
+}
+
 </style>
 </head>
 
@@ -997,37 +1070,68 @@ DRS PATH LAB & PHARMACY · DRS CONSULT DOCTORS
     with registered doctors.
   </p>
 
-  <div class="features">
-    <div class="feature">
-      <div class="feature-icon">💬</div>
-      <h3>Chat Consultation</h3>
-      <p>
-        A private patient-doctor chat experience for
-        consultation after booking and payment.
-      </p>
-      <span class="status">COMING SOON</span>
+  
+<div class="features consultation-services">
+
+  <div class="feature consult-service-card">
+
+    <div class="consult-service-icon">💬</div>
+
+    <span class="consult-service-tag">01 · DIGITAL CARE</span>
+
+    <h3>Chat Consultation</h3>
+
+    <p>
+      A planned private digital consultation experience
+      connecting patients with verified doctors.
+    </p>
+
+    <div class="consult-service-bottom">
+      <span class="status">IN DEVELOPMENT</span>
     </div>
 
-    <div class="feature">
-      <div class="feature-icon">📹</div>
-      <h3>Video Consultation</h3>
-      <p>
-        Online video appointments with registered doctors
-        through a secure consultation system.
-      </p>
-      <span class="status">COMING SOON</span>
-    </div>
-
-    <div class="feature">
-      <div class="feature-icon">💳</div>
-      <h3>Online Payment</h3>
-      <p>
-        Consultation charges will be displayed on each
-        doctor profile before booking.
-      </p>
-      <span class="status">PAYMENT SETUP PENDING</span>
-    </div>
   </div>
+
+  <div class="feature consult-service-card">
+
+    <div class="consult-service-icon">📹</div>
+
+    <span class="consult-service-tag">02 · VIDEO CARE</span>
+
+    <h3>Video Consultation</h3>
+
+    <p>
+      Planned online appointments designed to help
+      patients connect with doctors remotely.
+    </p>
+
+    <div class="consult-service-bottom">
+      <span class="status">IN DEVELOPMENT</span>
+    </div>
+
+  </div>
+
+  <div class="feature consult-service-card">
+
+    <div class="consult-service-icon">₹</div>
+
+    <span class="consult-service-tag">03 · SECURE CHECKOUT</span>
+
+    <h3>Online Payment</h3>
+
+    <p>
+      Secure consultation fee collection and payment
+      confirmation will be enabled after gateway integration.
+    </p>
+
+    <div class="consult-service-bottom">
+      <span class="status">GATEWAY SETUP PENDING</span>
+    </div>
+
+  </div>
+
+</div>
+
 </section>
 
 <section class="section" id="doctors">
