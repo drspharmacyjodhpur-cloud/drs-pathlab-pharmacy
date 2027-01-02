@@ -419,6 +419,87 @@ button:focus-visible,a:focus-visible{
     grid-template-columns:1fr !important;
   }
 }
+ 
+/* DRS MY DOCTOR PREMIUM CARDS */
+
+.doctor-history-list {
+  display: grid;
+  gap: 15px;
+}
+
+.my-doctor-card {
+  background: #fff;
+  border: 1px solid #e5eeec;
+  border-radius: 18px;
+  padding: 19px;
+  box-shadow: 0 8px 25px rgba(7,59,76,.05);
+}
+
+.my-doctor-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.my-doctor-avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 16px;
+  background: #e9f8f4;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  flex-shrink: 0;
+}
+
+.my-doctor-name {
+  font-size: 15px;
+  font-weight: 900;
+  color: #073b4c;
+}
+
+.my-doctor-specialty {
+  font-size: 11px;
+  color: #82949a;
+  margin-top: 4px;
+}
+
+.my-doctor-details {
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid #e5eeec;
+  display: grid;
+  gap: 11px;
+}
+
+.my-doctor-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+}
+
+.my-doctor-detail span {
+  color: #82949a;
+}
+
+.my-doctor-detail strong {
+  color: #073b4c;
+  text-align: right;
+}
+
+.my-doctor-status {
+  color: #078c68;
+  font-weight: 800;
+}
+
+.my-doctor-error {
+  padding: 18px;
+  text-align: center;
+  color: #82949a;
+  font-size: 12px;
+}
+
 
 </style>
 </head>
@@ -882,6 +963,139 @@ button:focus-visible,a:focus-visible{
    toast.classList.add("show");
    setTimeout(()=>toast.classList.remove("show"),3000);
  }
+ 
+async function loadMyDoctor(){
+
+  const container =
+    document.getElementById("myDoctorContent");
+
+  if(!container) return;
+
+  container.innerHTML =
+    '<div class="my-doctor-error">Loading your doctors...</div>';
+
+  try{
+
+    const result = await api(
+      "/api/customer/my-doctor"
+    );
+
+    const items = Array.isArray(result.items)
+      ? result.items : [];
+
+    if(!items.length){
+
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">🩺</div>
+          <h3>Your Doctor, Always Connected</h3>
+          <p>
+            Your DRS consultation history will
+            appear here after booking.
+          </p>
+          <a class="primary-btn"
+             href="/consult-doctors/">
+             FIND YOUR DOCTOR →
+          </a>
+        </div>
+      `;
+
+      return;
+    }
+
+    const escapeHTML = value =>
+      String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+      })[char]);
+
+    const cards = items.map(doctor => {
+
+      const appointment = doctor.appointment_at
+        ? new Date(doctor.appointment_at)
+            .toLocaleString("en-IN")
+        : "Not available";
+
+      return `
+        <article class="my-doctor-card">
+
+          <div class="my-doctor-head">
+
+            <div class="my-doctor-avatar">🩺</div>
+
+            <div>
+              <div class="my-doctor-name">
+                ${escapeHTML(doctor.full_name)}
+              </div>
+
+              <div class="my-doctor-specialty">
+                ${escapeHTML(doctor.qualification)}
+                · ${escapeHTML(doctor.specialty)}
+              </div>
+            </div>
+
+          </div>
+
+          <div class="my-doctor-details">
+
+            <div class="my-doctor-detail">
+              <span>Consultation</span>
+              <strong>
+                ${escapeHTML(doctor.consultation_mode)}
+              </strong>
+            </div>
+
+            <div class="my-doctor-detail">
+              <span>Appointment</span>
+              <strong>${escapeHTML(appointment)}</strong>
+            </div>
+
+            <div class="my-doctor-detail">
+              <span>Booking Status</span>
+              <strong class="my-doctor-status">
+                ${escapeHTML(doctor.booking_status)}
+              </strong>
+            </div>
+
+            <div class="my-doctor-detail">
+              <span>Payment</span>
+              <strong>${escapeHTML(doctor.payment_status)}</strong>
+            </div>
+
+          </div>
+
+        </article>
+      `;
+
+    }).join("");
+
+    container.innerHTML = `
+      <div class="doctor-history-list">
+        ${cards}
+      </div>
+      <a class="primary-btn" href="/consult-doctors/">
+        BOOK ANOTHER CONSULTATION →
+      </a>
+    `;
+
+  }catch(error){
+
+    container.innerHTML = `
+      <div class="my-doctor-error">
+        Unable to load consultation history.
+        Please login again or try later.
+      </div>
+    `;
+
+    console.error("MY DOCTOR:",error);
+
+  }
+
+}
+
 
  function openSection(id){
    document.querySelectorAll(".panel").forEach(panel=>{
@@ -949,6 +1163,7 @@ button:focus-visible,a:focus-visible{
      document.getElementById("profileEmail").textContent=email;
      document.getElementById("profileAddress").textContent=address;
 
+    await loadMyDoctor();
      loading.style.display="none";
      errorScreen.style.display="none";
      layout.style.display="grid";
