@@ -1360,6 +1360,65 @@ if (p.startsWith("/api/purchases/") &&
 }
 
 /* END DRS PRIVATE R2 INVOICE UPLOAD */
+
+  /* DRS PRIVATE R2 INVOICE VIEW / DOWNLOAD */
+
+if (
+  p.startsWith("/api/purchases/") &&
+  p.endsWith("/invoice") &&
+  method === "GET"
+) {
+  if (u.role !== "admin") {
+    return json({error:"Admin access required"},403,origin);
+  }
+
+  if (!env.PURCHASE_BUCKET) {
+    return json({error:"Private storage unavailable"},503,origin);
+  }
+
+  const purchaseId = decodeURIComponent(
+    p.split("/")[3] || ""
+  );
+
+  const purchase = await env.DB.prepare(`
+    SELECT invoice_file_key, invoice_file_name,
+           invoice_file_type
+    FROM purchases
+    WHERE id=?
+  `).bind(purchaseId).first();
+
+  if (!purchase || !purchase.invoice_file_key) {
+    return json({error:"Invoice file not found"},404,origin);
+  }
+
+  const object = await env.PURCHASE_BUCKET.get(
+    purchase.invoice_file_key
+  );
+
+  if (!object) {
+    return json({error:"Stored invoice not found"},404,origin);
+  }
+
+  const safeName = String(
+    purchase.invoice_file_name || "invoice"
+  ).replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,150);
+
+  return new Response(object.body,{
+    status:200,
+    headers:{
+      "Content-Type":purchase.invoice_file_type || "application/octet-stream",
+      "Content-Disposition":`inline; filename="${safeName}"`,
+      "Content-Length":String(object.size),
+      "Cache-Control":"private, no-store",
+      "X-Content-Type-Options":"nosniff",
+      "Access-Control-Allow-Origin":origin,
+      "Access-Control-Allow-Credentials":"true",
+      "Vary":"Origin"
+    }
+  });
+}
+
+/* END DRS PRIVATE R2 INVOICE VIEW / DOWNLOAD */
   /* PURCHASES */
 
   if (p === "/api/purchases" && method === "POST") {
