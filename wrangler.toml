@@ -20,3 +20,5 @@ BUSINESS_NAME = "DRS PATH LAB & PHARMACY"
 BUSINESS_PHONE = "9660073709"
 BUSINESS_ADDRESS = "3/22 Sector 3 KBHB, Jodhpur, Rajasthan"
 ENVIRONMENT = "development"
+[ai]
+binding = "AI"
