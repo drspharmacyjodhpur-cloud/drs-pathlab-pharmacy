@@ -2307,45 +2307,80 @@ function closePurchaseDetails(){
 
 /* END DRS PURCHASE INVOICE DETAIL VIEW */
  
-/* PURCHASE SAVE */
-async function savePurchase(){
+
+/* DRS MULTI-ITEM PURCHASE ENTRY */
+let purchaseItems = [];
+
+function purchaseItemTotal(item){
+ const base=Number(item.quantity||0)*Number(item.purchase_price||0);
+ return base+(base*Number(item.gst_rate||0)/100);
+}
+
+function renderPurchaseItems(){
+ const body=$("purchaseItemRows");
+ if(!body)return;
+
+ if(!purchaseItems.length){
+  body.innerHTML='<tr><td colspan="8">No items added yet.</td></tr>';
+ }else{
+  body.innerHTML=purchaseItems.map((item,index)=>`
+   <tr>
+    <td><strong>${esc(item.name||"Medicine")}</strong></td>
+    <td>${esc(item.batch_no||"-")}</td>
+    <td>${Number(item.quantity||0)}</td>
+    <td>${Number(item.free_quantity||0)}</td>
+    <td>₹${Number(item.purchase_price||0).toFixed(2)}</td>
+    <td>${Number(item.gst_rate||0)}%</td>
+    <td>₹${purchaseItemTotal(item).toFixed(2)}</td>
+    <td><button type="button" class="danger small-btn" onclick="removePurchaseItem(${index})">REMOVE</button></td>
+   </tr>
+  `).join("");
+ }
+
+ const total=purchaseItems.reduce((sum,item)=>sum+purchaseItemTotal(item),0);
+ $("purchaseGrandTotal").textContent="Invoice Total: ₹"+total.toFixed(2);
+}
+
+function addPurchaseItem(){
  const quantity=Number($("purchaseQty").value);
  const freeQuantity=Number($("purchaseFreeQty").value||0);
  const price=Number($("purchaseEntryPrice").value);
  const gst=Number($("purchaseGST").value||0);
 
- if(quantity<=0||price<0||gst<0||gst>100||freeQuantity<0){
-  msg("Please enter valid quantity, price and GST.");
+ if(!Number.isInteger(quantity)||quantity<=0||!Number.isFinite(price)||price<0||freeQuantity<0||gst<0||gst>100){
+  msg("Enter valid quantity, free quantity, purchase price and GST.");
   return;
  }
 
- let item={};
+ let item;
 
  if(selectedPurchaseMedicine){
   item={
    medicine_id:selectedPurchaseMedicine.id,
+   name:selectedPurchaseMedicine.name,
+   batch_no:selectedPurchaseMedicine.batch_no||"",
    quantity,
    free_quantity:freeQuantity,
    purchase_price:price,
    gst_rate:gst
   };
  }else{
-  const newName=$("newPName").value.trim();
-  const batch=$("newPBatch").value.trim();
-  const expiry=$("newPExpiry").value;
-
   if($("newPurchaseProduct").classList.contains("hidden")){
-   msg("Please search and select a medicine, or create a new product.");
+   msg("Please select a medicine or create a new product.");
    return;
   }
 
-  if(!newName||!batch||!expiry){
+  const name=$("newPName").value.trim();
+  const batch=$("newPBatch").value.trim();
+  const expiry=$("newPExpiry").value;
+
+  if(!name||!batch||!expiry){
    msg("New product name, batch and expiry are required.");
    return;
   }
 
   item={
-   name:newName,
+   name,
    generic_name:$("newPGeneric").value.trim(),
    manufacturer:$("newPManufacturer").value.trim(),
    batch_no:batch,
@@ -2365,6 +2400,38 @@ async function savePurchase(){
   };
  }
 
+ purchaseItems.push(item);
+ renderPurchaseItems();
+
+ $("purchaseQty").value="";
+ $("purchaseFreeQty").value="0";
+ $("purchaseEntryPrice").value="";
+ $("purchaseGST").value="0";
+ $("purchaseMedicineSearch").value="";
+ $("purchaseSelected").classList.add("hidden");
+ $("newPurchaseProduct").classList.add("hidden");
+ $("purchaseSuggestions").classList.remove("show");
+ selectedPurchaseMedicine=null;
+
+ [
+  "newPName","newPGeneric","newPManufacturer",
+  "newPBatch","newPExpiry","newPHSN","newPPack","newPSelling"
+ ].forEach(id=>$(id).value="");
+
+ msg("Item added to invoice.",true);
+}
+
+function removePurchaseItem(index){
+ purchaseItems.splice(index,1);
+ renderPurchaseItems();
+}
+
+async function savePurchase(){
+ if(!purchaseItems.length){
+  msg("Please add at least one item.");
+  return;
+ }
+
  const button=document.querySelector('button[onclick="savePurchase()"]');
  if(button)button.disabled=true;
 
@@ -2373,45 +2440,38 @@ async function savePurchase(){
    method:"POST",
    body:JSON.stringify({
     supplier_id:$("purchaseSupplier").value||null,
-    items:[item],
+    items:purchaseItems,
     invoice_no:$("purchaseInvoice").value||"",
     purchase_date:$("purchaseDate").value||new Date().toISOString().slice(0,10),
     notes:$("purchaseNotes").value||""
    })
   });
 
-  msg(
-   "Purchase saved successfully! Total: ₹"+
-   Number(d.total||0).toFixed(2)+
-   ". Stock updated.",
-   true
-  );
+  msg("Purchase saved successfully! Total: ₹"+Number(d.total||0).toFixed(2)+". Stock updated.",true);
 
-  $("purchaseQty").value="";
-  $("purchaseFreeQty").value="0";
-  $("purchaseEntryPrice").value="";
-  $("purchaseGST").value="0";
+  purchaseItems=[];
+  renderPurchaseItems();
+
   $("purchaseNotes").value="";
   $("purchaseInvoice").value="";
-  $("purchaseMedicineSearch").value="";
-  $("purchaseSelected").classList.add("hidden");
-  $("newPurchaseProduct").classList.add("hidden");
-  selectedPurchaseMedicine=null;
-
-  [
-   "newPName","newPGeneric","newPManufacturer",
-   "newPBatch","newPExpiry","newPHSN","newPPack","newPSelling"
-  ].forEach(x=>$(x).value="");
+  $("purchaseScanFile").value="";
+  $("purchaseScanStatus").textContent="";
+  $("purchaseScanResults").classList.add("hidden");
+  purchaseInvoiceDraftKey=null;
 
   await medicines();
   await dashboard();
   await loadPurchaseMedicines();
+  await loadPurchaseHistory();
+
  }catch(e){
   msg(e.message);
  }finally{
   if(button)button.disabled=false;
  }
 }
+/* END DRS MULTI-ITEM PURCHASE ENTRY */
+
 /* DRS CONSULT — ADMIN DOCTOR MANAGEMENT */
 
 let adminDoctorCache = [];
