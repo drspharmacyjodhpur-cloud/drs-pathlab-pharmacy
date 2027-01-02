@@ -1267,7 +1267,97 @@ if (p === "/api/customer/consultation-bookings" && method === "POST") {
 
     return json({ ok: true, id: sid }, 201, origin);
   }
+/* DRS PRIVATE R2 INVOICE UPLOAD */
 
+if (p.startsWith("/api/purchases/") &&
+    p.endsWith("/upload-invoice") &&
+    method === "POST") {
+
+  if (!env.PURCHASE_BUCKET) {
+    return json({error:"Private storage unavailable"},503,origin);
+  }
+
+  const purchaseId = decodeURIComponent(
+    p.split("/")[3] || ""
+  );
+
+  if (!purchaseId) {
+    return json({error:"Purchase ID required"},400,origin);
+  }
+
+  const purchase = await env.DB.prepare(
+    "SELECT id,invoice_file_key FROM purchases WHERE id=?"
+  ).bind(purchaseId).first();
+
+  if (!purchase) {
+    return json({error:"Purchase not found"},404,origin);
+  }
+
+  const form = await req.formData();
+  const file = form.get("file");
+
+  if (!file || typeof file.arrayBuffer !== "function") {
+    return json({error:"Invoice file required"},400,origin);
+  }
+
+  const allowed = [
+    "application/pdf",
+    "image/jpeg",
+    "image/png"
+  ];
+
+  if (!allowed.includes(file.type)) {
+    return json({error:"Only PDF, JPG and PNG files allowed"},400,origin);
+  }
+
+  if (file.size <= 0 || file.size > 5 * 1024 * 1024) {
+    return json({error:"Maximum file size is 5 MB"},400,origin);
+  }
+
+  const key = "purchase-invoices/" +
+    purchaseId + "/" + crypto.randomUUID();
+
+  try {
+    await env.PURCHASE_BUCKET.put(key,file.stream(),{
+      httpMetadata:{contentType:file.type}
+    });
+
+    await env.DB.prepare(`
+      UPDATE purchases
+      SET invoice_file_key=?,
+          invoice_file_name=?,
+          invoice_file_type=?,
+          invoice_file_size=?,
+          invoice_file_uploaded_at=?
+      WHERE id=?
+    `).bind(
+      key,
+      String(file.name || "invoice").slice(0,180),
+      file.type,
+      file.size,
+      now(),
+      purchaseId
+    ).run();
+
+    if (purchase.invoice_file_key) {
+      await env.PURCHASE_BUCKET.delete(
+        purchase.invoice_file_key
+      );
+    }
+
+    return json({
+      ok:true,
+      message:"Invoice uploaded securely"
+    },200,origin);
+
+  } catch(e) {
+    await env.PURCHASE_BUCKET.delete(key);
+    console.error("R2 invoice upload failed:",e);
+    return json({error:"Invoice upload failed"},500,origin);
+  }
+}
+
+/* END DRS PRIVATE R2 INVOICE UPLOAD */
   /* PURCHASES */
 
   if (p === "/api/purchases" && method === "POST") {
